@@ -1,0 +1,199 @@
+- [Google News India Tech] iPhone Air 2, 18 and 18e dummy units detail their design changes - GSMArena.com
+  Published: Fri, 18 Dec 2026 22:51:02 GMT
+  URL: https://news.google.com/rss/articles/CBMipgFBVV95cUxPU3k2bkRESFgtSkxSOXpYbVBSRk93Y2JBS181WFpJdXhLM3prcXdXNUFMNld0OW5rTHBQaWxPLUY3allmN3NWbk5hNTI1VURYelZpTXJ4a3dNcklXTkJQenI5d01NNTVMNF9aV29BaUxUbFhyNjMyRHRhXzl5bEJtcEJVWnJpTnJpSG90NUJvN05KSDlVOS04RTQ0anlDNlUxQWUzRkdR?oc=5
+  Summary: iPhone Air 2, 18 and 18e dummy units detail their design changes GSMArena.com Apple Loop: iPhone 18 Release Date, MacBook Neo 2 Details, iPhone 20 Pro Leaks Forbes iPhone 18 camera redesign suggests a Samsung Galaxy S23 
+
+- [Google News India Tech] Alice & Bob Lowers Quantum Resource Estimates for Factoring RSA-2048 - HPCwire
+  Published: Fri, 18 Dec 2026 18:28:22 GMT
+  URL: https://news.google.com/rss/articles/CBMipwFBVV95cUxPNWJKaGc4M2psQkxfNlhIRXMtTU5qc1M3WktIc3pDVTRyYkZPNFNpZkVLTmlXcmdXVjI2WFlWeUNFQVByWnRYLTJxMnJHZXR6TWg1MV85WkpEUlRDZXJSTVNVOFVMc1Q4a2kxSDJjV3VXNXVmS1dISGJwRF9PYUQyRDJnRnFVbGctZGtSZG9kWV9sc1NicXZmcW1BcVI3U0IwWVhuNW9PMA?oc=5
+  Summary: Alice & Bob Lowers Quantum Resource Estimates for Factoring RSA-2048 HPCwire How Alice & Bob Reduced The Cost Of Quantum Factoring Quantum Zeitgeist Alice & Bob cuts the cost of factoring RSA-2048 with Shor’s algorithm I
+
+- [Google News India Tech] OpenAI's SkyDive Cuts a 90-Minute Bookkeeping Job to 2 Minutes — and Ranjan Roy Says That's the Real Clue - BigGo Finance
+  Published: Sat, 19 Dec 2026 19:08:00 GMT
+  URL: https://news.google.com/rss/articles/CBMiW0FVX3lxTFBwMS1Yd2RGc2xHdjZpdmMyM3I1ZjZ4QnU1Uml1UU1DZHY2M3d0d2Q1NG1mLXVncERYejZRd0psOWl0QXhWTWM4MnFMRm56bW1CZl83NDhaQm56MmM?oc=5
+  Summary: OpenAI's SkyDive Cuts a 90-Minute Bookkeeping Job to 2 Minutes — and Ranjan Roy Says That's the Real Clue BigGo Finance Meet Skydive OpenAI ChatGPT’s Skydive voice control is now on Windows The Verge OpenAI Will Let User
+
+- [Google News India Tech] 5 Reasons Upgrading To The Galaxy S26 Ultra Is Worth It - BGR
+  Published: Fri, 18 Dec 2026 22:17:00 GMT
+  URL: https://news.google.com/rss/articles/CBMib0FVX3lxTE84VUVrb0Z6VGRVM1pxeDROQ3BIWC05MDQ0dEJ4SnRacVp3Y09abTJ1NGNzRHlJNjBBbVVpVURTbFBjLV9xN2t6WTgzUG5IRmJ6Uk9XMWczN1djQ3hmWWVFODJ4TnFGM3FiY0FmNXo0OA?oc=5
+  Summary: 5 Reasons Upgrading To The Galaxy S26 Ultra Is Worth It BGR Galaxy S26 Ultra vs Galaxy S24 Ultra: Upgrade Now or Wait for the S27? Gizmochina Galaxy S26 Ultra long-term look: The year Samsung settled [Video] 9to5Google C
+
+- [Google News India Tech] Quordle hints and answers for Sunday, December 20 (game #1791) - TechRadar
+  Published: Sun, 20 Dec 2026 00:00:00 GMT
+  URL: https://news.google.com/rss/articles/CBMimgFBVV95cUxQRmZOSUVMdXhjRHRibFRGMU1YRjZxRWJxeVRERjlZTE52QU93djBQNnFvdXBWcTlxRFJQMU1iLUwyRVNOUUoyS2g2VUw4UWFtXzhLaG1BQ1huWVpFeFNiNEF6TExubkxWbVp5b3h2TWg3XzBjbHhoUWZnWnF6V240MU5YcEVDeXZTNTlPRUtmdU1HRkRNTkRsaUFn?oc=5
+  Summary: Quordle hints and answers for Sunday, December 20 (game #1791) TechRadar Today's Quordle Answers and Hints for December 19, 2026 Sportskeeda Quordle Hint Today: Sunday, December 20 Clues And Answers Yahoo Tech Quordle hi
+
+- [Economic Times Tech] Microsoft sued over technology used in AI processing chips
+  Published: Sat, 19 Dec 2026 12:31:02 +0530
+  URL: https://economictimes.indiatimes.com/tech/technology/microsoft-sued-over-technology-used-in-ai-processing-chips/articleshow/136870384.cms
+  Summary: Patent owner Neural AI said in a complaint filed on Thursday that Microsoft infringes three of its patents related to using graphics processing units (GPUs) to handle demanding AI tasks.
+
+- [Economic Times Tech] US data center power capacity likely to rise by 28 GW in 2027: Goldman Sachs
+  Published: Sat, 19 Dec 2026 10:14:59 +0530
+  URL: https://economictimes.indiatimes.com/tech/technology/us-data-center-power-capacity-likely-to-rise-by-28-gw-in-2027-goldman-sachs/articleshow/136868895.cms
+  Summary: The analysis places total US data center power capacity at 92 GW by the end of 2027, up from an earlier 90 GW estimate. This represents a 44% increase from a year earlier. In 2028, current schedules point to 52 GW of add
+
+- [Economic Times Tech] Google DeepMind interpretability lead resigns, warns AI safety work is falling behind
+  Published: Sat, 19 Dec 2026 09:00:22 +0530
+  URL: https://economictimes.indiatimes.com/tech/startups/second-google-engineer-resigns-publicly-amid-ai-concerns/articleshow/136867919.cms
+  Summary: Neel Nanda, who said he ran Google's interpretability team for three years, said on social media Friday that he doesn't think the field is on track to solve AI safety or interpretability in time. Interpretability refers 
+
+- [Economic Times Tech] Chuck Schumer says putting guardrails on AI will top Democrats' agenda in new Congress
+  Published: Sat, 19 Dec 2026 08:57:19 +0530
+  URL: https://economictimes.indiatimes.com/tech/artificial-intelligence/chuck-schumer-says-putting-guardrails-on-ai-will-top-democrats-agenda-in-new-congress/articleshow/136867818.cms
+  Summary: Democrats are preparing a wave of AI legislation that will be a sharp departure from the approach of the Republican-led Congress, which largely prioritized AI development over regulation and declined to enact restriction
+
+- [Economic Times Tech] OpenAI says its researchers often can't tell what their AI tools decided, even on key choices
+  Published: Sat, 19 Dec 2026 08:49:18 +0530
+  URL: https://economictimes.indiatimes.com/tech/artificial-intelligence/openai-says-its-researchers-often-cant-tell-what-their-ai-tools-decided-even-on-key-choices/articleshow/136867779.cms
+  Summary: The findings point to what could be a growing problem in the industry. As autonomous agents take on more of the work of building AI, machines may end up making more of the key decisions about the technology.
+
+- [Livemint Tech] Vivo V80 FE, Oppo Reno 16c or Nothing 4a Pro: What do you get for your money? Price, camera and battery compared
+  Published: Sun, 20 Dec 2026 11:12:27 +0530
+  URL: https://www.livemint.com/technology/gadgets/vivo-v80-fe-oppo-reno-16c-or-nothing-4a-pro-what-do-you-get-for-your-money-price-camera-and-battery-compared-11797744033479.html
+  Summary: Vivo V80 FE, Oppo Reno 16c and Nothing Phone 4a Pro compete around ₹50,000 in India. Here's how the three smartphones compare on price, display, cameras, processors and battery capacity.
+
+- [Livemint Tech] Vivo V80 FE vs Vivo V80 vs Vivo V70 FE: Which is better? Check price, camera, display, battery, other specifications
+  Published: Sun, 20 Dec 2026 11:10:36 +0530
+  URL: https://www.livemint.com/technology/gadgets/vivo-v80-fe-vs-vivo-v80-vs-vivo-v70-fe-which-is-better-check-price-camera-display-battery-other-specifications-11797743727859.html
+  Summary: The V80 FE brings several upgrades over its predecessor, including a more powerful chipset and ZEISS-backed cameras. So, how does it compares to V70 FE and V80 in terms of price and specifications?
+
+- [Livemint Tech] Higher taxes, redistribution only viable answer to AI job displacement: Microsoft AI CEO Mustafa Suleyman
+  Published: Sun, 20 Dec 2026 08:59:39 +0530
+  URL: https://www.livemint.com/technology/higher-taxes-redistribution-only-viable-answer-to-ai-job-displacement-microsoft-ai-ceo-mustafa-suleyman-11797737380213.html
+  Summary: Microsoft AI CEO Mustafa Suleyman stated that artificial intelligence (AI) will cause a "massive displacement" of jobs in the coming years and argued that higher taxes to redistribute wealth and fund some form of univers
+
+- [Livemint Tech] iPhone 18, 18e and Air 2 dummy units leak: Dynamic Island, dual cameras and other design changes tipped for 2027
+  Published: Sat, 19 Dec 2026 23:19:29 +0530
+  URL: https://www.livemint.com/technology/iphone-18-18e-and-air-2-dummy-units-leak-dynamic-island-dual-cameras-and-other-design-changes-tipped-for-2027-11797699368684.html
+  Summary: Leaked dummy units suggest the iPhone 18 could get a redesigned camera, the iPhone 18e may feature Dynamic Island and a larger display, while the iPhone Air 2 could add a second camera with a thicker body.
+
+- [Livemint Tech] James Bond video game sequel announced: What IO Interactive and Amazon MGM Studios are planning after 007 First Light
+  Published: Sat, 19 Dec 2026 20:43:59 +0530
+  URL: https://www.livemint.com/technology/james-bond-video-game-sequel-announced-what-io-interactive-and-amazon-mgm-studios-are-planning-after-007-first-light-11797692450685.html
+  Summary: James Bond is returning to video games with a sequel to 007 First Light. IO Interactive and Amazon MGM Studios have confirmed that development is underway after the first game sold over 5 million copies worldwide.
+
+- [Inc42] Rockets, Drones, And AI: Inside India’s 2026 Unicorn Class
+  Published: Sun, 20 Dec 2026 03:30:37 +0000
+  URL: https://inc42.com/buzz/rockets-drones-and-ai-inside-indias-2026-unicorn-class/
+  Summary: India’s unicorn class of 2026 could build you an app, handle your payments, deliver your order, and even put a…
+
+- [Inc42] AI Will Bring Another Golden Age Of Entrepreneurship For India: Kanwal Rekhi
+  Published: Sun, 20 Dec 2026 03:30:22 +0000
+  URL: https://inc42.com/buzz/with-ai-i-see-a-golden-age-of-entrepreneurship-for-india-kanwal-rekhi/
+  Summary: When IBM introduced PCs to businesses in 1982, Kanwal Rekhi saw an opportunity few at the time considered worth pursuing:…
+
+- [Inc42] Indian Startup IPO Tracker 2026
+  Published: Sat, 19 Dec 2026 23:41:54 +0000
+  URL: https://inc42.com/features/indian-startup-ipo-tracker-2026/
+  Summary: Dalal Street emerged as a founder’s paradise in 2025, with 18 Indian startups listing on the bourses and collectively mopping…
+
+- [Inc42] [Update] PhysicsWallah Picks Up 30% Stake In College Vidya For ₹60 Cr
+  Published: Sat, 19 Dec 2026 23:31:07 +0000
+  URL: https://inc42.com/buzz/physicswallah-to-buy-stakes-in-college-vidya-teamlease-edtech-for-%e2%82%b9134-cr/
+  Summary: Update | December 20, 2026, 05:01 IST Weeks after PhysicsWallah’s (PW) board approved the acquisition of a stake in College…
+
+- [Inc42] New-Age Tech Stocks Add $3.2 Bn In M-Cap This Week, Ather And Honasa Hit Fresh Highs
+  Published: Sat, 19 Dec 2026 16:11:14 +0000
+  URL: https://inc42.com/buzz/new-age-tech-stocks-add-3-2-bn-in-m-cap-this-week-ather-and-honasa-hit-fresh-highs/
+  Summary: The startup IPO momentum picked up steam towards the fag end of 2026, with the world’s third largest startup ecosystem…
+
+- [Entrackr] Funding and acquisitions in Indian startups this week [Dec 14- Dec 19]
+  Published: Sat, 19 Dec 2026 12:56:03 +0530
+  URL: https://entrackr.com/report/weekly-funding-report-weekly-funding-report/funding-and-acquisitions-in-indian-startups-this-week-dec-14-dec-19-12927593
+  Summary: This week, 28 Indian startups raised a total of $340 million across eight growth-stage, 17 early-stage and three undisclosed funding rounds. The ecosystem also witnessed one key appointment, three departures, four fund l
+
+- [Entrackr] Entrackr concludes third edition of The Spur D2C mixer in Gurugram
+  Published: Sat, 19 Dec 2026 12:37:23 +0530
+  URL: https://entrackr.com/event/entrackr-concludes-third-edition-of-the-spur-d2c-mixer-in-gurugram-12927506
+  Summary: Entrackr concluded the third edition of its D2C community initiative, The Spur, in Gurugram on December 17. The event, organised in partnership with PhonePe Business, brought together over 45 D2C founders, builders and i
+
+- [Entrackr] Battery Smart files DRHP to raise Rs 1,650 Cr through IPO
+  Published: Sat, 19 Dec 2026 12:37:11 +0530
+  URL: https://entrackr.com/news/battery-smart-files-drhp-to-raise-rs-1650-cr-through-ipo-12927546
+  Summary: Battery swapping startup Battery Smart has filed its draft red herring prospectus (DRHP) with the Securities and Exchange Board of India (SEBI) to raise Rs 1,650 crore through an initial public offering (IPO). The compan
+
+- [Entrackr] Exclusive: WealthQ raises Rs 22 Cr in seed round led by Chiratae Ventures
+  Published: Fri, 18 Dec 2026 14:53:12 +0530
+  URL: https://entrackr.com/exclusive/exclusive-wealthq-raises-rs-22-cr-in-seed-round-led-by-chiratae-ventures-12921429
+  Summary: AI-powered wealthtech platform WealthQ has raised Rs 22 crore (approximately $2.4 million) in its maiden funding round, led by Chiratae Ventures, with participation from Zeropearl VC. The board of WealthQ AI Pvt Ltd, the
+
+- [Entrackr] CRED reports Rs 2,846 Cr revenue and Rs 159 Cr operating loss in FY26
+  Published: Fri, 18 Dec 2026 14:06:53 +0530
+  URL: https://entrackr.com/news/cred-reports-rs-2846-cr-revenue-and-rs-159-cr-operating-loss-in-fy26-12921209
+  Summary: Fintech unicorn CRED reported operating revenue of Rs 2,846 crore in FY26, registering 4% year-on-year growth. The company also reduced its operating losses by 46% to Rs 159 crore during the fiscal year, according to a p
+
+- [TechCrunch] Kathy Hochul’s veto looks like good news for NYC surveillance pricing ban
+  Published: Sat, 19 Dec 2026 21:26:42 +0000
+  URL: https://techcrunch.com/2026/12/19/kathy-hochuls-veto-looks-like-good-news-for-nyc-surveillance-pricing-ban/
+  Summary: NYC passed a separate ban on December 12.
+
+- [TechCrunch] FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’
+  Published: Sat, 19 Dec 2026 20:43:28 +0000
+  URL: https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/
+  Summary: An air traffic controller with the Federal Aviation Administration said the “hasty integration” of an AI tool called the SMART system has left his colleagues “confused and frustrated.”
+
+- [TechCrunch] Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?
+  Published: Sat, 19 Dec 2026 20:05:57 +0000
+  URL: https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/
+  Summary: Anthropic said, "We expect this approach to be unpopular."
+
+- [TechCrunch] The Xteink X4 Classic is a great mini-reader, but it’s not really distraction-free
+  Published: Sat, 19 Dec 2026 18:00:00 +0000
+  URL: https://techcrunch.com/2026/12/19/the-xteink-x4-classic-is-a-great-mini-reader-but-its-not-really-distraction-free/
+  Summary: For the $59 it's selling for right now, the X4 Classic packs quite the punch, but beware the allure of its app store.
+
+- [TechCrunch] The best gadgets to make traveling easier this holiday season
+  Published: Sat, 19 Dec 2026 17:23:18 +0000
+  URL: https://techcrunch.com/2026/12/19/the-best-gadgets-to-make-traveling-easier-this-holiday-season/
+  Summary: Traveling can be stressful and exhausting, especially long-haul flights or roadtrips, but having the right gadgets and accessories can make any journey more comfortable and convenient.
+
+- [The Verge] These are our favorite on-sale gifts you can still grab ahead of Christmas
+  Published: 2026-12-19T13:00:00-05:00
+  URL: https://www.theverge.com/gadgets/1056581/best-christmas-gifts-on-sale-last-minute-holiday-deals-2026
+  Summary: With Christmas around the corner and Black Friday behind us, you might think you’ve missed your chance to snag a deal on a would-be holiday gift. Fortunately, that’s not the case. Many of our favorite gifts are getting s
+
+- [The Verge] The Verge’s 2026 holiday gift guide for kids
+  Published: 2026-12-19T10:00:00-05:00
+  URL: https://www.theverge.com/gadgets/1056926/best-gifts-for-kids-2026
+  Summary: Buying a great gift for a friend or loved one can be tricky, but kids can be even harder. Toy and game trends change far too often, and with so many age ranges and play styles to consider, finding a holiday gift that wil
+
+- [The Verge] The year AI got better, and the backlash got worse
+  Published: 2026-12-19T10:00:00-05:00
+  URL: https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review
+  Summary: Today, Verge senior AI reporter Hayden Field is back for our end-of-year AI review, where we dig into your questions about AI and how we cover it. And we had a lot to cover. This was the year AI went from chatbots to age
+
+- [The Verge] Of course AI can’t make GTA VI
+  Published: 2026-12-19T09:00:00-05:00
+  URL: https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games
+  Summary: The biggest and most influential piece of culture from this year is notable in large part because it was made by people. Grand Theft Auto VI, which had the biggest launch of any video game ever in the US, is a huge techn
+
+- [The Verge] It sure looks like LG tried to cheat on TV benchmarks earlier this year
+  Published: 2026-12-19T09:00:00-05:00
+  URL: https://www.theverge.com/tech/1059729/tv-companies-naming-rtings-firmware
+  Summary: A video from product test site Rtings this week found something suspicious buried in the firmware of TVs from multiple companies, including Samsung, Hisense, TCL, and LG: multiple instances of Rtings' name alongside refe
+
+- [BBC Tech] I asked an AI bot to make my phone calls. Here's what happened
+  Published: Sun, 20 Dec 2026 00:40:33 GMT
+  URL: https://www.bbc.co.uk/news/articles/cm0eve81dlxro?at_medium=RSS&at_campaign=rss
+  Summary: AI bots are making phone calls on behalf of humans in their millions - but there's a warning.
+
+- [BBC Tech] His stunning exam results sparked suspicions of AI cheating - then he was found dead
+  Published: Sat, 19 Dec 2026 23:05:29 GMT
+  URL: https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&at_campaign=rss
+  Summary: Study coach Lee Jin-woo's death casts a spotlight on the huge role exams play in determining young Koreans' futures.
+
+- [BBC Tech] 007 will return - James Bond game sequel revealed to be in the works
+  Published: Fri, 18 Dec 2026 18:08:57 GMT
+  URL: https://www.bbc.co.uk/news/articles/cxlyllyzmj93o?at_medium=RSS&at_campaign=rss
+  Summary: The studio's boss Hakan Abrak said the game will be a continuation of First Light in "many ways".
+
+- [BBC Tech] We have never seen this many cyber-attacks. This is why they're happening
+  Published: Fri, 18 Dec 2026 16:25:48 GMT
+  URL: https://www.bbc.co.uk/news/articles/cm879zv1v791o?at_medium=RSS&at_campaign=rss
+  Summary: There has been an explosion in hacking in the last two months, hitting services and big brands alike.
+
+- [BBC Tech] Meta loses legal challenge against Ofcom's Online Safety Act fines
+  Published: Fri, 18 Dec 2026 15:20:54 GMT
+  URL: https://www.bbc.co.uk/news/articles/cm4gnnnyq5pzo?at_medium=RSS&at_campaign=rss
+  Summary: Meta claims the regulator's ability to fine companies based on global revenue is "disproportionate".
