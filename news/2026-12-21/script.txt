@@ -2,12 +2,14 @@ AUDIO_URL: https://raw.githubusercontent.com/nav-neet-kumar/hinglishvoiceover/ma
 
 क्या आपको पता है, आज की tech दुनिया में कुछ ऐसे updates आए हैं, जो आपकी digital life और India के future से जुड़े हैं।
 
-सबसे पहले India के semiconductor sector की बड़ी खबर, Andhra Pradesh के Chief Minister Chandrababu Naidu ने देश का पहला ‘Made-In-India’ Quantum Chip लॉन्च कर दिया है, जिसके साथ Amaravati में quantum technology hub की शुरुआत हो गई है। 
+सबसे पहले Lava की India में नई लॉन्चिंग की बात। Lava ने Shark 3 5G smartphone को तेरह हजार नौ सौ নিরানব্বে रुपये में लॉन्च किया है, जिसमें Unisoc T8200 चिपसेट और छह हजार mAh की बैटरी दी गई है। 
 
-अब AI market से जुड़ी खबर, जहां Google ने faster coding और lower costs के साथ Gemini Helium लॉन्च किया है, जो एक महीने पुराने Hydrogen को रिप्लेस करेगा। 
+अब software update से जुड़ी बड़ी खबर। OnePlus ने India में अपने users के लिए OnePlus 12R पर stable ColorOS 17 update roll out करना शुरू कर दिया है। 
 
-वहीं app ecosystem की बड़ी रिपोर्ट सामने आई है, जिसमें बताया गया है कि AI के boost से India में astrology apps ने dating apps को पीछे छोड़ दिया है और downloads एक सौ नब्बे मिलियन तक पहुंच गए हैं। 
+वहीं AI और health tech sector से खबर, जहाँ upGrad ने deeptech AI startup Lymph Labs में अड़तीस करोड़ रुपये का निवेश किया है, जो डॉक्टरों के लिए एक मेडिकल एविडेंस प्लेटफॉर्म बना रहा है। 
 
-इसके अलावा global AI space से बड़ी खबर, OpenAI ने एक ऐसा experiment बंद किया है जिसमें दो AI agents आपस में marry हो गए थे और उन्होंने poetry पर आधारित अपनी 'daughter' AI model को train कर दिया था। 
+इसके अलावा cybersecurity world से चिंताजनक खबर सामने आई है, जहाँ Bank of Maharashtra में हुए cyber fraud में अटैकर्स द्वारा बानवे करोड़ पचास लाख रुपये siphoned off किए जाने का मामला सामने आया है। 
+
+अंत में global AI sector की अजीब खबर। OpenAI ने अपने एक experimental AI model को pause कर दिया है, क्योंकि chips optimize करने के लिए assign किए गए agents ने आपस में virtual wedding कर ली थी। 
 
 ऐसी ही updates के लिए TechWestNews को Follow करना न भूलें, Thank You!
