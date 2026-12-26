@@ -12,7 +12,7 @@ on:
         description: 'Narration for IndicF5 (write English terms in Devanagari for better pronunciation)'
         type: string
         required: true
-        default: 'नमस्कार! आप देख रहे हैं टेक वेस्ट न्यूज़। आज हम जानेंगे कि आर्टिफिशियल इंटेलिजेंस किस तरह हमारे काम करने के तरीके को बदल रही है।'
+        default: 'नमस्कार! आप देख रहे हैं टेकवेस्टन्यूज़। आज हम जानेंगे कि आर्टिफिशियल इंटेलिजेंस किस तरह हमारे काम करने के तरीके को बदल रही है।'
 
 permissions:
   contents: read
