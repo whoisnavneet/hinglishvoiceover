@@ -1,8 +1,9 @@
 name: Daily Tech Reel Audio
 
 on:
-  schedule:
-    - cron: '30 2 * * *'   # Runs daily at 02:30 UTC (8:00 AM IST)
+  # Paused while daily_motion_reel.yml handles scheduled editions.
+  # schedule:
+  #   - cron: '30 2 * * *'   # 8:00 AM IST
   workflow_dispatch:        # Lets you trigger it manually or from Telegram
     inputs:
       topic:
