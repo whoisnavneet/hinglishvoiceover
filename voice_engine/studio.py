@@ -1,0 +1,69 @@
+"""Private Studio runner. Only the opaque job ID reaches GitHub Actions."""
+import hashlib
+import hmac
+import json
+import os
+from pathlib import Path
+import re
+import tempfile
+import time
+import wave
+
+import requests
+
+JOB = os.environ['JOB_ID']
+RUN = os.environ['GITHUB_RUN_ID']
+BASE = 'https://voice.webline.cloud/internal/'
+if not re.fullmatch('[a-f0-9]{32}', JOB):
+    raise ValueError('Invalid job')
+
+
+def callback(action, payload=None):
+    data = payload if isinstance(payload, bytes) else json.dumps(payload or {}).encode()
+    timestamp = str(int(time.time()))
+    digest = hashlib.sha256(data).hexdigest()
+    message = f'{action}:{JOB}:{RUN}:{timestamp}:{digest}'.encode()
+    sig = hmac.new(os.environ['TELEGRAM_BOT_TOKEN'].strip().encode(), message, 'sha256').hexdigest()
+    r = requests.post(BASE + action, data=data, timeout=50, allow_redirects=False,
+                      headers={'X-Job': JOB, 'X-Run': RUN, 'X-Time': timestamp, 'X-Signature': sig})
+    if r.status_code != 200:
+        raise RuntimeError(f'{action} HTTP {r.status_code}')
+    return r.json()
+
+
+def execute():
+    from voice_engine import indicf5_benchmark as engine
+    from voice_engine.presenter_post import finish
+    job = callback('claim')
+    gpu = 0
+    stage = 'validating reference and models'
+    try:
+        ref = engine.validate_reference(Path('voice_engine/voice_samples/indicf5_voice_reference.wav').read_bytes())
+        rev = engine.MODEL_REVISION
+        with engine.app.run():
+            models = engine.prepare_models.remote(rev, os.environ['HF_TOKEN'].strip())
+            stage = 'generating speech'
+            callback('generating')
+            started = time.monotonic()
+            try:
+                audio, metrics, _ = engine.synthesize.remote(job['text'], ref, '', rev, *models, job['speed'])
+            finally:
+                gpu = round(time.monotonic() - started, 2)
+        stage = 'finishing audio'
+        callback('finishing', {'gpu': gpu})
+        with tempfile.TemporaryDirectory() as tmp:
+            raw, final = Path(tmp)/'raw.wav', Path(tmp)/'speech.wav'
+            raw.write_bytes(audio)
+            finish(raw, final)
+            with wave.open(str(final)) as w:
+                if w.getnframes() < 2400:
+                    raise ValueError('Too short')
+            stage = 'saving audio'
+            callback('upload', final.read_bytes())
+    except Exception:
+        callback('failed', {'error': stage, 'gpu': gpu})
+        raise RuntimeError('Studio failed while ' + stage) from None
+
+
+if __name__ == '__main__':
+    execute()
