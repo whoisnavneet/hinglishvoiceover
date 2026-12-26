@@ -46,7 +46,7 @@ def finish(src, dst):
             w.writeframes(b"".join(out))
         subprocess.run([
             "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(tmp),
-            "-af", "highpass=f=65,acompressor=threshold=0.1:ratio=2.5:attack=10:release=120:makeup=1,loudnorm=I=-16:TP=-1.5:LRA=7,aresample=24000,alimiter=limit=0.84:level=false",
+            "-af", "highpass=f=65,equalizer=f=180:t=q:w=0.8:g=1,equalizer=f=2800:t=q:w=1:g=1.5,acompressor=threshold=0.1:ratio=2.5:attack=10:release=120:makeup=1,loudnorm=I=-14:TP=-1.5:LRA=7,aresample=24000,alimiter=limit=0.84:level=false",
             "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", str(dst)
         ], check=True)
     with wave.open(str(dst), "rb") as w:
