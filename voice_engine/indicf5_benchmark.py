@@ -73,8 +73,10 @@ image = (
     .pip_install(
         "torch==2.5.1", "torchaudio==2.5.1",
         "transformers==4.49.0", "numpy==1.26.4",
+        "pyarrow==19.0.1", "datasets==3.3.2", "pandas==2.2.3",
         "git+https://github.com/ai4bharat/IndicF5.git@" + SOURCE_COMMIT,
     )
+    .run_commands("python -c \"import numpy, pyarrow, pandas, datasets; from f5_tts.infer.utils_infer import load_model, load_vocoder; print('IndicF5 dependency import check passed')\"")
     .env({"HF_HOME": CACHE, "HF_HUB_DISABLE_TELEMETRY": "1"})
 )
 
