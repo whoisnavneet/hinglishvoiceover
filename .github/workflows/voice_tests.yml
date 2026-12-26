@@ -1,0 +1,36 @@
+name: Voice Studio development tests
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: Studio development session ID
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  speech:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - run: echo "TEST_STARTED=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare CPU runner
+        run: |
+          python -m compileall -q voice_engine
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python -m pip install -q requests modal==1.7.1 huggingface_hub==0.36.2
+      - name: Run timed voice regression tests
+        env:
+          JOB_ID: ${{ inputs.job_id }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python -m voice_engine.regression_session
