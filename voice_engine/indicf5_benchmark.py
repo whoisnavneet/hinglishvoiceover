@@ -80,38 +80,113 @@ image = (
     .env({"HF_HOME": CACHE, "HF_HUB_DISABLE_TELEMETRY": "1"})
 )
 
+MODEL_REVISION = "fb652a96e508091045890dae5bb99fe511facbcf"
+VOCODER = "charactr/vocos-mel-24khz"
+ARCHITECTURE = dict(dim=1024, depth=22, heads=16, ff_mult=2, text_dim=512, conv_layers=4)
+
+def load_components(model_dir, vocoder_dir, device):
+    """Load the pinned IndicF5 architecture and actual checkpoint without AutoModel or torch.compile."""
+    from f5_tts.model import DiT
+    from f5_tts.infer.utils_infer import load_model, load_vocoder
+    from safetensors import safe_open
+
+    model = load_model(
+        DiT, ARCHITECTURE, mel_spec_type="vocos",
+        vocab_file=str(Path(model_dir) / "checkpoints/vocab.txt"), device=device,
+    )
+    vocoder = load_vocoder(vocoder_name="vocos", is_local=True, local_path=str(vocoder_dir), device=device)
+    with safe_open(str(Path(model_dir) / "model.safetensors"), framework="pt", device="cpu") as checkpoint:
+        keys = list(checkpoint.keys())
+        for module, prefix, required in ((model, "ema_model.", True), (vocoder, "vocoder.", False)):
+            expected = module.state_dict()
+            mapped = {}
+            for key in keys:
+                if key.startswith(prefix):
+                    name = key[len(prefix):]
+                    if name.startswith("_orig_mod."):
+                        name = name[len("_orig_mod."):]
+                    if name in mapped:
+                        raise RuntimeError(f"Duplicate checkpoint key: {prefix}{name}")
+                    mapped[name] = key
+            if not mapped and not required:
+                print("Using verified upstream Vocos weights.", flush=True)
+                continue
+            # Historical mel buffers are recreated by torchaudio rather than learned.
+            for name in ("mel_spec.mel_stft.mel_scale.fb", "mel_spec.mel_stft.spectrogram.window"):
+                if name not in expected:
+                    mapped.pop(name, None)
+            missing = set(expected) - set(mapped)
+            unexpected = set(mapped) - set(expected)
+            if missing or unexpected:
+                raise RuntimeError(f"{prefix} checkpoint mismatch: missing={sorted(missing)[:12]}, unexpected={sorted(unexpected)[:12]}")
+            for name, tensor in expected.items():
+                shape = tuple(checkpoint.get_slice(mapped[name]).get_shape())
+                if shape != tuple(tensor.shape):
+                    raise RuntimeError(f"{prefix}{name} shape mismatch: {shape} != {tuple(tensor.shape)}")
+            module.load_state_dict({name: checkpoint.get_tensor(key) for name, key in mapped.items()}, strict=True)
+            print(f"{prefix} verified and loaded: {len(mapped)} tensors", flush=True)
+    return model.eval(), vocoder.eval()
+
+@app.function(
+    image=image, cpu=2, memory=8192,
+    min_containers=0, max_containers=1, scaledown_window=5,
+    timeout=600, startup_timeout=900, retries=0, volumes={CACHE: volume},
+)
+def prepare_models(revision: str, hf_token: str):
+    """Validate exact weights and dependencies on temporary CPU, before allocating a GPU."""
+    from huggingface_hub import snapshot_download
+    if revision != MODEL_REVISION:
+        raise RuntimeError("Unreviewed model revision")
+    model_dir = snapshot_download(
+        MODEL, revision=revision, token=hf_token, cache_dir=CACHE + "/hub",
+        allow_patterns=["model.safetensors", "checkpoints/vocab.txt"],
+    )
+    vocoder_dir = snapshot_download(
+        VOCODER, token=False, cache_dir=CACHE + "/hub",
+        allow_patterns=["config.yaml", "pytorch_model.bin"],
+    )
+    volume.commit()
+    load_components(model_dir, vocoder_dir, "cpu")
+    print("CPU model and checkpoint validation passed; no GPU used.", flush=True)
+    return model_dir, vocoder_dir
+
 @app.function(
     image=image, gpu="T4", cpu=2, memory=8192,
     min_containers=0, max_containers=1, scaledown_window=5,
     timeout=600, startup_timeout=900, retries=0,
     volumes={CACHE: volume},
 )
-def synthesize(text: str, reference: bytes, transcript: str, revision: str, hf_token: str):
+def synthesize(text: str, reference: bytes, transcript: str, revision: str, model_dir: str, vocoder_dir: str):
     import numpy as np
     import soundfile as sf
     import torch
-    from huggingface_hub import snapshot_download
-    from transformers import AutoModel
+    from f5_tts.infer.utils_infer import infer_process, preprocess_ref_audio_text
 
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA unavailable; CPU inference is disabled")
+    volume.reload()
     torch.manual_seed(42)
     started = time.monotonic()
-    snapshot = snapshot_download(
-        MODEL, revision=revision, token=hf_token,
-        cache_dir=CACHE + "/hub",
-    )
-    volume.commit()
-    del hf_token
-    model = AutoModel.from_pretrained(snapshot, trust_remote_code=True, local_files_only=True)
+    model, vocoder = load_components(model_dir, vocoder_dir, "cuda")
+    torch.cuda.synchronize()
     loaded = time.monotonic()
     with tempfile.TemporaryDirectory() as tmp:
         reference_path = Path(tmp) / "reference.wav"
         reference_path.write_bytes(reference)
-        with torch.inference_mode():
-            audio = model(text, ref_audio_path=str(reference_path), ref_text=transcript)
+        prepared_path, prepared_text = preprocess_ref_audio_text(str(reference_path), transcript, device="cuda")
+        try:
+            with torch.inference_mode():
+                audio, sample_rate, _ = infer_process(
+                    prepared_path, prepared_text, text, model, vocoder,
+                    mel_spec_type="vocos", device="cuda",
+                )
+        finally:
+            if prepared_path != str(reference_path):
+                Path(prepared_path).unlink(missing_ok=True)
     torch.cuda.synchronize()
     elapsed = time.monotonic() - loaded
+    if sample_rate != 24000:
+        raise RuntimeError(f"Unexpected sample rate: {sample_rate}")
     if isinstance(audio, torch.Tensor):
         audio = audio.detach().cpu().numpy()
     audio = np.asarray(audio)
@@ -141,7 +216,8 @@ def main():
     token = os.environ["HF_TOKEN"]
     revision = os.environ["INDICF5_REVISION"]
     reference = validate_reference(DEMO_PATH.read_bytes())
-    audio, metrics = synthesize.remote(TEST_TEXT, reference, DEMO_TRANSCRIPT, revision, token)
+    model_dir, vocoder_dir = prepare_models.remote(revision, token)
+    audio, metrics = synthesize.remote(TEST_TEXT, reference, DEMO_TRANSCRIPT, revision, model_dir, vocoder_dir)
     output = Path("voice_engine/test_output")
     output.mkdir(parents=True, exist_ok=True)
     (output / "hinglish.wav").write_bytes(audio)
