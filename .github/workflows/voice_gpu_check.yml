@@ -28,9 +28,23 @@ jobs:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
         run: |
-          set -euo pipefail
-          if [[ -z "${MODAL_TOKEN_ID}" || -z "${MODAL_TOKEN_SECRET}" ]]; then
-            echo "::error::Set MODAL_TOKEN_ID and MODAL_TOKEN_SECRET in repository Actions secrets."
-            exit 1
-          fi
-          modal run voice_engine/modal_gpu_check.py
+          python - <<'PY'
+          import os
+          import re
+          import subprocess
+          import sys
+
+          env = os.environ.copy()
+          for name, prefix in (("MODAL_TOKEN_ID", "ak-"), ("MODAL_TOKEN_SECRET", "as-")):
+              original = env.get(name, "")
+              value = original.strip()
+              while len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
+                  value = value[1:-1].strip()
+              if not re.fullmatch(re.escape(prefix) + r"[A-Za-z0-9_-]+", value):
+                  sys.exit(f"::error::{name} has an invalid format. Store only the token value, not the entire Modal command.")
+              # Mask the normalized credential as well as the original Actions secret.
+              print(f"::add-mask::{value}", flush=True)
+              env[name] = value
+              print(f"{name}: format check passed; surrounding whitespace/quotes removed: {value != original}", flush=True)
+          subprocess.run(["modal", "run", "voice_engine/modal_gpu_check.py"], env=env, check=True)
+          PY
