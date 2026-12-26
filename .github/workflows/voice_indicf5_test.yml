@@ -22,8 +22,10 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install client SDKs
-        run: python -m pip install "modal>=1,<2" "huggingface_hub>=0.28,<1"
-      - name: Validate access and run one T4 inference
+        run: python -m pip install "modal==1.7.1" "huggingface_hub==0.36.2"
+      - name: Check Python syntax
+        run: python -m py_compile voice_engine/indicf5_benchmark.py
+      - name: Validate access and CPU checkpoint before T4 inference
         env:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
@@ -35,6 +37,7 @@ jobs:
           import subprocess
           import sys
           from huggingface_hub import HfApi, hf_hub_download
+          from voice_engine.indicf5_benchmark import MODEL_REVISION
 
           env = os.environ.copy()
           for name, prefix in (("MODAL_TOKEN_ID", "ak-"), ("MODAL_TOKEN_SECRET", "as-"), ("HF_TOKEN", "hf_")):
@@ -46,9 +49,12 @@ jobs:
               print(f"::add-mask::{value}", flush=True)
               env[name] = value
           try:
-              model = HfApi().model_info("ai4bharat/IndicF5", token=env["HF_TOKEN"])
-              if not model.sha:
-                  raise ValueError("No model revision returned")
+              model = HfApi().model_info("ai4bharat/IndicF5", revision=MODEL_REVISION, token=env["HF_TOKEN"])
+              if model.sha != MODEL_REVISION:
+                  raise ValueError("Unexpected model revision")
+              filenames = {item.rfilename for item in model.siblings or []}
+              if not {"config.json", "model.safetensors", "checkpoints/vocab.txt"} <= filenames:
+                  raise ValueError("Required model files are missing")
               hf_hub_download("ai4bharat/IndicF5", "config.json", revision=model.sha, token=env["HF_TOKEN"])
           except Exception as exc:
               sys.exit(f"::error::IndicF5 access check failed ({type(exc).__name__}). Accept model conditions and check HF_TOKEN. No GPU started.")
