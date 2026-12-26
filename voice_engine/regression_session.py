@@ -28,7 +28,7 @@ def run():
                 break
             stop = min(stop, time.monotonic() + item['remaining'])
             if not item.get('job'):
-                time.sleep(min(4, max(0, stop-time.monotonic())))
+                time.sleep(min(2, max(0, stop-time.monotonic())))
                 continue
             tested += 1
             try:

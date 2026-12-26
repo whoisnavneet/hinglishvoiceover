@@ -1,10 +1,12 @@
 """Daily TechWestNews voice and kinetic typography reel. Run from the repo root."""
+from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
 import json
 import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 import wave
 
@@ -33,20 +35,31 @@ def load_edition(folder):
 
 
 def generate(parts, tmp):
-    from voice_engine import indicf5_benchmark as engine
+    # Use the same module layout and credentials as the tested Studio runner.
+    for name in ('MODAL_TOKEN_ID', 'MODAL_TOKEN_SECRET', 'HF_TOKEN'):
+        os.environ[name] = os.environ[name].strip().strip(chr(34)+chr(39)).strip()
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import indicf5_benchmark as engine
     from voice_engine.presenter_post import finish
     reference = engine.validate_reference(Path('voice_engine/voice_samples/indicf5_voice_reference.wav').read_bytes())
     revision = engine.MODEL_REVISION
-    transcript = ''
     with engine.app.run():
         models = engine.prepare_models.remote(revision, os.environ['HF_TOKEN'])
-        for i, part in enumerate(parts):
-            audio, _, transcript = engine.synthesize.remote(
-                part['spoken'], reference, transcript, revision, *models, 1.08)
-            (tmp / f'{i}.wav').write_bytes(audio)
-    # Exit the ephemeral Modal app before CPU mastering or rendering.
-    for i in range(len(parts)):
-        finish(tmp / f'{i}.wav', tmp / f'{i}-final.wav')
+        clips, metrics, _ = engine.synthesize.remote(
+            [p['spoken'] for p in parts], reference, '', revision, *models, 1.08,
+            cache_personal=True)
+    print('Voice timing:', json.dumps(metrics))
+    if len(clips) != len(parts):
+        raise ValueError('Missing voice segments')
+
+    def master(i):
+        src = tmp / f'{i}.wav'
+        src.write_bytes(clips[i])
+        finish(src, tmp / f'{i}-final.wav')
+
+    # Only CPU work remains. Preserve the original index for captions and merging.
+    with ThreadPoolExecutor(max_workers=min(3, os.cpu_count() or 1)) as pool:
+        list(pool.map(master, range(len(clips))))
 
 
 def merge(parts, tmp, destination):
@@ -133,11 +146,16 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text"""]
 def deliver(folder):
     import requests
     base = 'https://api.telegram.org/bot' + os.environ['TELEGRAM_BOT_TOKEN'].strip()
+    with requests.Session() as http:
+        _send_files(http, base, folder)
+
+
+def _send_files(http, base, folder):
     for name in ('reel.mp4','script.txt','sources.txt','audio.wav','captions.srt'):
         field = 'video' if name.endswith('.mp4') else 'document'
         with (folder/name).open('rb') as f:
             try:
-                r = requests.post(base + '/send' + field.title(), timeout=120,
+                r = http.post(base + '/send' + field.title(), timeout=120,
                     data={'chat_id':os.environ['TELEGRAM_CHAT_ID'].strip(),
                           'caption':f'TechWestNews • {folder.name} • {name}'}, files={field:f})
                 if not r.ok or not r.json()['ok']:

@@ -1,5 +1,6 @@
 """Manual IndicF5 inference benchmark; no persistent GPU service."""
 import base64
+import hashlib
 import io
 import json
 import os
@@ -127,71 +128,80 @@ def load_components(model_dir, vocoder_dir, device):
             print(f"{prefix} verified and loaded: {len(mapped)} tensors", flush=True)
     return model.eval(), vocoder.eval()
 
+def _snapshot(download, repo, paths, token=False, revision=None):
+    """Prefer the existing volume, but repair incomplete snapshots from upstream."""
+    for local in (True, False):
+        try:
+            directory = download(
+                repo, revision=revision, token=token, cache_dir=CACHE + "/hub",
+                allow_patterns=paths, local_files_only=local,
+            )
+            files = [Path(directory) / name for name in paths]
+            if all(f.is_file() and f.stat().st_size > 0 for f in files):
+                return directory, files
+        except (OSError, ValueError):
+            if not local:
+                raise
+    raise RuntimeError(f"Incomplete model cache: {repo}")
+
+
+def _marker(files):
+    # A change to the code revision, resolved snapshot, size or mtime requires
+    # another full CPU preflight. GPU loading always validates every tensor.
+    entries = []
+    for f in files:
+        stat = f.stat()
+        entries.append((str(f.resolve()), stat.st_size, stat.st_mtime_ns))
+    tag = json.dumps([SOURCE_COMMIT, MODEL_REVISION, ARCHITECTURE, entries])
+    return Path(CACHE) / ("checked-v1-" + hashlib.sha256(tag.encode()).hexdigest())
+
+
 @app.function(
     image=image, cpu=2, memory=8192,
     min_containers=0, max_containers=1, scaledown_window=5,
     timeout=600, startup_timeout=900, retries=0, volumes={CACHE: volume},
 )
 def prepare_models(revision: str, hf_token: str):
-    """Validate exact weights and dependencies on temporary CPU, before allocating a GPU."""
+    """Check cached weights before GPU allocation, once per distinct snapshot."""
     from huggingface_hub import snapshot_download
     if revision != MODEL_REVISION:
         raise RuntimeError("Unreviewed model revision")
-    # Private local runs can reuse the already authenticated, populated model cache
-    # without copying the Hugging Face token onto the user's laptop.
-    model_dir = snapshot_download(
-        MODEL, revision=revision, token=hf_token or False, cache_dir=CACHE + "/hub",
-        allow_patterns=["model.safetensors", "checkpoints/vocab.txt"],
-        local_files_only=not bool(hf_token),
-    )
-    vocoder_dir = snapshot_download(
-        VOCODER, token=False, cache_dir=CACHE + "/hub",
-        allow_patterns=["config.yaml", "pytorch_model.bin"],
-        local_files_only=not bool(hf_token),
-    )
-    volume.commit()
-    load_components(model_dir, vocoder_dir, "cpu")
-    print("CPU model and checkpoint validation passed; no GPU used.", flush=True)
+    model_dir, model_files = _snapshot(snapshot_download, MODEL,
+        ["model.safetensors", "checkpoints/vocab.txt"], hf_token or False, revision)
+    vocoder_dir, vocoder_files = _snapshot(snapshot_download, VOCODER,
+        ["config.yaml", "pytorch_model.bin"])
+    marker = _marker(model_files + vocoder_files)
+    if not marker.is_file():
+        load_components(model_dir, vocoder_dir, "cpu")
+        marker.touch()
+        volume.commit()
     return model_dir, vocoder_dir
 
-@app.function(
-    image=image, gpu="T4", cpu=2, memory=8192,
-    min_containers=0, max_containers=1, scaledown_window=5,
-    timeout=600, startup_timeout=900, retries=0,
-    volumes={CACHE: volume},
-)
-def synthesize(text: str, reference: bytes, transcript: str, revision: str, model_dir: str, vocoder_dir: str, speed: float = 1.0):
+
+def _save_transcript(path, text):
+    """Only the built-in personal reference is eligible. Never cache a script."""
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", dir=CACHE, encoding="utf-8", delete=False) as f:
+            f.write(text)
+        os.replace(f.name, path)
+        volume.commit()
+    except Exception as exc:
+        # Failure to save this optional hint must not lose a completed generation.
+        print("Reference cache write skipped:", type(exc).__name__)
+
+
+def _read_transcript(path):
+    try:
+        value = path.read_text(encoding="utf-8").strip()
+    except (OSError, UnicodeError):
+        return ""
+    return value if len(value) <= 2000 and any(c.isalnum() for c in value) else ""
+
+
+def _encode(audio, sample_rate):
     import numpy as np
     import soundfile as sf
     import torch
-    from f5_tts.infer.utils_infer import infer_process, preprocess_ref_audio_text
-
-    if not torch.cuda.is_available():
-        raise RuntimeError("CUDA unavailable; CPU inference is disabled")
-    volume.reload()
-    torch.manual_seed(42)
-    started = time.monotonic()
-    model, vocoder = load_components(model_dir, vocoder_dir, "cuda")
-    torch.cuda.synchronize()
-    loaded = time.monotonic()
-    with tempfile.TemporaryDirectory() as tmp:
-        reference_path = Path(tmp) / "reference.wav"
-        reference_path.write_bytes(reference)
-        prepared_path, prepared_text = preprocess_ref_audio_text(str(reference_path), transcript, device="cuda")
-        if not any(ch.isalnum() for ch in prepared_text):
-            Path(prepared_path).unlink(missing_ok=True)
-            raise RuntimeError("Reference transcription was empty; provide the exact spoken text.")
-        try:
-            with torch.inference_mode():
-                audio, sample_rate, _ = infer_process(
-                    prepared_path, prepared_text, text, model, vocoder,
-                    mel_spec_type="vocos", device="cuda", speed=speed,
-                )
-        finally:
-            if prepared_path != str(reference_path):
-                Path(prepared_path).unlink(missing_ok=True)
-    torch.cuda.synchronize()
-    elapsed = time.monotonic() - loaded
     if sample_rate != 24000:
         raise RuntimeError(f"Unexpected sample rate: {sample_rate}")
     if isinstance(audio, torch.Tensor):
@@ -204,19 +214,81 @@ def synthesize(text: str, reference: bytes, transcript: str, revision: str, mode
         raise RuntimeError("Invalid audio output")
     if float(np.max(np.abs(audio))) < 1e-4:
         raise RuntimeError("Model returned silence")
+    buffer = io.BytesIO()
+    sf.write(buffer, audio, 24000, format="WAV", subtype="PCM_16")
+    return buffer.getvalue(), audio.size
+
+
+@app.function(
+    image=image, gpu="T4", cpu=2, memory=8192,
+    min_containers=0, max_containers=1, scaledown_window=5,
+    timeout=600, startup_timeout=900, retries=0,
+    volumes={CACHE: volume},
+)
+def synthesize(text: str | list[str], reference: bytes, transcript: str, revision: str,
+               model_dir: str, vocoder_dir: str, speed: float = 1.0,
+               cache_personal: bool = False):
+    """One GPU allocation, one model load and one reference pass per request."""
+    import torch
+    from f5_tts.infer.utils_infer import infer_process, preprocess_ref_audio_text
+
+    single = isinstance(text, str)
+    parts = [text] if single else text
+    if not 1 <= len(parts) <= 7 or any(not t.strip() or len(t) > 500 for t in parts):
+        raise ValueError("Invalid narration segments")
+    if revision != MODEL_REVISION or not torch.cuda.is_available():
+        raise RuntimeError("Expected pinned revision and CUDA")
+    volume.reload()
+    cache_file = None
+    if cache_personal and not transcript:
+        ref_id = hashlib.sha256(reference).hexdigest()
+        cache_file = Path(CACHE) / f"personal-v1-{revision}-{ref_id}.txt"
+        transcript = _read_transcript(cache_file)
+    torch.manual_seed(42)
+    started = time.monotonic()
+    model, vocoder = load_components(model_dir, vocoder_dir, "cuda")
+    torch.cuda.synchronize()
+    loaded = time.monotonic()
+    clips, frames = [], 0
+    with tempfile.TemporaryDirectory() as tmp:
+        reference_path = Path(tmp) / "reference.wav"
+        reference_path.write_bytes(reference)
+        prepared_path, prepared_text = preprocess_ref_audio_text(str(reference_path), transcript, device="cuda")
+        try:
+            if not any(ch.isalnum() for ch in prepared_text):
+                raise RuntimeError("Empty reference transcription")
+            prepared = time.monotonic()
+            with torch.inference_mode():
+                for part in parts:
+                    audio, rate, _ = infer_process(
+                        prepared_path, prepared_text, part, model, vocoder,
+                        mel_spec_type="vocos", device="cuda", speed=speed,
+                    )
+                    wav, count = _encode(audio, rate)
+                    clips.append(wav)
+                    frames += count
+        finally:
+            if prepared_path != str(reference_path):
+                Path(prepared_path).unlink(missing_ok=True)
+    torch.cuda.synchronize()
+    finished = time.monotonic()
     used = torch.cuda.max_memory_allocated()
     if used == 0:
         raise RuntimeError("No PyTorch GPU allocation recorded; refusing CPU-only result")
-    buffer = io.BytesIO()
-    sf.write(buffer, audio, 24000, format="WAV", subtype="PCM_16")
+    if cache_file and not transcript:
+        _save_transcript(cache_file, prepared_text)
     metrics = {
         "gpu": torch.cuda.get_device_name(0), "model_revision": revision,
-        "speed": speed, "sample_rate": 24000, "audio_seconds": round(audio.size / 24000, 3),
+        "speed": speed, "sample_rate": 24000, "audio_seconds": round(frames / 24000, 3),
         "load_seconds": round(loaded - started, 3),
-        "inference_seconds": round(elapsed, 3),
+        "inference_seconds": round(finished - loaded, 3),
+        "reference_seconds": round(prepared - loaded, 3),
+        "synthesis_seconds": round(finished - prepared, 3),
+        "reference_reused": bool(transcript), "segments": len(parts),
         "peak_allocated_vram_mib": round(used / 1048576, 1),
     }
-    return buffer.getvalue(), metrics, prepared_text
+    return (clips[0] if single else clips), metrics, prepared_text
+
 
 @app.local_entrypoint()
 def main(reference_path: str = "", reference_text: str = "", text: str = "", output_dir: str = "", speed: float = 1.0):

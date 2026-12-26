@@ -15,6 +15,7 @@ import requests
 
 JOB = os.environ['JOB_ID']
 RUN = os.environ['GITHUB_RUN_ID']
+HTTP = requests.Session()
 BASE = 'https://voice.webline.cloud/internal/'
 if not re.fullmatch('[a-f0-9]{32}', JOB):
     raise ValueError('Invalid job')
@@ -26,7 +27,7 @@ def callback(action, payload=None):
     digest = hashlib.sha256(data).hexdigest()
     message = f'{action}:{JOB}:{RUN}:{timestamp}:{digest}'.encode()
     sig = hmac.new(os.environ['TELEGRAM_BOT_TOKEN'].strip().encode(), message, 'sha256').hexdigest()
-    r = requests.post(BASE + action, data=data, timeout=50, allow_redirects=False,
+    r = HTTP.post(BASE + action, data=data, timeout=50, allow_redirects=False,
                       headers={'X-Job': JOB, 'X-Run': RUN, 'X-Time': timestamp, 'X-Signature': sig})
     if r.status_code != 200:
         raise RuntimeError(f'{action} HTTP {r.status_code}')
@@ -64,13 +65,18 @@ def execute():
         rev = engine.MODEL_REVISION
         stage = 'starting Modal'
         with engine.app.run():
-            stage = 'preparing cached models' 
+            stage = 'preparing cached models'
+            before = time.monotonic()
             models = engine.prepare_models.remote(rev, os.environ['HF_TOKEN'].strip())
+            print(f'Model preflight: {time.monotonic()-before:.2f}s')
             stage = 'generating speech'
             callback('generating')
             started = time.monotonic()
             try:
-                audio, metrics, _ = engine.synthesize.remote(job['text'], ref, transcript, rev, *models, job['speed'])
+                audio, metrics, _ = engine.synthesize.remote(
+                    job['text'], ref, transcript, rev, *models, job['speed'],
+                    cache_personal=job.get('voice') == 'personal')
+                print('Voice timing:', json.dumps(metrics))
             finally:
                 gpu = round(time.monotonic() - started, 2)
         stage = 'finishing audio'

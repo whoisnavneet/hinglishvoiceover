@@ -1,9 +1,7 @@
 """CPU-only presenter finishing: preserve speech, shorten long quiet gaps."""
 import argparse
 import audioop
-from pathlib import Path
 import subprocess
-import tempfile
 import wave
 
 def finish(src, dst):
@@ -37,18 +35,13 @@ def finish(src, dst):
         else:
             out.extend(chunks[i:j])
         i = j
-    with tempfile.TemporaryDirectory() as td:
-        tmp = Path(td) / "trim.wav"
-        with wave.open(str(tmp), "wb") as w:
-            w.setnchannels(1)
-            w.setsampwidth(2)
-            w.setframerate(rate)
-            w.writeframes(b"".join(out))
-        subprocess.run([
-            "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(tmp),
-            "-af", "highpass=f=65,equalizer=f=180:t=q:w=0.8:g=1,equalizer=f=2800:t=q:w=1:g=1.5,acompressor=threshold=0.1:ratio=2.5:attack=10:release=120:makeup=1,loudnorm=I=-14:TP=-1.5:LRA=7,aresample=24000,alimiter=limit=0.84:level=false",
-            "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", str(dst)
-        ], check=True)
+    # Bypass the temporary trimmed WAV and feed identical PCM to FFmpeg.
+    subprocess.run([
+        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+        "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", "pipe:0",
+        "-af", "highpass=f=65,equalizer=f=180:t=q:w=0.8:g=1,equalizer=f=2800:t=q:w=1:g=1.5,acompressor=threshold=0.1:ratio=2.5:attack=10:release=120:makeup=1,loudnorm=I=-14:TP=-1.5:LRA=7,aresample=24000,alimiter=limit=0.84:level=false",
+        "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", str(dst)
+    ], input=b"".join(out), check=True)
     with wave.open(str(dst), "rb") as w:
         print(f"Presenter audio: {len(raw) / (2 * rate):.2f}s -> {w.getnframes() / w.getframerate():.2f}s")
 
