@@ -8,6 +8,11 @@ on:
         type: boolean
         required: true
         default: false
+      narration:
+        description: 'Narration for IndicF5 (write English terms in Devanagari for better pronunciation)'
+        type: string
+        required: true
+        default: 'नमस्कार! आप देख रहे हैं टेक वेस्ट न्यूज़। आज हम जानेंगे कि आर्टिफिशियल इंटेलिजेंस किस तरह हमारे काम करने के तरीके को बदल रही है।'
 
 permissions:
   contents: read
@@ -37,6 +42,7 @@ jobs:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          NARRATION_TEXT: ${{ inputs.narration }}
         run: |
           python - <<'PY'
           import os
@@ -50,6 +56,9 @@ jobs:
           if not reference.is_file():
               sys.exit('::error::Upload indicf5_voice_reference.wav to voice_engine/voice_samples first.')
           validate_reference(reference.read_bytes())
+          narration = os.environ.get('NARRATION_TEXT', '').strip()
+          if not narration or len(narration) > 500:
+              sys.exit('::error::Narration must contain 1–500 characters.')
 
           env = os.environ.copy()
           for name, prefix in (("MODAL_TOKEN_ID", "ak-"), ("MODAL_TOKEN_SECRET", "as-"), ("HF_TOKEN", "hf_")):
@@ -72,7 +81,7 @@ jobs:
               sys.exit(f"::error::IndicF5 access check failed ({type(exc).__name__}). Accept model conditions and check HF_TOKEN. No GPU started.")
           env["INDICF5_REVISION"] = model.sha
           print("Hugging Face model access verified.", flush=True)
-          subprocess.run(["modal", "run", "voice_engine/indicf5_benchmark.py", "--reference-path", str(reference), "--output-dir", str(Path(env["RUNNER_TEMP"]) / "personal_voice_test")], env=env, check=True)
+          subprocess.run(["modal", "run", "voice_engine/indicf5_benchmark.py", "--reference-path", str(reference), "--text", narration, "--output-dir", str(Path(env["RUNNER_TEMP"]) / "personal_voice_test")], env=env, check=True)
           PY
       - name: Upload personal test audio and metrics
         uses: actions/upload-artifact@v4
