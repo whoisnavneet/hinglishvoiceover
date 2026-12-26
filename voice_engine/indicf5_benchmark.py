@@ -1,0 +1,106 @@
+"""Manual IndicF5 inference benchmark; no persistent GPU service."""
+import io
+import json
+import os
+from pathlib import Path
+import tempfile
+import time
+import urllib.request
+
+import modal
+
+MODEL = "ai4bharat/IndicF5"
+SOURCE_COMMIT = "13f7c4d627cc10111aea8fe9c0039462cacacdc7"
+DEMO_URL = (
+    "https://raw.githubusercontent.com/ai4bharat/IndicF5/"
+    + SOURCE_COMMIT + "/prompts/PAN_F_HAPPY_00001.wav"
+)
+DEMO_TRANSCRIPT = "ਭਹੰਪੀ ਵਿੱਚ ਸਮਾਰਕਾਂ ਦੇ ਭਵਨ ਨਿਰਮਾਣ ਕਲਾ ਦੇ ਵੇਰਵੇ ਗੁੰਝਲਦਾਰ ਅਤੇ ਹੈਰਾਨ ਕਰਨ ਵਾਲੇ ਹਨ, ਜੋ ਮੈਨੂੰ ਖੁਸ਼ ਕਰਦੇ  ਹਨ।"
+TEST_TEXT = "नमस्ते! आज हम बात करेंगे Artificial Intelligence, Cybersecurity और Cloud Computing की। क्या AI Agents हमारे काम करने का तरीका बदल सकते हैं?"
+CACHE = "/model-cache"
+
+app = modal.App("webline-indicf5-benchmark")
+volume = modal.Volume.from_name("webline-indicf5-cache", create_if_missing=True)
+image = (
+    modal.Image.debian_slim(python_version="3.10")
+    .apt_install("git", "ffmpeg", "libsndfile1")
+    .pip_install(
+        "torch==2.5.1", "torchaudio==2.5.1",
+        "transformers==4.49.0", "numpy==1.26.4",
+        "git+https://github.com/ai4bharat/IndicF5.git@" + SOURCE_COMMIT,
+    )
+    .env({"HF_HOME": CACHE, "HF_HUB_DISABLE_TELEMETRY": "1"})
+)
+
+@app.function(
+    image=image, gpu="T4", cpu=2, memory=8192,
+    min_containers=0, max_containers=1, scaledown_window=5,
+    timeout=600, startup_timeout=900, retries=0,
+    volumes={CACHE: volume},
+)
+def synthesize(text: str, reference: bytes, transcript: str, revision: str, hf_token: str):
+    import numpy as np
+    import soundfile as sf
+    import torch
+    from huggingface_hub import snapshot_download
+    from transformers import AutoModel
+
+    if not torch.cuda.is_available():
+        raise RuntimeError("CUDA unavailable; CPU inference is disabled")
+    torch.manual_seed(42)
+    started = time.monotonic()
+    snapshot = snapshot_download(
+        MODEL, revision=revision, token=hf_token,
+        cache_dir=CACHE + "/hub",
+    )
+    volume.commit()
+    del hf_token
+    model = AutoModel.from_pretrained(snapshot, trust_remote_code=True, local_files_only=True)
+    loaded = time.monotonic()
+    with tempfile.TemporaryDirectory() as tmp:
+        reference_path = Path(tmp) / "reference.wav"
+        reference_path.write_bytes(reference)
+        with torch.inference_mode():
+            audio = model(text, ref_audio_path=str(reference_path), ref_text=transcript)
+    torch.cuda.synchronize()
+    elapsed = time.monotonic() - loaded
+    if isinstance(audio, torch.Tensor):
+        audio = audio.detach().cpu().numpy()
+    audio = np.asarray(audio)
+    if audio.dtype == np.int16:
+        audio = audio.astype(np.float32) / 32768.0
+    audio = np.asarray(audio, dtype=np.float32).squeeze()
+    if audio.ndim != 1 or not audio.size or not np.isfinite(audio).all():
+        raise RuntimeError("Invalid audio output")
+    if float(np.max(np.abs(audio))) < 1e-4:
+        raise RuntimeError("Model returned silence")
+    used = torch.cuda.max_memory_allocated()
+    if used == 0:
+        raise RuntimeError("No PyTorch GPU allocation recorded; refusing CPU-only result")
+    buffer = io.BytesIO()
+    sf.write(buffer, audio, 24000, format="WAV", subtype="PCM_16")
+    metrics = {
+        "gpu": torch.cuda.get_device_name(0), "model_revision": revision,
+        "sample_rate": 24000, "audio_seconds": round(audio.size / 24000, 3),
+        "load_seconds": round(loaded - started, 3),
+        "inference_seconds": round(elapsed, 3),
+        "peak_allocated_vram_mib": round(used / 1048576, 1),
+    }
+    return buffer.getvalue(), metrics
+
+@app.local_entrypoint()
+def main():
+    token = os.environ["HF_TOKEN"]
+    revision = os.environ["INDICF5_REVISION"]
+    with urllib.request.urlopen(DEMO_URL, timeout=30) as response:
+        reference = response.read(5_000_001)
+    if not reference or len(reference) > 5_000_000:
+        raise RuntimeError("Invalid example reference size")
+    audio, metrics = synthesize.remote(TEST_TEXT, reference, DEMO_TRANSCRIPT, revision, token)
+    output = Path("voice_engine/test_output")
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "hinglish.wav").write_bytes(audio)
+    metrics["reference"] = "Official IndicF5 example (not Navneet's voice)"
+    (output / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+    (output / "script.txt").write_text(TEST_TEXT, encoding="utf-8")
+    print(json.dumps(metrics, indent=2))
