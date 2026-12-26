@@ -1,4 +1,5 @@
 """Manual IndicF5 inference benchmark; no persistent GPU service."""
+import base64
 import io
 import json
 import os
@@ -6,6 +7,7 @@ from pathlib import Path
 import tempfile
 import time
 import urllib.request
+import wave
 
 import modal
 
@@ -18,6 +20,50 @@ DEMO_URL = (
 DEMO_TRANSCRIPT = "ਭਹੰਪੀ ਵਿੱਚ ਸਮਾਰਕਾਂ ਦੇ ਭਵਨ ਨਿਰਮਾਣ ਕਲਾ ਦੇ ਵੇਰਵੇ ਗੁੰਝਲਦਾਰ ਅਤੇ ਹੈਰਾਨ ਕਰਨ ਵਾਲੇ ਹਨ, ਜੋ ਮੈਨੂੰ ਖੁਸ਼ ਕਰਦੇ  ਹਨ।"
 TEST_TEXT = "नमस्ते! आज हम बात करेंगे Artificial Intelligence, Cybersecurity और Cloud Computing की। क्या AI Agents हमारे काम करने का तरीका बदल सकते हैं?"
 CACHE = "/model-cache"
+
+DEMO_PATH = Path("voice_engine/.demo_reference.wav")
+DEMO_API_URL = (
+    "https://api.github.com/repos/ai4bharat/IndicF5/contents/"
+    "prompts/PAN_F_HAPPY_00001.wav?ref=" + SOURCE_COMMIT
+)
+
+def validate_reference(data: bytes) -> bytes:
+    if not data or len(data) > 5_000_000:
+        raise ValueError("Invalid example reference size")
+    with wave.open(io.BytesIO(data), "rb") as wav:
+        if wav.getnframes() <= 0 or wav.getframerate() <= 0:
+            raise ValueError("Empty reference WAV")
+    return data
+
+def prepare_demo_reference():
+    """Download and validate on the GitHub CPU runner, before starting Modal."""
+    if DEMO_PATH.exists():
+        try:
+            validate_reference(DEMO_PATH.read_bytes())
+            return
+        except (ValueError, EOFError, wave.Error):
+            DEMO_PATH.unlink()
+    for attempt in range(4):
+        for url in (DEMO_URL, DEMO_API_URL):
+            try:
+                request = urllib.request.Request(url, headers={"User-Agent": "WeblineVoiceEngine/0.1"})
+                with urllib.request.urlopen(request, timeout=30) as response:
+                    if url == DEMO_API_URL:
+                        payload = json.loads(response.read(8_000_001))
+                        if payload.get("encoding") != "base64":
+                            raise ValueError("Unexpected GitHub API encoding")
+                        data = base64.b64decode(payload["content"])
+                    else:
+                        data = response.read(5_000_001)
+                validate_reference(data)
+                DEMO_PATH.write_bytes(data)
+                print("Demo reference WAV verified on GitHub CPU runner.", flush=True)
+                return
+            except (OSError, ValueError, EOFError, wave.Error, KeyError) as exc:
+                print(f"Demo download attempt {attempt + 1} ({url.split('/')[2]}): {type(exc).__name__}", flush=True)
+        if attempt < 3:
+            time.sleep(2 ** (attempt + 1))
+    raise RuntimeError("Unable to obtain official demo WAV; no GPU inference started.")
 
 app = modal.App("webline-indicf5-benchmark")
 volume = modal.Volume.from_name("webline-indicf5-cache", create_if_missing=True)
@@ -92,10 +138,7 @@ def synthesize(text: str, reference: bytes, transcript: str, revision: str, hf_t
 def main():
     token = os.environ["HF_TOKEN"]
     revision = os.environ["INDICF5_REVISION"]
-    with urllib.request.urlopen(DEMO_URL, timeout=30) as response:
-        reference = response.read(5_000_001)
-    if not reference or len(reference) > 5_000_000:
-        raise RuntimeError("Invalid example reference size")
+    reference = validate_reference(DEMO_PATH.read_bytes())
     audio, metrics = synthesize.remote(TEST_TEXT, reference, DEMO_TRANSCRIPT, revision, token)
     output = Path("voice_engine/test_output")
     output.mkdir(parents=True, exist_ok=True)
