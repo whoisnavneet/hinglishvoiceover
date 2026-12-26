@@ -160,7 +160,7 @@ def prepare_models(revision: str, hf_token: str):
     timeout=600, startup_timeout=900, retries=0,
     volumes={CACHE: volume},
 )
-def synthesize(text: str, reference: bytes, transcript: str, revision: str, model_dir: str, vocoder_dir: str):
+def synthesize(text: str, reference: bytes, transcript: str, revision: str, model_dir: str, vocoder_dir: str, speed: float = 1.0):
     import numpy as np
     import soundfile as sf
     import torch
@@ -185,7 +185,7 @@ def synthesize(text: str, reference: bytes, transcript: str, revision: str, mode
             with torch.inference_mode():
                 audio, sample_rate, _ = infer_process(
                     prepared_path, prepared_text, text, model, vocoder,
-                    mel_spec_type="vocos", device="cuda",
+                    mel_spec_type="vocos", device="cuda", speed=speed,
                 )
         finally:
             if prepared_path != str(reference_path):
@@ -211,7 +211,7 @@ def synthesize(text: str, reference: bytes, transcript: str, revision: str, mode
     sf.write(buffer, audio, 24000, format="WAV", subtype="PCM_16")
     metrics = {
         "gpu": torch.cuda.get_device_name(0), "model_revision": revision,
-        "sample_rate": 24000, "audio_seconds": round(audio.size / 24000, 3),
+        "speed": speed, "sample_rate": 24000, "audio_seconds": round(audio.size / 24000, 3),
         "load_seconds": round(loaded - started, 3),
         "inference_seconds": round(elapsed, 3),
         "peak_allocated_vram_mib": round(used / 1048576, 1),
@@ -219,7 +219,7 @@ def synthesize(text: str, reference: bytes, transcript: str, revision: str, mode
     return buffer.getvalue(), metrics, prepared_text
 
 @app.local_entrypoint()
-def main(reference_path: str = "", reference_text: str = "", text: str = "", output_dir: str = ""):
+def main(reference_path: str = "", reference_text: str = "", text: str = "", output_dir: str = "", speed: float = 1.0):
     """Run public demo by default, or a private voice test from a local WAV."""
     token = os.environ.get("HF_TOKEN", "").strip()
     revision = os.environ.get("INDICF5_REVISION", MODEL_REVISION)
@@ -243,10 +243,12 @@ def main(reference_path: str = "", reference_text: str = "", text: str = "", out
         transcript, narration = DEMO_TRANSCRIPT, TEST_TEXT
         output = Path("voice_engine/test_output")
         filename = "hinglish.wav"
+    if not 0.85 <= speed <= 1.20:
+        raise ValueError("Speed must be between 0.85 and 1.20")
     if len(narration) > 500:
         raise ValueError("Benchmark text is limited to 500 characters")
     model_dir, vocoder_dir = prepare_models.remote(revision, token)
-    audio, metrics, prepared_text = synthesize.remote(narration, reference, transcript, revision, model_dir, vocoder_dir)
+    audio, metrics, prepared_text = synthesize.remote(narration, reference, transcript, revision, model_dir, vocoder_dir, speed)
     output.mkdir(parents=True, exist_ok=True)
     (output / filename).write_bytes(audio)
     metrics["reference"] = "Personal reference (private local output)" if personal else "Official IndicF5 example (not Navneet's voice)"
