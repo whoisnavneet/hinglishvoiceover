@@ -10,6 +10,8 @@ import sys
 import tempfile
 import wave
 
+from voice_engine.hindi import hindi_date, hindi_text
+
 FILES = ('script.txt', 'sources.txt', 'audio.wav', 'captions.srt', 'reel.mp4')
 
 
@@ -28,7 +30,9 @@ def load_edition(folder):
             s = part[field].strip()
             if not s or len(s) > limit or re.search(r'[{}\\\r\n]', s):
                 raise ValueError(f"Invalid {field} in segment {i}")
-            part[field] = s
+            part[field] = hindi_text(s, f"segment {i} {field}")
+        if part['text'] != part['spoken']:
+            raise ValueError(f"Segment {i}: captions must match the Hindi narration")
         if 1 <= i <= 5 and not re.fullmatch(r'https://[^\s]+', part['url']):
             raise ValueError("Missing source")
     return parts
@@ -95,7 +99,7 @@ WrapStyle: 0
 ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
-Style: Main,DejaVu Sans,60,&H00FFFFFF,&H00FFFFFF,&H00190E09,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,5,115,115,0,1
+Style: Main,Noto Sans Devanagari,60,&H00FFFFFF,&H00FFFFFF,&H00190E09,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,5,115,115,0,1
 [Events]
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text"""]
     captions = []
@@ -108,16 +112,18 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text"""]
     def box(a, b, position, width, height, color):
         add(a, b, rf'\an7{position}\1c&H{color}&\p1', f'm 0 0 l {width} 0 {width} {height} 0 {height}', 0)
 
-    add(0, end, r'\an4\pos(115,240)\fs58', r'TechWest{\1c&H61F8BD&}News')
-    add(0, end, r'\an6\pos(940,240)\fs31', dt.date.fromisoformat(folder.name).strftime('%d %b %Y').upper())
+    add(0, end, r'\an4\pos(115,240)\fs58', r'टेकवेस्ट{\1c&H61F8BD&}न्यूज़')
+    add(0, end, r'\an6\pos(940,240)\fs31', hindi_date(dt.date.fromisoformat(folder.name)))
     box(0, end, r'\pos(115,300)', 825, 6, '49382C')
     box(0, end, rf'\move(-710,300,115,300,0,{round(end*1000)})\clip(115,300,940,306)', 825, 6, accent)
-    add(0, end, r'\pos(520,1500)\fs32\fsp5\1c&H61F8BD&', 'TECHWESTNEWS.COM')
+    add(0, end, r'\fnDejaVu Sans\pos(520,1500)\fs32\fsp5\1c&H61F8BD&', 'TECHWESTNEWS.COM')
+    labels = ('आज की पाँच खबरें', 'पहली खबर', 'दूसरी खबर', 'तीसरी खबर',
+              'चौथी खबर', 'पाँचवीं खबर', 'हमसे जुड़े रहिए')
     for i, (p, (a, b)) in enumerate(zip(parts, times)):
-        label = 'DAILY BRIEF' if i == 0 else 'FOLLOW FOR MORE' if i == 6 else f'STORY  0{i}  /  05'
-        num = '05' if i == 0 else 'TWN' if i == 6 else f'0{i}'
+        label = labels[i]
+        num = ('०५', '०१', '०२', '०३', '०४', '०५', '✓')[i]
         add(a, b, rf'\move(520,585,520,520)\fs365\1c&H443226&\fad(180,100)', num)
-        add(a, b, r'\pos(520,724)\fs41\fsp4\1c&H61F8BD&\fad(130,80)', label)
+        add(a, b, r'\pos(520,724)\fs48\1c&H61F8BD&\fad(130,80)', label)
         size = 100 if len(p['title']) <= 28 else 76
         add(a, b, rf'\move(520,955,520,908,0,300)\fs{size}\fad(140,90)', p['title'])
         words = p['text'].split()
