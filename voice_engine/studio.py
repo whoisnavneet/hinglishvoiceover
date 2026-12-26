@@ -43,7 +43,24 @@ def execute():
     gpu = 0
     stage = 'validating reference and models'
     try:
-        ref = engine.validate_reference(Path('voice_engine/voice_samples/indicf5_voice_reference.wav').read_bytes())
+        transcript = ''
+        if job.get('voice') == 'demo':
+            engine.prepare_demo_reference()
+            ref = engine.validate_reference(engine.DEMO_PATH.read_bytes())
+            transcript = engine.DEMO_TRANSCRIPT
+        elif job.get('voice') == 'custom':
+            import base64
+            for attempt in range(7):
+                try:
+                    raw = callback('reference')['wav']
+                    break
+                except RuntimeError as exc:
+                    if 'HTTP 404' not in str(exc) or attempt == 6:
+                        raise
+                    time.sleep(10)
+            ref = engine.validate_reference(base64.b64decode(raw, validate=True))
+        else:
+            ref = engine.validate_reference(Path('voice_engine/voice_samples/indicf5_voice_reference.wav').read_bytes())
         rev = engine.MODEL_REVISION
         stage = 'starting Modal'
         with engine.app.run():
@@ -53,7 +70,7 @@ def execute():
             callback('generating')
             started = time.monotonic()
             try:
-                audio, metrics, _ = engine.synthesize.remote(job['text'], ref, '', rev, *models, job['speed'])
+                audio, metrics, _ = engine.synthesize.remote(job['text'], ref, transcript, rev, *models, job['speed'])
             finally:
                 gpu = round(time.monotonic() - started, 2)
         stage = 'finishing audio'
@@ -63,6 +80,14 @@ def execute():
             raw.write_bytes(audio)
             finish(raw, final)
             with wave.open(str(final)) as w:
+                if job.get('test_id'):
+                    import audioop
+                    if w.getparams()[:3] != (1, 2, 24000):
+                        raise ValueError('Expected mono PCM16 at 24 kHz')
+                    samples = w.readframes(w.getnframes())
+                    if audioop.rms(samples, 2) < 25 or audioop.max(samples, 2) >= 32767:
+                        raise ValueError('Silent or clipped output')
+                    print('Voice regression passed: PCM format, level and clipping')
                 if w.getnframes() < 2400:
                     raise ValueError('Too short')
             stage = 'saving audio'
