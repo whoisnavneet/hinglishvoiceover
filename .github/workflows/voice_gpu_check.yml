@@ -1,0 +1,36 @@
+name: Voice Engine - Modal GPU Check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: voice-engine-gpu-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Modal SDK
+        run: python -m pip install "modal>=1,<2"
+      - name: Check Modal credentials and temporary GPU
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${MODAL_TOKEN_ID}" || -z "${MODAL_TOKEN_SECRET}" ]]; then
+            echo "::error::Set MODAL_TOKEN_ID and MODAL_TOKEN_SECRET in repository Actions secrets."
+            exit 1
+          fi
+          modal run voice_engine/modal_gpu_check.py
