@@ -137,13 +137,17 @@ def prepare_models(revision: str, hf_token: str):
     from huggingface_hub import snapshot_download
     if revision != MODEL_REVISION:
         raise RuntimeError("Unreviewed model revision")
+    # Private local runs can reuse the already authenticated, populated model cache
+    # without copying the Hugging Face token onto the user's laptop.
     model_dir = snapshot_download(
-        MODEL, revision=revision, token=hf_token, cache_dir=CACHE + "/hub",
+        MODEL, revision=revision, token=hf_token or False, cache_dir=CACHE + "/hub",
         allow_patterns=["model.safetensors", "checkpoints/vocab.txt"],
+        local_files_only=not bool(hf_token),
     )
     vocoder_dir = snapshot_download(
         VOCODER, token=False, cache_dir=CACHE + "/hub",
         allow_patterns=["config.yaml", "pytorch_model.bin"],
+        local_files_only=not bool(hf_token),
     )
     volume.commit()
     load_components(model_dir, vocoder_dir, "cpu")
@@ -174,6 +178,9 @@ def synthesize(text: str, reference: bytes, transcript: str, revision: str, mode
         reference_path = Path(tmp) / "reference.wav"
         reference_path.write_bytes(reference)
         prepared_path, prepared_text = preprocess_ref_audio_text(str(reference_path), transcript, device="cuda")
+        if not any(ch.isalnum() for ch in prepared_text):
+            Path(prepared_path).unlink(missing_ok=True)
+            raise RuntimeError("Reference transcription was empty; provide the exact spoken text.")
         try:
             with torch.inference_mode():
                 audio, sample_rate, _ = infer_process(
@@ -209,19 +216,43 @@ def synthesize(text: str, reference: bytes, transcript: str, revision: str, mode
         "inference_seconds": round(elapsed, 3),
         "peak_allocated_vram_mib": round(used / 1048576, 1),
     }
-    return buffer.getvalue(), metrics
+    return buffer.getvalue(), metrics, prepared_text
 
 @app.local_entrypoint()
-def main():
-    token = os.environ["HF_TOKEN"]
-    revision = os.environ["INDICF5_REVISION"]
-    reference = validate_reference(DEMO_PATH.read_bytes())
+def main(reference_path: str = "", reference_text: str = "", text: str = "", output_dir: str = ""):
+    """Run public demo by default, or a private voice test from a local WAV."""
+    token = os.environ.get("HF_TOKEN", "").strip()
+    revision = os.environ.get("INDICF5_REVISION", MODEL_REVISION)
+    personal = bool(reference_path)
+    if personal:
+        source = Path(reference_path).expanduser().resolve()
+        reference = validate_reference(source.read_bytes())
+        with wave.open(io.BytesIO(reference), "rb") as wav:
+            duration = wav.getnframes() / wav.getframerate()
+        if not 3 <= duration <= 15:
+            raise ValueError("Personal reference must be 3–15 seconds long")
+        transcript = reference_text.strip()
+        narration = text.strip() or "नमस्कार! आप देख रहे हैं TechWestNews। आज हम जानेंगे कि Artificial Intelligence किस तरह हमारे काम करने के तरीके को बदल रही है।"
+        output = Path(output_dir).expanduser().resolve() if output_dir else source.parent / "voice_clone_output"
+        filename = "myvoice_cloned.wav"
+        print("Private reference selected. " + ("Using supplied transcript." if transcript else "Using IndicF5 automatic Whisper transcription."), flush=True)
+    else:
+        if not token:
+            raise RuntimeError("HF_TOKEN required for public demo")
+        reference = validate_reference(DEMO_PATH.read_bytes())
+        transcript, narration = DEMO_TRANSCRIPT, TEST_TEXT
+        output = Path("voice_engine/test_output")
+        filename = "hinglish.wav"
+    if len(narration) > 500:
+        raise ValueError("Benchmark text is limited to 500 characters")
     model_dir, vocoder_dir = prepare_models.remote(revision, token)
-    audio, metrics = synthesize.remote(TEST_TEXT, reference, DEMO_TRANSCRIPT, revision, model_dir, vocoder_dir)
-    output = Path("voice_engine/test_output")
+    audio, metrics, prepared_text = synthesize.remote(narration, reference, transcript, revision, model_dir, vocoder_dir)
     output.mkdir(parents=True, exist_ok=True)
-    (output / "hinglish.wav").write_bytes(audio)
-    metrics["reference"] = "Official IndicF5 example (not Navneet's voice)"
+    (output / filename).write_bytes(audio)
+    metrics["reference"] = "Personal reference (private local output)" if personal else "Official IndicF5 example (not Navneet's voice)"
     (output / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
-    (output / "script.txt").write_text(TEST_TEXT, encoding="utf-8")
+    (output / "script.txt").write_text(narration, encoding="utf-8")
+    if personal:
+        (output / "reference_transcript.txt").write_text(prepared_text, encoding="utf-8")
+        print(f"Private audio saved to {output / filename}", flush=True)
     print(json.dumps(metrics, indent=2))
