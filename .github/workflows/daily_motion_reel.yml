@@ -1,0 +1,87 @@
+name: TechWestNews daily motion reel
+on:
+  push:
+    branches: [main]
+    paths: ['news/*/reel.json']
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: 'Existing reel.json date in IST (YYYY-MM-DD)'
+        required: true
+        type: string
+      delivery_only:
+        description: 'Resend finished files to Telegram without running Modal'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: techwestnews-motion
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Select one dated edition
+        env:
+          MANUAL: ${{ inputs.edition }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            edition=$(git diff --name-only --diff-filter=AM HEAD^ HEAD | sed -nE 's@^news/([0-9]{4}-[0-9]{2}-[0-9]{2})/reel.json$@\1@p')
+          else
+            edition="$MANUAL"
+          fi
+          [[ "$edition" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
+          test -f "news/$edition/reel.json"
+          echo "EDITION=$edition" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install requests
+      - name: Install voice and rendering tools
+        if: ${{ !inputs.delivery_only }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-dejavu-core
+          python -m pip install modal==1.7.1 huggingface_hub==0.36.2
+      - name: Generate voice on Modal and render on CPU
+        if: ${{ !inputs.delivery_only }}
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python -m voice_engine.reel
+      - name: Preserve rendered edition for recovery
+        if: ${{ !inputs.delivery_only }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ env.EDITION }}
+          path: news/${{ env.EDITION }}/
+          retention-days: 3
+      - name: Save edition without replacing existing files
+        if: ${{ !inputs.delivery_only }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "news/$EDITION/"{script.txt,sources.txt,captions.srt,audio.wav,reel.mp4}
+          git commit -m "TechWestNews motion reel $EDITION"
+          git fetch --depth=100 origin main
+          git diff --quiet HEAD^ FETCH_HEAD -- "news/$EDITION/" || exit 1
+          git rebase FETCH_HEAD
+          git push origin HEAD:main
+      - name: Send reel and supporting files to Telegram
+        env:
+          DELIVER: 'yes'
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m voice_engine.reel
