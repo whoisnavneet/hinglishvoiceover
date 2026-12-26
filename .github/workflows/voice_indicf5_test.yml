@@ -54,6 +54,7 @@ jobs:
               sys.exit(f"::error::IndicF5 access check failed ({type(exc).__name__}). Accept model conditions and check HF_TOKEN. No GPU started.")
           env["INDICF5_REVISION"] = model.sha
           print("Hugging Face model access verified.", flush=True)
+          subprocess.run([sys.executable, "-c", "from voice_engine.indicf5_benchmark import prepare_demo_reference; prepare_demo_reference()"], env=env, check=True)
           subprocess.run(["modal", "run", "voice_engine/indicf5_benchmark.py"], env=env, check=True)
           PY
       - name: Upload demo WAV and benchmark metrics
