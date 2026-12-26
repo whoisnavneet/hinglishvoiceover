@@ -219,6 +219,23 @@ def _encode(audio, sample_rate):
     return buffer.getvalue(), audio.size
 
 
+class _MixedSampler:
+    """Allow T4 tensor cores in the sampler while leaving Vocos in FP32."""
+    def __init__(self, model):
+        self.model = model
+
+    def sample(self, *args, **kwargs):
+        import torch
+        with torch.autocast(device_type="cuda", dtype=torch.float16):
+            return self.model.sample(*args, **kwargs)
+
+
+def _render_part(infer, path, transcript, part, model, vocoder, speed):
+    audio, rate, _ = infer(path, transcript, part, model, vocoder,
+                           mel_spec_type="vocos", device="cuda", speed=speed)
+    return _encode(audio, rate)
+
+
 @app.function(
     image=image, gpu="T4", cpu=2, memory=8192,
     min_containers=0, max_containers=1, scaledown_window=5,
@@ -227,7 +244,7 @@ def _encode(audio, sample_rate):
 )
 def synthesize(text: str | list[str], reference: bytes, transcript: str, revision: str,
                model_dir: str, vocoder_dir: str, speed: float = 1.0,
-               cache_personal: bool = False):
+               cache_personal: bool = False, mixed_precision: bool = False):
     """One GPU allocation, one model load and one reference pass per request."""
     import torch
     from f5_tts.infer.utils_infer import infer_process, preprocess_ref_audio_text
@@ -258,13 +275,24 @@ def synthesize(text: str | list[str], reference: bytes, transcript: str, revisio
             if not any(ch.isalnum() for ch in prepared_text):
                 raise RuntimeError("Empty reference transcription")
             prepared = time.monotonic()
+            sampler = _MixedSampler(model) if mixed_precision else model
             with torch.inference_mode():
                 for part in parts:
-                    audio, rate, _ = infer_process(
-                        prepared_path, prepared_text, part, model, vocoder,
-                        mel_spec_type="vocos", device="cuda", speed=speed,
-                    )
-                    wav, count = _encode(audio, rate)
+                    if sampler is not model:
+                        rng = torch.cuda.get_rng_state()
+                    try:
+                        wav, count = _render_part(infer_process, prepared_path, prepared_text,
+                                                  part, sampler, vocoder, speed)
+                    except (RuntimeError, FloatingPointError) as exc:
+                        if sampler is model or isinstance(exc, torch.cuda.OutOfMemoryError):
+                            raise
+                        # A dtype incompatibility, silence or nonfinite output must
+                        # not silently corrupt an episode. Retry the part in FP32.
+                        torch.cuda.set_rng_state(rng)
+                        sampler = model
+                        print("Retrying in FP32:", type(exc).__name__)
+                        wav, count = _render_part(infer_process, prepared_path, prepared_text,
+                                                  part, sampler, vocoder, speed)
                     clips.append(wav)
                     frames += count
         finally:
@@ -285,6 +313,7 @@ def synthesize(text: str | list[str], reference: bytes, transcript: str, revisio
         "reference_seconds": round(prepared - loaded, 3),
         "synthesis_seconds": round(finished - prepared, 3),
         "reference_reused": bool(transcript), "segments": len(parts),
+        "mixed_precision": sampler is not model,
         "peak_allocated_vram_mib": round(used / 1048576, 1),
     }
     return (clips[0] if single else clips), metrics, prepared_text

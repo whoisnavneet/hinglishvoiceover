@@ -75,7 +75,8 @@ def execute():
             try:
                 audio, metrics, _ = engine.synthesize.remote(
                     job['text'], ref, transcript, rev, *models, job['speed'],
-                    cache_personal=job.get('voice') == 'personal')
+                    cache_personal=job.get('voice') == 'personal',
+                    mixed_precision=bool(job.get('test_id')))
                 print('Voice timing:', json.dumps(metrics))
             finally:
                 gpu = round(time.monotonic() - started, 2)
