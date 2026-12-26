@@ -6,6 +6,8 @@ import os
 from pathlib import Path
 import re
 import tempfile
+import sys
+import traceback
 import time
 import wave
 
@@ -32,7 +34,10 @@ def callback(action, payload=None):
 
 
 def execute():
-    from voice_engine import indicf5_benchmark as engine
+    for name in ('MODAL_TOKEN_ID', 'MODAL_TOKEN_SECRET', 'HF_TOKEN'):
+        os.environ[name] = os.environ[name].strip().strip(chr(34)+chr(39)).strip()
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import indicf5_benchmark as engine
     from voice_engine.presenter_post import finish
     job = callback('claim')
     gpu = 0
@@ -40,7 +45,9 @@ def execute():
     try:
         ref = engine.validate_reference(Path('voice_engine/voice_samples/indicf5_voice_reference.wav').read_bytes())
         rev = engine.MODEL_REVISION
+        stage = 'starting Modal'
         with engine.app.run():
+            stage = 'preparing cached models' 
             models = engine.prepare_models.remote(rev, os.environ['HF_TOKEN'].strip())
             stage = 'generating speech'
             callback('generating')
@@ -60,7 +67,8 @@ def execute():
                     raise ValueError('Too short')
             stage = 'saving audio'
             callback('upload', final.read_bytes())
-    except Exception:
+    except Exception as exc:
+        print(type(exc).__name__, [(Path(f.filename).name, f.name, f.lineno) for f in traceback.extract_tb(exc.__traceback__)[-8:]])
         callback('failed', {'error': stage, 'gpu': gpu})
         raise RuntimeError('Studio failed while ' + stage) from None
 
