@@ -1,0 +1,65 @@
+name: Voice Engine - IndicF5 Hinglish Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: voice-engine-indicf5-test
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install client SDKs
+        run: python -m pip install "modal>=1,<2" "huggingface_hub>=0.28,<1"
+      - name: Validate access and run one T4 inference
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          import subprocess
+          import sys
+          from huggingface_hub import HfApi, hf_hub_download
+
+          env = os.environ.copy()
+          for name, prefix in (("MODAL_TOKEN_ID", "ak-"), ("MODAL_TOKEN_SECRET", "as-"), ("HF_TOKEN", "hf_")):
+              value = env.get(name, "").strip()
+              while len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
+                  value = value[1:-1].strip()
+              if not re.fullmatch(re.escape(prefix) + r"[A-Za-z0-9_-]+", value):
+                  sys.exit(f"::error::{name} missing or malformed. No GPU started.")
+              print(f"::add-mask::{value}", flush=True)
+              env[name] = value
+          try:
+              model = HfApi().model_info("ai4bharat/IndicF5", token=env["HF_TOKEN"])
+              if not model.sha:
+                  raise ValueError("No model revision returned")
+              hf_hub_download("ai4bharat/IndicF5", "config.json", revision=model.sha, token=env["HF_TOKEN"])
+          except Exception as exc:
+              sys.exit(f"::error::IndicF5 access check failed ({type(exc).__name__}). Accept model conditions and check HF_TOKEN. No GPU started.")
+          env["INDICF5_REVISION"] = model.sha
+          print("Hugging Face model access verified.", flush=True)
+          subprocess.run(["modal", "run", "voice_engine/indicf5_benchmark.py"], env=env, check=True)
+          PY
+      - name: Upload demo WAV and benchmark metrics
+        uses: actions/upload-artifact@v4
+        with:
+          name: indicf5-hinglish-test
+          path: voice_engine/test_output/
+          if-no-files-found: error
+          retention-days: 3
