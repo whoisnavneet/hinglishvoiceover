@@ -1,0 +1,45 @@
+name: TechWestNews narration recovery
+on:
+  push:
+    branches: [main]
+    paths: ['news/*/retry-audio.json']
+permissions:
+  contents: read
+concurrency:
+  group: techwestnews-narration
+  cancel-in-progress: false
+jobs:
+  narration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Select recovery edition
+        run: |
+          set -euo pipefail
+          day=$(git diff --name-only --diff-filter=A HEAD^ HEAD | sed -nE 's@^news/([0-9]{4}-[0-9]{2}-[0-9]{2})/retry-audio\.json$@\1@p')
+          [[ "$day" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
+          test -f "news/$day/narration.json"
+          echo "EDITION=$day" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install narration dependencies
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python -m pip install -q requests modal==1.7.1 huggingface_hub==0.36.2
+      - name: Generate cloned voice and segment timings
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python -m voice_engine.morning_audio
+      - uses: actions/upload-artifact@v4
+        with:
+          name: narration-${{ env.EDITION }}
+          path: output/${{ env.EDITION }}/
+          if-no-files-found: error
+          retention-days: 3
