@@ -36,7 +36,9 @@ jobs:
       - name: Install client SDKs
         run: python -m pip install "modal==1.7.1" "huggingface_hub==0.36.2"
       - name: Check Python syntax
-        run: python -m py_compile voice_engine/indicf5_benchmark.py
+        run: python -m py_compile voice_engine/indicf5_benchmark.py voice_engine/presenter_post.py
+      - name: Ensure FFmpeg is available before GPU execution
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - name: Validate access and CPU checkpoint before T4 inference
         env:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
@@ -81,8 +83,11 @@ jobs:
               sys.exit(f"::error::IndicF5 access check failed ({type(exc).__name__}). Accept model conditions and check HF_TOKEN. No GPU started.")
           env["INDICF5_REVISION"] = model.sha
           print("Hugging Face model access verified.", flush=True)
-          subprocess.run(["modal", "run", "voice_engine/indicf5_benchmark.py", "--reference-path", str(reference), "--text", narration, "--output-dir", str(Path(env["RUNNER_TEMP"]) / "personal_voice_test")], env=env, check=True)
+          subprocess.run(["modal", "run", "voice_engine/indicf5_benchmark.py", "--reference-path", str(reference), "--text", narration, "--speed", "1.08", "--output-dir", str(Path(env["RUNNER_TEMP"]) / "personal_voice_test")], env=env, check=True)
           PY
+      - name: Finish presenter audio on CPU after Modal exits
+        run: |
+          python voice_engine/presenter_post.py "$RUNNER_TEMP/personal_voice_test/myvoice_cloned.wav" "$RUNNER_TEMP/personal_voice_test/myvoice_presenter.wav"
       - name: Upload personal test audio and metrics
         uses: actions/upload-artifact@v4
         with:
