@@ -6,6 +6,14 @@ on:
         description: 'IST edition YYYY-MM-DD; blank = today'
         required: false
         type: string
+      decision:
+        description: 'Telegram approval/rejection event (webhook only)'
+        required: false
+        type: string
+      message_id:
+        description: 'Original delivered video Telegram message ID'
+        required: false
+        type: string
   schedule:
     - cron: '30 2-6 * * *'
     - cron: '0 3-6 * * *'
@@ -16,6 +24,7 @@ on:
       - 'news/*/preview-review.json'
       - 'news/*/audio-review.json'
       - 'news/*/final-review.json'
+      - 'news/*/revision-input.json'
 permissions:
   contents: write
   actions: read
@@ -24,7 +33,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   production:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
@@ -35,6 +44,8 @@ jobs:
         env:
           REQUESTED: ${{ inputs.edition }}
           EVENT: ${{ github.event_name }}
+          DECISION: ${{ inputs.decision }}
+          MESSAGE_ID: ${{ inputs.message_id }}
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
         run: |
@@ -42,7 +53,7 @@ jobs:
           day=$(TZ=Asia/Kolkata date +%F)
           if [[ "$EVENT" == workflow_dispatch && -n "$REQUESTED" ]]; then day="$REQUESTED"; fi
           if [[ "$EVENT" == push ]]; then
-            day=$(git diff --name-only "$BEFORE" "$AFTER" | sed -nE 's@^news/([0-9]{4}-[0-9]{2}-[0-9]{2})/(production-input|preview-review|audio-review|final-review)\.json$@\1@p' | sort -u)
+            day=$(git diff --name-only "$BEFORE" "$AFTER" | sed -nE 's@^news/([0-9]{4}-[0-9]{2}-[0-9]{2})/(production-input|preview-review|audio-review|final-review|revision-input)\.json$@\1@p' | sort -u)
           fi
           [[ "$day" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
           echo "EDITION=$day" >> "$GITHUB_ENV"
@@ -50,7 +61,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [[ "$EVENT" == schedule && "$(TZ=Asia/Kolkata date +%H%M)" > 1230 ]]; then
             echo "SKIP=true" >> "$GITHUB_ENV"
-          elif [[ -f "news/$day/telegram-receipt.json" ]]; then
+          elif [[ -f "news/$day/telegram-receipt.json" && -z "$DECISION" && "$EVENT" == schedule ]]; then
             echo "SKIP=true" >> "$GITHUB_ENV"
           fi
       - if: env.SKIP != 'true'
@@ -71,6 +82,8 @@ jobs:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          DECISION: ${{ inputs.decision }}
+          MESSAGE_ID: ${{ inputs.message_id }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python -m editor.production

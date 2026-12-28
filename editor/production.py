@@ -124,8 +124,37 @@ def review(name,expected):
     return v
 def fingerprint_preview():
     return hashlib.sha256(("".join(sha(P/"preview"/n) for n in ["glyph.png"]+[f"keyframe-{i}.png" for i in range(6)])).encode()).hexdigest()
+def telegram_decision():
+    decision=os.environ.get("DECISION","")
+    if not decision:return False
+    assert decision in ("APPROVED","REJECTED")
+    assert (D/"telegram-receipt.json").is_file() and (D/"reel.mp4").is_file()
+    receipt=json.loads((D/"telegram-receipt.json").read_text())
+    assert str(receipt["message_id"])==os.environ["MESSAGE_ID"] and receipt["sha256"]==sha(D/"reel.mp4"), "Decision does not match delivered video"
+    assert state.get("stage") in ("delivered","approved","rejected"), "Video not in approval stage"
+    target=decision.lower()
+    if state.get("stage")==target:return True
+    assert state.get("stage")=="delivered", "Conflicting prior decision requires explicit intervention"
+    save_json(D/"publication-handoff.json",{"edition":DAY,"decision":decision,"video_sha256":receipt["sha256"],"message_id":receipt["message_id"],"reel":str(D/"reel.mp4"),"caption":str(D/"caption.txt"),"publication":"pending authorized browser" if decision=="APPROVED" else "do not publish"})
+    checkpoint(target,detail="Awaiting authorized Dot Browser" if decision=="APPROVED" else "Awaiting revision instructions")
+    return True
+def revision():
+    f=D/"revision-input.json"
+    if not f.exists() or state.get("revision_input_sha")==sha(f):return
+    v=json.loads(f.read_text())
+    assert state.get("stage")=="rejected" and (D/"reel.mp4").is_file()
+    assert v["previous_sha256"]==sha(D/"reel.mp4") and v.get("reason"), "Revision must identify rejected video and feedback"
+    assert v.get("keep_audio") is True, "Script/audio changes require a new verified editorial input"
+    rev=state.get("revision",0)+1
+    archive=D/"revisions"/f"v{rev}";archive.mkdir(parents=True,exist_ok=False)
+    for name in ["reel.mp4","verification.json","thumbnail.png","telegram-receipt.json","publication-handoff.json","preview-review.json","final-review.json"]:
+        if (D/name).is_file():shutil.move(D/name,archive/name)
+    shutil.rmtree(P/"preview",ignore_errors=True);shutil.rmtree(P/"render",ignore_errors=True)
+    checkpoint("revision",revision=rev,revision_input_sha=sha(f),delivery_started=False,last_alert=None)
 def controller():
     global parts
+    if telegram_decision():return
+    revision()
     if not all((D/n).is_file() for n in ["narration.json","voice_script.txt","sources.txt","caption.txt","media/manifest.json"]):
         return wait("research_required","Today's verified news, dual-track scripts or media manifest are missing. Research handoff required.")
     parts=read(DAY)
@@ -134,7 +163,7 @@ def controller():
     script_sha=sha(D/"narration.json")
     if state.get("script_sha",script_sha)!=script_sha:
         return wait("intervention","Script changed after production started; explicit revision required.")
-    if state.get("stage") in ["delivered","approved","published"] and (D/"reel.mp4").exists():
+    if state.get("stage") in ["delivered","approved","published","rejected"] and (D/"reel.mp4").exists():
         return print("Already delivered; no duplicate send.")
     if not (D/"media/verified.json").is_file():
         run(sys.executable,"editor/fetch_media.py",D/"media")
