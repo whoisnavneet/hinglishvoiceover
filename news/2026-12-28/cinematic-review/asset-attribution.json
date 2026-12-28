@@ -1,0 +1,139 @@
+[
+  {
+    "scene": 0,
+    "story_source": "",
+    "asset": {
+      "type": "motion",
+      "reason": "Branded intro/outro"
+    },
+    "visual_kind": "illustration",
+    "credit": "Coming up • Concept illustration • not news footage",
+    "visual_sha256": "7a53019ee9ec66a0326595f5ed69d2a7993f37a7acacd38b202a855a1a4e11ab",
+    "hook_source": {
+      "story": 2,
+      "type": "motion",
+      "reason": "No licensed image of the exact Nothing Phone (4c) verified; use a labeled generic smartphone schematic, not an older product photograph."
+    }
+  },
+  {
+    "scene": 1,
+    "story_source": "https://www.moneycontrol.com/artificial-intelligence/india-sets-sights-on-its-first-trillion-parameter-ai-model-centre-looks-to-back-at-least-two-firms-article-14112234.html",
+    "asset": {
+      "story": 1,
+      "file": "story_1.jpg",
+      "type": "photo",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Front_of_server_racks_at_NERSC.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Front_of_server_racks_at_NERSC.jpg",
+      "author": "Derrick Coetzee",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "label": "Representative server infrastructure • NERSC",
+      "credit": "Derrick Coetzee / CC0",
+      "note": "Archival US data-centre photograph; not the Indian project.",
+      "codec_name": "mjpeg",
+      "width": 4288,
+      "height": 2848,
+      "bytes": 1126883,
+      "sha256": "5555cef940402c6e2f7e61236af44c620acb7a906febdf67a613ad178b33ed0e"
+    },
+    "visual_kind": "photo",
+    "credit": "Representative server infrastructure • NERSC | Derrick Coetzee / CC0",
+    "visual_sha256": "5555cef940402c6e2f7e61236af44c620acb7a906febdf67a613ad178b33ed0e"
+  },
+  {
+    "scene": 2,
+    "story_source": "https://www.livemint.com/technology/gadgets/nothing-phone-4c-with-google-gemini-50mp-camera-launched-in-india-check-price-and-sale-date-11798443758700.html",
+    "asset": {
+      "story": 2,
+      "type": "motion",
+      "reason": "No licensed image of the exact Nothing Phone (4c) verified; use a labeled generic smartphone schematic, not an older product photograph."
+    },
+    "visual_kind": "illustration",
+    "credit": "Concept illustration • not news footage",
+    "visual_sha256": "7a53019ee9ec66a0326595f5ed69d2a7993f37a7acacd38b202a855a1a4e11ab"
+  },
+  {
+    "scene": 3,
+    "story_source": "https://indianexpress.com/article/india/ai-driven-cyberattacks-hit-indian-banks-axis-bank-saraswat-co-operative-report-fresh-threats-11023513/",
+    "asset": {
+      "story": 3,
+      "file": "story_3.png",
+      "type": "brand",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Axis_Bank_logo.svg/1280px-Axis_Bank_logo.svg.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Axis_Bank_logo.svg",
+      "author": "Axis Bank",
+      "license": "PD-textlogo; trademark applies",
+      "label": "Axis Bank • editorial identification",
+      "credit": "Axis Bank / Wikimedia Commons",
+      "note": "Logo identification only; no sponsorship or allegation about a photographed branch.",
+      "codec_name": "png",
+      "width": 1280,
+      "height": 333,
+      "bytes": 14492,
+      "sha256": "da764590d0d36bccc22d1b1482e3e91fd10d40bac291b70d8712bc1112561fa9"
+    },
+    "visual_kind": "illustration",
+    "credit": "Concept illustration • not news footage | Axis Bank / Wikimedia Commons",
+    "visual_sha256": "c9903617b457b5fd8a8db1c2da247d830d5c1bbc431e4bf010dc0236dce51cf7"
+  },
+  {
+    "scene": 4,
+    "story_source": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+    "asset": {
+      "story": 4,
+      "file": "story_4.png",
+      "type": "brand",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Google_Gemini_logo_2025.svg/1280px-Google_Gemini_logo_2025.svg.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Google_Gemini_logo_2025.svg",
+      "author": "Google LLC",
+      "license": "PD-textlogo; trademark applies",
+      "label": "Gemini • editorial identification",
+      "credit": "Google LLC / Wikimedia Commons",
+      "note": "Brand identification only; no sponsorship.",
+      "codec_name": "png",
+      "width": 1280,
+      "height": 289,
+      "bytes": 60668,
+      "sha256": "c5eb5bb09a858aac0e7ede509ec2384409c3b9fcd3b1bee7713a2395e367cf1b"
+    },
+    "visual_kind": "illustration",
+    "credit": "Concept illustration • not news footage | Google LLC / Wikimedia Commons",
+    "visual_sha256": "6c3dad72d8ea2d5dbdeb02bf3e1eec0394d0ef49a85696a70c7cfa907cf6770e"
+  },
+  {
+    "scene": 5,
+    "story_source": "https://telecomtalk.info/reliance-jio-vi-raise-unlimited-5g-rs349/1015630/",
+    "asset": {
+      "story": 5,
+      "file": "story_5.jpg",
+      "type": "photo",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Cell_tower_tdocomo.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Cell_tower_tdocomo.jpg",
+      "author": "Nikhil B/Wikimedia Commons",
+      "license": "Attribution-only permission",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Cell_tower_tdocomo.jpg#Licensing",
+      "label": "Representative telecom tower • India",
+      "credit": "Nikhil B/Wikimedia Commons",
+      "note": "Warangal archival tower, not a verified 5G site or operator-specific facility. Cropped and graded for the reel.",
+      "codec_name": "mjpeg",
+      "width": 1784,
+      "height": 5100,
+      "bytes": 2241394,
+      "sha256": "92e8a3e90aab511b41c3423910dac34bfb4dd276eb39f058779edd7d4bbbd2a1"
+    },
+    "visual_kind": "photo",
+    "credit": "Representative telecom tower • India | Nikhil B/Wikimedia Commons",
+    "visual_sha256": "92e8a3e90aab511b41c3423910dac34bfb4dd276eb39f058779edd7d4bbbd2a1"
+  },
+  {
+    "scene": 6,
+    "story_source": "",
+    "asset": {
+      "type": "motion",
+      "reason": "Branded intro/outro"
+    },
+    "visual_kind": "illustration",
+    "credit": "Concept illustration • not news footage",
+    "visual_sha256": "6edae142e5ec08bdd9c1aa43b9b8b259e52402cfc5efedd38e511706ce4ef36b"
+  }
+]

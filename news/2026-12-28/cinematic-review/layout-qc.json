@@ -1,0 +1,2044 @@
+{
+  "passed": true,
+  "states": [
+    {
+      "scene": 0,
+      "beat": 0,
+      "progress": 0,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "beat": 0,
+      "progress": 0.5,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "beat": 0,
+      "progress": 1,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "beat": 1,
+      "progress": 0,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "beat": 1,
+      "progress": 0.5,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "beat": 1,
+      "progress": 1,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "beat": 2,
+      "progress": 0,
+      "title_px": 70,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "beat": 2,
+      "progress": 0.5,
+      "title_px": 70,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "beat": 2,
+      "progress": 1,
+      "title_px": 70,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 0,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 0,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 0,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 0,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 0,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 0,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 1,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 1,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 1,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 1,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 1,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 1,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 2,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 2,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 2,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 2,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 2,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 2,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 3,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 3,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 3,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 3,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 3,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 3,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 4,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 0,
+      "caption": 4,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "beat": 0,
+      "progress": 0,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "beat": 0,
+      "progress": 0.5,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "beat": 0,
+      "progress": 1,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "beat": 1,
+      "progress": 0,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "beat": 1,
+      "progress": 0.5,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "beat": 1,
+      "progress": 1,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "beat": 2,
+      "progress": 0,
+      "title_px": 70,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "beat": 2,
+      "progress": 0.5,
+      "title_px": 70,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "beat": 2,
+      "progress": 1,
+      "title_px": 70,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "beat": 3,
+      "progress": 0,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "beat": 3,
+      "progress": 0.5,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "beat": 3,
+      "progress": 1,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 0,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 0,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 0,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 0,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 0,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 0,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 1,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 1,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 1,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 1,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 1,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 1,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 2,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 2,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 2,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 2,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 2,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 2,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 3,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 3,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 3,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 3,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 3,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 3,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 4,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 4,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 4,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 4,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 4,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 4,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 5,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 5,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 5,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 5,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 1,
+      "caption": 5,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "beat": 0,
+      "progress": 0,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "beat": 0,
+      "progress": 0.5,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "beat": 0,
+      "progress": 1,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "beat": 1,
+      "progress": 0,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "beat": 1,
+      "progress": 0.5,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "beat": 1,
+      "progress": 1,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "beat": 2,
+      "progress": 0,
+      "title_px": 70,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "beat": 2,
+      "progress": 0.5,
+      "title_px": 70,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "beat": 2,
+      "progress": 1,
+      "title_px": 70,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "beat": 3,
+      "progress": 0,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "beat": 3,
+      "progress": 0.5,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "beat": 3,
+      "progress": 1,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 0,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 0,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 0,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 0,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 0,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 0,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 1,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 1,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 1,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 1,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 1,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 2,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 2,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 2,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 2,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 2,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 2,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 3,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 3,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 3,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 3,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 3,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 3,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 4,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 4,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 2,
+      "caption": 4,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "beat": 0,
+      "progress": 0,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "beat": 0,
+      "progress": 0.5,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "beat": 0,
+      "progress": 1,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "beat": 1,
+      "progress": 0,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "beat": 1,
+      "progress": 0.5,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "beat": 1,
+      "progress": 1,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "beat": 2,
+      "progress": 0,
+      "title_px": 70,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "beat": 2,
+      "progress": 0.5,
+      "title_px": 70,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "beat": 2,
+      "progress": 1,
+      "title_px": 70,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 0,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 0,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 0,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 0,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 0,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 0,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 1,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 1,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 1,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 1,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 1,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 2,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 2,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 2,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 2,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 2,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 2,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 3,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 3,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 3,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 3,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 3,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 3,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 4,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 4,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 4,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 4,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 4,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 4,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 5,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 5,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 5,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 3,
+      "caption": 5,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "beat": 0,
+      "progress": 0,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "beat": 0,
+      "progress": 0.5,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "beat": 0,
+      "progress": 1,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "beat": 1,
+      "progress": 0,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "beat": 1,
+      "progress": 0.5,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "beat": 1,
+      "progress": 1,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "beat": 2,
+      "progress": 0,
+      "title_px": 70,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "beat": 2,
+      "progress": 0.5,
+      "title_px": 70,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "beat": 2,
+      "progress": 1,
+      "title_px": 70,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 0,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 0,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 0,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 0,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 0,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 0,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 1,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 1,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 1,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 1,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 1,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 1,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 2,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 2,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 2,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 2,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 2,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 2,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 3,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 3,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 3,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 3,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 3,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 3,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 4,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 4,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 4,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 4,
+      "caption": 4,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "beat": 0,
+      "progress": 0,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "beat": 0,
+      "progress": 0.5,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "beat": 0,
+      "progress": 1,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "beat": 1,
+      "progress": 0,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "beat": 1,
+      "progress": 0.5,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "beat": 1,
+      "progress": 1,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "beat": 2,
+      "progress": 0,
+      "title_px": 70,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "beat": 2,
+      "progress": 0.5,
+      "title_px": 70,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "beat": 2,
+      "progress": 1,
+      "title_px": 70,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "caption": 0,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "caption": 0,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "caption": 0,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "caption": 0,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "caption": 0,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "caption": 0,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "caption": 1,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "caption": 1,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "caption": 1,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "caption": 1,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "caption": 1,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "caption": 1,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "caption": 2,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "caption": 2,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "caption": 2,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "caption": 2,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "caption": 2,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "caption": 2,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "caption": 3,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "caption": 3,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "caption": 3,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "caption": 3,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 5,
+      "caption": 3,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 6,
+      "beat": 0,
+      "progress": 0,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 6,
+      "beat": 0,
+      "progress": 0.5,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 6,
+      "beat": 0,
+      "progress": 1,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 6,
+      "beat": 1,
+      "progress": 0,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 6,
+      "beat": 1,
+      "progress": 0.5,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 6,
+      "beat": 1,
+      "progress": 1,
+      "title_px": 78,
+      "fact_px": 52,
+      "passed": true
+    },
+    {
+      "scene": 6,
+      "caption": 0,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 6,
+      "caption": 0,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 6,
+      "caption": 0,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 6,
+      "caption": 0,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 6,
+      "caption": 0,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 6,
+      "caption": 0,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 6,
+      "caption": 1,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 6,
+      "caption": 1,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 6,
+      "caption": 1,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 6,
+      "caption": 1,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 6,
+      "caption": 1,
+      "active": 3,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 6,
+      "caption": 1,
+      "active": 4,
+      "caption_px": 62,
+      "lines": 2,
+      "passed": true
+    },
+    {
+      "scene": 6,
+      "caption": 2,
+      "active": -1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 6,
+      "caption": 2,
+      "active": 0,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 6,
+      "caption": 2,
+      "active": 1,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "scene": 6,
+      "caption": 2,
+      "active": 2,
+      "caption_px": 62,
+      "lines": 1,
+      "passed": true
+    }
+  ],
+  "fonts": [
+    {
+      "familyName": "Noto Sans Devanagari",
+      "postScriptName": "NotoSansDevanagari-Bold",
+      "isCustomFont": false,
+      "glyphCount": 4
+    },
+    {
+      "familyName": "Noto Sans",
+      "postScriptName": "NotoSans-Bold",
+      "isCustomFont": false,
+      "glyphCount": 9
+    }
+  ],
+  "html_sha256": "03383e67ce6447e45326a2add7264bc2982efd0bf1c97ac3f85fb7b793c45bae"
+}

@@ -19,3 +19,7 @@ Before capturing previews or encoding, Chromium checks every output frame at 30 
 
 ## External rendering handoff
 The user requested video generation outside GitHub Actions. The unified workflow now stops after validated audio and caption alignment, stores production/render-handoff.json with the source hashes, and exports the exact PCM, timing, narration, media, brand asset and layout HTML as one external-render-inputs artifact. GitHub does not generate or encode video, and cannot send an externally generated video until a separately verified external output/delivery mechanism is provided. Existing authenticated publication decisions still work for previously delivered videos. No automatic GPU cap changes.
+
+
+## Cinematic renderer v3.0 (external, release candidate)
+The current rendering standard is documented in [CINEMATIC.md](CINEMATIC.md). Earlier in-workflow encoding and old 45 MB master QA described above are historical, not the current execution route. GitHub Actions preserves narration, voice engine, retry budget and alignment; the artifact exports all external renderer source and dependencies. Only the external runner generates video. A master is not limited by Telegram's upload cap. Dec 28 local integration evidence is stored in news/2026-12-28/cinematic-review/ with publication_ready:false because the offline environment did not have Blender or GSAP. No genuine Blender/Modal or unattended external production run has yet been verified. Do not send or publish a review render; do not mark the audio checkpoint delivered.

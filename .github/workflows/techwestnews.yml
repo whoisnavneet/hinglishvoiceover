@@ -71,6 +71,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p test_gpu_retry_policy.py
           python -m unittest discover -s tests -p test_audio_recovery.py
+          python -m unittest discover -s tests -p test_cinematic_storyboard.py
       - if: env.SKIP != 'true'
         name: Install production dependencies
         run: |
@@ -106,7 +107,8 @@ jobs:
           done
           cp -a "$base/media/." "$RUNNER_TEMP/techwestnews-handoff/media/"
           cp assets/logo/twn-horizontal-logo.png "$RUNNER_TEMP/techwestnews-handoff/assets/logo/"
-          cp editor/broadcast.html "$RUNNER_TEMP/techwestnews-handoff/editor/"
+          cp editor/broadcast.html editor/broadcast.py editor/storyboard.py editor/blender_scene.py editor/modal_render.py editor/render-requirements.txt editor/CINEMATIC.md "$RUNNER_TEMP/techwestnews-handoff/editor/"
+          cp package.json "$RUNNER_TEMP/techwestnews-handoff/"
           echo "HANDOFF_READY=true" >> "$GITHUB_ENV"
       - if: env.HANDOFF_READY == 'true'
         uses: actions/upload-artifact@v4

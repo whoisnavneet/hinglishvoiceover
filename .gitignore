@@ -1,0 +1,6 @@
+node_modules/
+__pycache__/
+*.pyc
+news/*/render-cache/
+news/*/encoding-*.mp4
+news/*/TechWestNews-review-*.mp4

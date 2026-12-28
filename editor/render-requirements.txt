@@ -1,0 +1,8 @@
+# External runner only. Python 3.11 recommended (required for bpy 4.5 LTS).
+numpy==2.2.6
+scipy==1.15.3
+opencv-python-headless==4.11.0.86
+playwright==1.51.0
+modal==1.7.1
+# Local CPU Blender rendering (Modal backend installs this in its GPU image):
+# pip install bpy==4.5.15
