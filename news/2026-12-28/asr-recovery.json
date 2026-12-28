@@ -1,0 +1,4 @@
+{
+  "artifact_id": 18035422035,
+  "reason": "independent speech recognition only, repair missing requests dependency and pin compatible versions"
+}

@@ -1,0 +1,46 @@
+name: TechWestNews independent speech recovery
+on:
+  push:
+    branches: [main]
+    paths: ['news/*/asr-recovery.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: techwestnews-independent-asr
+  cancel-in-progress: false
+jobs:
+  independent-asr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Retrieve original audio only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          marker=$(git diff --name-only --diff-filter=AM HEAD^ HEAD | grep -E '^news/[0-9]{4}-[0-9]{2}-[0-9]{2}/asr-recovery\.json$')
+          day=$(echo "$marker" | cut -d/ -f2)
+          id=$(jq -r .artifact_id "$marker")
+          [[ "$id" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > /tmp/raw.zip
+          mkdir input
+          unzip -q /tmp/raw.zip -d input
+          cmp "news/$day/narration.json" input/narration.json
+          echo "EDITION=$day" >> "$GITHUB_ENV"
+      - run: |
+          pip install faster-whisper==1.1.1 scipy==1.15.3 numpy==2.2.6 requests==2.32.5 huggingface_hub==0.36.2 ctranslate2==4.6.0
+          python -m voice_engine.independent_asr input
+      - uses: actions/upload-artifact@v4
+        with:
+          name: independent-asr-${{ env.EDITION }}
+          path: input/independent-asr.json
+          if-no-files-found: error
+          retention-days: 3
