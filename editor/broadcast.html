@@ -22,7 +22,7 @@ if(type==='gpu_cluster'){
 }else if(type==='satellite_orbit'){
  s+=circle(476,255,135,'#153550');for(let j=0;j<4;j++)s+='<ellipse cx="476" cy="255" rx="'+(145+j*26)+'" ry="'+(65+j*15)+'" transform="rotate('+(-25+j*22)+' 476 255)" stroke="'+c+'" fill="none" stroke-width="3" opacity=".5"/>';let x=476+220*Math.cos(t*1.2),y=255+130*Math.sin(t*1.2);s+=rect(x-45,y-20,90,40,c,7)+rect(x-98,y-16,45,32,'#6293ff',4)+rect(x+53,y-16,45,32,'#6293ff',4);
 }else if(type==='market_chart'){
- for(let j=0;j<3;j++){let h=(95+j*42)*Math.min(1,t*2);s+=rect(218+j*185,374-h,130,h,j===2?c:'#385c7f',14)}
+ for(let j=0;j<3;j++){let h=168*Math.min(1,t*2);s+=rect(218+j*185,374-h,130,h,c,14)+text(283+j*185,410,['Jio','Vi','Airtel'][j],26);}
  s+='<path d="M180 385 H780" stroke="#8da9c0" stroke-width="3"/>';
 }else{for(let j=0;j<9;j++){let x=476+240*Math.cos((a+j*40)*Math.PI/180),y=267+155*Math.sin((a+j*40)*Math.PI/180);s+='<path d="M476 267 L'+x+' '+y+'" stroke="'+c+'" opacity=".3" stroke-width="2"/>'+circle(x,y,12,c)}s+=circle(476,267,83,'#15364a')+text(476,267,'TECH',50,c)}
 return '<svg viewBox="0 0 952 550" xmlns="http://www.w3.org/2000/svg">'+s+rect(145,451,662,78,'#0a1425',20)+text(476,485,stat||sub||'',42,c)+'</svg>'

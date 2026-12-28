@@ -1,5 +1,5 @@
 {
   "artifact_id": 18035422035,
-  "attempt": 2,
-  "reason": "phonetic romanization recovery with unchanged confidence thresholds"
+  "attempt": 3,
+  "reason": "targeted Hindi phonetics plus independent unprompted ASR"
 }

@@ -19,6 +19,14 @@ assert len(parts)==len(bounds)==7
 # Uroman sometimes uses a Sanskrit transliteration for a phonetic English
 # borrowing. These are alternative spellings of the SAME spoken word.
 ALIASES={
+    "नौ":["nau","no","naw","nou"],
+    "सौ":["sau","so","saw","sou"],
+    "पाँच":["panch","paanch","panc","paanchh","paanch"],
+    "हज़ार":["hazar","hazaar","hajar","hajaar","hzaar","hzar"],
+    "हजार":["hazar","hazaar","hajar","hajaar","hzaar","hzar"],
+    "ने":["ne","ney","nae","nee"],
+    "पचास":["pachaas","pachas","pacaas","pacas"],
+    "दो":["do","dou","doo"],
     "नथिंग":["nothing","nathing","nathinga"],
     "फोन":["phone","fon","phon"],
     "फोर":["four","for","phor"],
@@ -29,8 +37,6 @@ ALIASES={
     "बैटरी":["battery","batari","baitari","bateri"],
     "तेईस":["teis","teees","teisa"],
     "निन्यानवे":["ninyanve","ninyanave","ninyaanave"],
-    "हज़ार":["hazar","hazaar","hajara"],
-    "हजार":["hazar","hazaar","hajara"],
     "रुपये":["rupaye","rupye","rupaya"],
     "सिक्योरिटी":["security","sikyoriṭi","sikyuriti"],
     "एन्क्रिप्शन":["encryption","enkripshan","enkripshn"],
