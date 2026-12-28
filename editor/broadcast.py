@@ -48,16 +48,33 @@ with sync_playwright() as pw:
     glyph_qc=verify_fonts(data,entries)
     glyph_qc.update({"browser_fonts_verified":True,"browser_fonts":browser_fonts,"audio_sha256":hashlib.sha256((p/"audio.wav").read_bytes()).hexdigest(),"timings_sha256":hashlib.sha256((p/"timings.json").read_bytes()).hexdigest(),"script_sha256":hashlib.sha256((p/"narration.json").read_bytes()).hexdigest()})
     page.evaluate("([d,t,day])=>loadEdition(d,t,day)",[data,timing,args.edition])
-    for i,s in enumerate(timing["segments"][:6]):
+    # Validate every actual output frame before capturing any keyframes or encoding.
+    frame_count=math.ceil(end*30)
+    report={"passed":False,"fps":30,"expected_frames":frame_count,"checked_frames":0,"scene_frames":[0]*7,"min_title_px":76,"min_caption_px":57,"failures":[],"html_sha256":hashlib.sha256(Path("editor/broadcast.html").read_bytes()).hexdigest(),"timings_sha256":hashlib.sha256((p/"timings.json").read_bytes()).hexdigest(),"script_sha256":hashlib.sha256((p/"narration.json").read_bytes()).hexdigest()}
+    for start in range(0,frame_count,90):
+        batch=page.evaluate("([start,count,end])=>preflightFrames(start,count,30,end)",[start,min(90,frame_count-start),end])
+        report["checked_frames"]+=batch["checked"]
+        report["scene_frames"]=[a+b for a,b in zip(report["scene_frames"],batch["scene_frames"])]
+        report["min_title_px"]=min(report["min_title_px"],batch["min_title_px"])
+        report["min_caption_px"]=min(report["min_caption_px"],batch["min_caption_px"])
+        report["failures"].extend(batch["failures"][:max(0,60-len(report["failures"]))])
+    report["passed"]=report["checked_frames"]==frame_count and all(report["scene_frames"]) and not report["failures"]
+    (out/"layout-qc.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    print("Full timeline preflight:",json.dumps(report,ensure_ascii=False),flush=True)
+    assert report["passed"], "Full-timeline layout validation failed; inspect layout-qc.json"
+    for i,s in enumerate(timing["segments"]):
         ts=(s["start"]+s["end"])/2
-        assert all(page.evaluate("t=>drawFrame(t)",ts).values()),f"Preview overflow {i}"
+        checks=page.evaluate("t=>drawFrame(t)",ts)
+        assert all(checks.values()),f"Preview overflow {i}: {checks}"
         page.screenshot(path=str(out/f"keyframe-{i}.png"))
+    glyph_qc["layout_sha256"]=hashlib.sha256((out/"layout-qc.json").read_bytes()).hexdigest()
     (out/"glyph-qc.json").write_text(json.dumps(glyph_qc,ensure_ascii=False,indent=2))
     if not args.preview:
         frames=out/"frames";frames.mkdir()
         for j in range(math.ceil(end*30)):
             ts=min(j/30,end-0.0001)
-            assert all(page.evaluate("t=>drawFrame(t)",ts).values()),f"Frame overflow {j}"
+            checks=page.evaluate("t=>drawFrame(t)",ts)
+            assert all(checks.values()),f"Frame overflow {j}: {checks}"
             page.screenshot(path=str(frames/f"frame_{j:05d}.png"),animations="disabled")
         dest=out/"reel.mp4"
         for crf in [21,24,27]:

@@ -145,15 +145,21 @@ def preview_check(p):
     report=load(p/"preview"/"glyph-qc.json")
     require(report.get("passed") is True and report.get("browser_fonts_verified") is True,"Browser glyph preflight missing or failed")
     require(report.get("audio_sha256")==sha(p/"audio.wav") and report.get("timings_sha256")==sha(p/"timings.json") and report.get("script_sha256")==sha(p/"narration.json"),"Stale preview input hashes")
-    paths=[p/"preview"/"glyph.png"]+[p/"preview"/f"keyframe-{i}.png" for i in range(6)]
+    layout_path=p/"preview"/"layout-qc.json"
+    layout=load(layout_path)
+    timing=load(p/"timings.json")
+    count=math.ceil(timing["segments"][-1]["end"]*30)
+    require(report.get("layout_sha256")==sha(layout_path) and layout.get("html_sha256")==sha("editor/broadcast.html") and layout.get("timings_sha256")==sha(p/"timings.json") and layout.get("script_sha256")==sha(p/"narration.json"),"Stale full timeline layout report")
+    require(layout.get("passed") is True and layout.get("fps")==30 and layout.get("expected_frames")==layout.get("checked_frames")==count and len(layout.get("scene_frames",[]))==7 and all(n>0 for n in layout["scene_frames"]) and sum(layout["scene_frames"])==count and not layout.get("failures"),"Full timeline layout validation incomplete")
+    paths=[p/"preview"/"glyph.png"]+[p/"preview"/f"keyframe-{i}.png" for i in range(7)]
     for i,path in enumerate(paths):
         s=probe(path)["streams"][0]
         require(s["codec_name"]=="png" and s["width"]>0 and s["height"]>0,"Invalid preview PNG")
         if i:
             require((s["width"],s["height"])==(1080,1920),"Wrong keyframe dimensions")
         subprocess.run(["ffmpeg","-v","error","-xerror","-i",str(path),"-f","null","-"],check=True)
-    require(len({sha(x) for x in paths[1:]})==6,"Duplicate keyframes")
-    return {"passed":True,"preview_files":{x.name:sha(x) for x in paths},"glyph":report,"sync":timing_check(p)}
+    require(len({sha(x) for x in paths[1:]})==7,"Duplicate keyframes")
+    return {"passed":True,"preview_files":{x.name:sha(x) for x in paths},"glyph":report,"layout":layout,"sync":timing_check(p)}
 
 def final_check(folder, production):
     folder=Path(folder);production=Path(production)

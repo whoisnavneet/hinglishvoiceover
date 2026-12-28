@@ -138,7 +138,7 @@ def review(name,expected):
     if any(v.get(k)!=x for k,x in expected.items()):return None
     return v
 def fingerprint_preview():
-    return hashlib.sha256(("".join(sha(P/"preview"/n) for n in ["glyph.png"]+[f"keyframe-{i}.png" for i in range(6)])).encode()).hexdigest()
+    return hashlib.sha256(("".join(sha(P/"preview"/n) for n in ["glyph.png"]+[f"keyframe-{i}.png" for i in range(7)]+["layout-qc.json"])).encode()).hexdigest()
 def telegram_decision():
     decision=os.environ.get("DECISION","")
     if not decision:return False
@@ -251,7 +251,7 @@ def controller():
     else:
         return wait("intervention","Audio alignment/repair loop exhausted; review saved diagnostics.")
     if not (P/"timings.json").exists():return wait("intervention","Word alignment not verified.")
-    if not (P/"preview"/"glyph-qc.json").exists():
+    if not (P/"preview"/"glyph-qc.json").exists() or not (P/"preview"/"layout-qc.json").exists():
         shutil.rmtree(P/"preview",ignore_errors=True)
         run(sys.executable,"editor/broadcast.py",DAY,P,P/"preview","--preview")
     preview_qa=preview_check(P)

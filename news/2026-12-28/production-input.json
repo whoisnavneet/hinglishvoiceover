@@ -9,5 +9,6 @@
   "infrastructure_retry": 1,
   "qa_version": "automatic-v1",
   "alignment_recovery_version": "hindi-ctc-v1",
-  "typography_version": "runner-noto-v1"
+  "typography_version": "runner-noto-v1",
+  "layout_version": "full-timeline-v1"
 }
