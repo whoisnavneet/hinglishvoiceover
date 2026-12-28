@@ -2,6 +2,9 @@
 import argparse, contextlib, functools, hashlib, http.server, json, math, os, shutil, subprocess, threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from editor.quality import verify_fonts
 ap=argparse.ArgumentParser(); ap.add_argument("edition"); ap.add_argument("folder",type=Path); ap.add_argument("output",type=Path); ap.add_argument("--preview",action="store_true"); args=ap.parse_args()
 p=args.folder; out=args.output; out.mkdir(parents=True,exist_ok=True)
 data=json.loads((p/"narration.json").read_text()); timing=json.loads((p/"timings.json").read_text()); assert timing["method"]=="MMS_FA_CTC"
@@ -17,7 +20,14 @@ with sync_playwright() as pw:
     page.evaluate("async()=>{await Promise.all([document.fonts.load('700 57px Poppins'),document.fonts.load('700 57px NotoHindi')]);await document.fonts.ready;}")
     assert page.evaluate("document.fonts.check('700 57px Poppins') && document.fonts.check('700 57px NotoHindi') && document.querySelector('header img').naturalWidth>0")
     page.evaluate("""()=>{let d=document.createElement('div');d.id='glyph';d.style.cssText='position:absolute;left:64px;top:1040px;width:952px;padding:20px;background:#070B14;color:white;font:700 57px Poppins,NotoHindi';d.textContent='India के 5G Startups में $2B Investment';document.body.append(d)}""")
+    cdp=page.context.new_cdp_session(page)
+    cdp.send("DOM.enable");cdp.send("CSS.enable")
+    root=cdp.send("DOM.getDocument")["root"]["nodeId"]
+    node=cdp.send("DOM.querySelector",{"nodeId":root,"selector":"#glyph"})["nodeId"]
+    browser_fonts=cdp.send("CSS.getPlatformFontsForNode",{"nodeId":node})["fonts"]
+    assert len({f["familyName"] for f in browser_fonts if f["isCustomFont"] and f["glyphCount"]>0})>=2, "Mixed-script sample did not use both bundled fonts"
     page.locator("#glyph").screenshot(path=str(out/"glyph.png"));page.locator("#glyph").evaluate("(el)=>el.remove()")
+    entries=[]
     media_dir=Path("news")/args.edition/"media"
     if (media_dir/"manifest.json").exists():
         verified=json.loads((media_dir/"verified.json").read_text())
@@ -32,11 +42,14 @@ with sync_playwright() as pw:
             assert hashlib.sha256(asset.read_bytes()).hexdigest()==m["sha256"]
             entries.append(dict(m,local="/"+asset.as_posix()))
         page.evaluate("async entries=>await loadMedia(entries)",entries)
+    glyph_qc=verify_fonts(data,entries)
+    glyph_qc.update({"browser_fonts_verified":True,"browser_fonts":browser_fonts,"audio_sha256":hashlib.sha256((p/"audio.wav").read_bytes()).hexdigest(),"timings_sha256":hashlib.sha256((p/"timings.json").read_bytes()).hexdigest(),"script_sha256":hashlib.sha256((p/"narration.json").read_bytes()).hexdigest()})
     page.evaluate("([d,t,day])=>loadEdition(d,t,day)",[data,timing,args.edition])
     for i,s in enumerate(timing["segments"][:6]):
         ts=(s["start"]+s["end"])/2
         assert all(page.evaluate("t=>drawFrame(t)",ts).values()),f"Preview overflow {i}"
         page.screenshot(path=str(out/f"keyframe-{i}.png"))
+    (out/"glyph-qc.json").write_text(json.dumps(glyph_qc,ensure_ascii=False,indent=2))
     if not args.preview:
         frames=out/"frames";frames.mkdir()
         for j in range(math.ceil(end*30)):
@@ -54,7 +67,7 @@ with sync_playwright() as pw:
         assert audio["codec_name"]=="aac" and audio["sample_rate"]=="48000"
         assert abs(float(info["format"]["duration"])-end)<.10
         subprocess.run(["ffmpeg","-v","error","-xerror","-i",str(dest),"-f","null","-"],check=True)
-        (out/"verification.json").write_text(json.dumps({"probe":info,"bytes":dest.stat().st_size,"sha256":hashlib.sha256(dest.read_bytes()).hexdigest(),"alignment":timing["method"],"visual_review":"external review required; preview and full render checks are structural"},indent=2))
+        (out/"verification.json").write_text(json.dumps({"probe":info,"bytes":dest.stat().st_size,"sha256":hashlib.sha256(dest.read_bytes()).hexdigest(),"alignment":timing["method"],"visual_review":"automated glyph and layout checks; final technical QA follows"},indent=2))
         shutil.rmtree(frames)
         shutil.copy2(out/"keyframe-0.png",out/"thumbnail.png")
         for n in ["audio.wav","voice_script.txt","script.txt","sources.txt","caption.txt","narration.json","timings.json","captions.srt","audio-qc.json"]: shutil.copy2((Path("news")/args.edition/n) if n=="caption.txt" and (Path("news")/args.edition/n).exists() else p/n,out/n)

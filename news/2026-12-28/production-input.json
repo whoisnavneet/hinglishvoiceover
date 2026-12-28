@@ -6,5 +6,6 @@
     6
   ],
   "reason": "Preserve original and retry only segments with failed alignment (2,4) or suspect brand pronunciation (6); full Whisper confirms numeric price.",
-  "infrastructure_retry": 1
+  "infrastructure_retry": 1,
+  "qa_version": "automatic-v1"
 }

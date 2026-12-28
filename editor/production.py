@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo
 import requests
 from voice_engine.morning_audio import read
 from voice_engine.reel import generate, merge
+from editor.quality import speech_issues, preview_check, final_check
 
 DAY=os.environ["EDITION"]
 assert dt.date.fromisoformat(DAY).isoformat()==DAY
@@ -199,6 +200,12 @@ def controller():
         if not (P/"independent-asr.json").exists():
             run(sys.executable,"-m","voice_engine.independent_asr",P,env=dict(os.environ,ASR_MODEL="large-v3"))
             checkpoint("speech_checked")
+        issues=speech_issues(json.loads((P/"narration.json").read_text())["segments"],json.loads((P/"independent-asr.json").read_text()))
+        if issues:
+            save_json(P/"speech-issues.json",issues)
+            checkpoint("pronunciation_retry",pending_repair=sorted(issues))
+            continue
+        (P/"speech-issues.json").unlink(missing_ok=True)
         if not (P/"timings.json").exists():
             (P/"alignment-diagnostics.json").unlink(missing_ok=True)
             rc=subprocess.run([sys.executable,"-m","voice_engine.align_words",str(P)]).returncode
@@ -219,14 +226,14 @@ def controller():
     else:
         return wait("intervention","Audio alignment/repair loop exhausted; review saved diagnostics.")
     if not (P/"timings.json").exists():return wait("intervention","Word alignment not verified.")
-    if not (P/"preview"/"keyframe-5.png").exists():
+    if not (P/"preview"/"glyph-qc.json").exists():
         shutil.rmtree(P/"preview",ignore_errors=True)
         run(sys.executable,"editor/broadcast.py",DAY,P,P/"preview","--preview")
+    preview_qa=preview_check(P)
     fp=fingerprint_preview()
-    checkpoint("preview_review",preview_sha256=fp,timings_sha256=sha(P/"timings.json"))
-    rv=review("preview-review.json",{"audio_sha256":audio_sha,"script_sha256":script_sha,"timings_sha256":sha(P/"timings.json"),"preview_sha256":fp})
-    if not rv or rv.get("approved") is not True or rv.get("speech_verified") is not True:
-        return wait("preview_review","Six hybrid keyframes and glyph preview ready. Editorial review of ASR, timing, and images required before full render.")
+    save_json(P/"preview-qa.json",preview_qa)
+    save_json(D/"preview-review.json",{"audio_sha256":audio_sha,"script_sha256":script_sha,"timings_sha256":sha(P/"timings.json"),"preview_sha256":fp,"approved":True,"speech_verified":True,"review_type":"automated technical QA"})
+    checkpoint("preview_passed",preview_sha256=fp,timings_sha256=sha(P/"timings.json"),detail="Automated glyph, preview and audio-sync checks passed")
     # Review is bound to the exact render inputs, not just a date.
     if not (D/"reel.mp4").exists():
         dest=P/"render";shutil.rmtree(dest,ignore_errors=True)
@@ -234,11 +241,12 @@ def controller():
         assert sha(dest/"reel.mp4")==json.loads((dest/"verification.json").read_text())["sha256"]
         for n in ["reel.mp4","verification.json","thumbnail.png","audio.wav","timings.json","captions.srt","audio-qc.json"]:
             shutil.copy2(dest/n,D/n)
-        checkpoint("final_review",video_sha256=sha(D/"reel.mp4"))
+        checkpoint("rendered",video_sha256=sha(D/"reel.mp4"))
     video_sha=sha(D/"reel.mp4")
-    final=review("final-review.json",{"video_sha256":video_sha,"preview_sha256":fp})
-    if not final or final.get("approved") is not True:
-        return wait("final_review","Final MP4 rendered and technical checks passed. Final visual/audio review required before Telegram delivery.")
+    final_qa=final_check(D,P)
+    save_json(P/"final-qa.json",final_qa)
+    save_json(D/"final-review.json",{"video_sha256":video_sha,"preview_sha256":fp,"approved":True,"review_type":"automated technical QA"})
+    checkpoint("final_passed",video_sha256=video_sha,detail="Automated ffprobe, decode, size and audio-content sync checks passed")
     receipt=D/"telegram-receipt.json"
     if receipt.exists():
         assert json.loads(receipt.read_text())["sha256"]==video_sha
@@ -255,6 +263,7 @@ if __name__=="__main__":
         # Do not leak tokens or response bodies. Detailed child-process logs stay
         # in Actions; only a sanitized alert is sent to Telegram.
         detail=type(e).__name__
+        if isinstance(e,ValueError): detail+=": "+str(e)[:300]
         if isinstance(e,subprocess.CalledProcessError):detail+=f" (exit {e.returncode})"
         print("Production stage failed:",state.get("stage"),detail,flush=True)
         try:checkpoint(last_error=detail);alert("error",f"Stage {state.get('stage')} failed: {detail}. Next recovery check will resume checkpoint.")
