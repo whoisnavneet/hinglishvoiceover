@@ -157,17 +157,27 @@ def deliver(folder):
 
 
 def _send_files(http, base, folder):
-    for name in ('reel.mp4','script.txt','sources.txt','audio.wav','captions.srt'):
-        field = 'video' if name.endswith('.mp4') else 'document'
-        with (folder/name).open('rb') as f:
+    """Legacy manual delivery: only the MP4, never supporting files."""
+    import time
+    video = folder / 'reel.mp4'
+    if video.stat().st_size >= 45_000_000:
+        raise ValueError('Video exceeds 45 MB')
+    for attempt in range(3):
+        with video.open('rb') as f:
             try:
-                r = http.post(base + '/send' + field.title(), timeout=120,
+                r = http.post(base + '/sendVideo', timeout=120,
                     data={'chat_id':os.environ['TELEGRAM_CHAT_ID'].strip(),
-                          'caption':f'TechWestNews • {folder.name} • {name}'}, files={field:f})
-                if not r.ok or not r.json()['ok']:
-                    raise ValueError()
+                          'caption':f'TechWestNews • {folder.name} — reply APPROVED',
+                          'supports_streaming':'true','width':1080,'height':1920},
+                    files={'video':('reel.mp4',f,'video/mp4')})
             except Exception:
-                raise RuntimeError(f'Telegram delivery failed for {name}') from None
+                raise RuntimeError('Telegram delivery uncertain; verify before retry') from None
+        if r.ok and r.json().get('ok'):
+            print('Telegram sendVideo confirmed')
+            return
+        if attempt == 2 or r.status_code not in (429, 500, 502, 503, 504):
+            raise RuntimeError(f'Telegram delivery failed: {r.status_code}')
+        time.sleep(max(2**(attempt+1),r.json().get('parameters',{}).get('retry_after',0)))
 
 
 if __name__ == '__main__':
