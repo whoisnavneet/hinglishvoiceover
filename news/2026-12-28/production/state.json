@@ -1,6 +1,6 @@
 {
   "edition": "2026-12-28",
-  "stage": "speech_checked",
+  "stage": "alignment_retry",
   "repairs": {
     "2": 3,
     "4": 1,
@@ -8,9 +8,11 @@
   },
   "initial_attempts": 0,
   "script_sha": "4ad59dcfff4f5193b5d08a258337e9ea1343f3ba16cb8a29f03fa5ad0142ced6",
-  "updated_at": "2026-12-28T10:56:31.013123+00:00",
+  "updated_at": "2026-12-28T10:56:52.796769+00:00",
   "audio_sha": "5b80928cd869504414ca6d16d7ecc90e4403e064cb455ce0f3f322e56b7db0a4",
-  "pending_repair": [],
+  "pending_repair": [
+    2
+  ],
   "detail": "Audio retry limit reached for segments [2]. Review pronunciation and alignment before continuing.",
   "last_alert": "0901b35cc87a279623e82cfb2db8fd71127aed3ab3c4ef31610368aafa809346",
   "manual_gpu_runs": {
