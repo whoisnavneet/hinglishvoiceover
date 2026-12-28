@@ -18,6 +18,20 @@ with sync_playwright() as pw:
     assert page.evaluate("document.fonts.check('700 57px Poppins') && document.fonts.check('700 57px NotoHindi') && document.querySelector('header img').naturalWidth>0")
     page.evaluate("""()=>{let d=document.createElement('div');d.id='glyph';d.style.cssText='position:absolute;left:64px;top:1040px;width:952px;padding:20px;background:#070B14;color:white;font:700 57px Poppins,NotoHindi';d.textContent='India के 5G Startups में $2B Investment';document.body.append(d)}""")
     page.locator("#glyph").screenshot(path=str(out/"glyph.png"));page.locator("#glyph").evaluate("(el)=>el.remove()")
+    media_dir=Path("news")/args.edition/"media"
+    if (media_dir/"manifest.json").exists():
+        verified=json.loads((media_dir/"verified.json").read_text())
+        assert verified["edition"]==args.edition
+        manifest=json.loads((media_dir/"manifest.json").read_text())
+        assert len(verified["assets"])==len(manifest["assets"])
+        entries=[]
+        for m in verified["assets"]:
+            if m["type"]=="motion": continue
+            asset=media_dir/m["file"]
+            assert asset.parent==media_dir and asset.is_file()
+            assert hashlib.sha256(asset.read_bytes()).hexdigest()==m["sha256"]
+            entries.append(dict(m,local="/"+asset.as_posix()))
+        page.evaluate("async entries=>await loadMedia(entries)",entries)
     page.evaluate("([d,t,day])=>loadEdition(d,t,day)",[data,timing,args.edition])
     for i,s in enumerate(timing["segments"][:6]):
         ts=(s["start"]+s["end"])/2
@@ -43,6 +57,6 @@ with sync_playwright() as pw:
         (out/"verification.json").write_text(json.dumps({"probe":info,"bytes":dest.stat().st_size,"sha256":hashlib.sha256(dest.read_bytes()).hexdigest(),"alignment":timing["method"],"visual_review":"external review required; preview and full render checks are structural"},indent=2))
         shutil.rmtree(frames)
         shutil.copy2(out/"keyframe-0.png",out/"thumbnail.png")
-        for n in ["audio.wav","voice_script.txt","script.txt","sources.txt","caption.txt","narration.json","timings.json","captions.srt","audio-qc.json"]: shutil.copy2(p/n,out/n)
+        for n in ["audio.wav","voice_script.txt","script.txt","sources.txt","caption.txt","narration.json","timings.json","captions.srt","audio-qc.json"]: shutil.copy2((Path("news")/args.edition/n) if n=="caption.txt" and (Path("news")/args.edition/n).exists() else p/n,out/n)
     browser.close()
 srv.shutdown()

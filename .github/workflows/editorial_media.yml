@@ -1,0 +1,45 @@
+name: TechWestNews editorial media acquisition
+on:
+  push:
+    branches: [main]
+    paths: ['news/*/media/manifest.json']
+permissions:
+  contents: write
+concurrency:
+  group: techwestnews-editorial-media
+  cancel-in-progress: false
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Download and validate licensed media
+        run: |
+          set -euo pipefail
+          marker=$(git diff --name-only --diff-filter=AM HEAD^ HEAD | grep -E '^news/[0-9]{4}-[0-9]{2}-[0-9]{2}/media/manifest\.json$')
+          test "$(printf '%s\n' "$marker" | wc -l)" -eq 1
+          dir=$(dirname "$marker")
+          command -v ffprobe || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python editor/fetch_media.py "$dir"
+          echo "MEDIA_DIR=$dir" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: licensed-editorial-media
+          path: ${{ env.MEDIA_DIR }}/
+          if-no-files-found: error
+      - name: Store verified media in dated repository folder
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$MEDIA_DIR"
+          if ! git diff --cached --quiet; then
+            git commit -m "Store verified editorial media"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
