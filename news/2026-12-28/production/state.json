@@ -1,8 +1,14 @@
 {
   "edition": "2026-12-28",
-  "stage": "research",
+  "stage": "audio_ready",
   "repairs": {},
   "initial_attempts": 0,
   "script_sha": "4ad59dcfff4f5193b5d08a258337e9ea1343f3ba16cb8a29f03fa5ad0142ced6",
-  "updated_at": "2026-12-28T10:00:22.337863+00:00"
+  "updated_at": "2026-12-28T10:00:26.707919+00:00",
+  "audio_sha": "98ce9c044882e99f3b92f50bf382b0bb29af6dcaa73e6a5cf30c94661f16bf44",
+  "pending_repair": [
+    2,
+    4,
+    6
+  ]
 }
