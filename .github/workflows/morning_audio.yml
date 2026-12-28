@@ -2,9 +2,10 @@ name: TechWestNews morning narration
 on:
   push:
     branches: [main]
-    paths: ['news/*/narration.json']
+    paths: ['news/*/narration.json','news/*/retry-audio.json']
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: techwestnews-narration
   cancel-in-progress: false
@@ -12,25 +13,27 @@ jobs:
   narration:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    outputs:
+      edition: ${{ steps.edition.outputs.day }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Select new edition
+      - id: edition
         run: |
           set -euo pipefail
-          day=$(git diff --name-only --diff-filter=A HEAD^ HEAD | sed -nE 's@^news/([0-9]{4}-[0-9]{2}-[0-9]{2})/narration\.json$@\1@p')
+          day=$(git diff --name-only --diff-filter=A HEAD^ HEAD | sed -nE 's@^news/([0-9]{4}-[0-9]{2}-[0-9]{2})/(narration|retry-audio)\.json$@\1@p' | sort -u)
           [[ "$day" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
+          echo "day=$day" >> "$GITHUB_OUTPUT"
           echo "EDITION=$day" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install narration dependencies
-        run: |
+      - run: |
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
-          python -m pip install -q requests modal==1.7.1 huggingface_hub==0.36.2
-      - name: Generate cloned voice and segment timings
+          pip install requests modal==1.7.1 huggingface_hub==0.36.2
+      - name: Generate voice
         env:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
@@ -38,7 +41,57 @@ jobs:
         run: python -m voice_engine.morning_audio
       - uses: actions/upload-artifact@v4
         with:
-          name: narration-${{ env.EDITION }}
+          name: raw-narration-${{ env.EDITION }}
           path: output/${{ env.EDITION }}/
+          if-no-files-found: error
+          retention-days: 3
+  alignment:
+    needs: narration
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw-narration-${{ needs.narration.outputs.edition }}
+          path: input
+      - run: |
+          pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install uroman==1.3.1.1
+      - run: python -m voice_engine.align_words input
+      - uses: actions/upload-artifact@v4
+        with:
+          name: narration-${{ needs.narration.outputs.edition }}
+          path: input/
+          if-no-files-found: error
+          retention-days: 3
+  preview:
+    needs: [narration, alignment]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: narration-${{ needs.narration.outputs.edition }}
+          path: input
+      - run: |
+          pip install playwright==1.51.0
+          playwright install --with-deps chromium
+          python editor/broadcast.py "${{ needs.narration.outputs.edition }}" input preview --preview
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-${{ needs.narration.outputs.edition }}
+          path: preview/
           if-no-files-found: error
           retention-days: 3

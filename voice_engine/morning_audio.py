@@ -1,41 +1,45 @@
-"""Generate narration only. The editor receives timings and WAV via artifact."""
-import json
-import os
-import tempfile
+"""Dual-track narration. Audio is generated from voice_script.txt only."""
+import json, os, tempfile, re, subprocess, wave, shutil
 from pathlib import Path
-from voice_engine.reel import generate, load_edition, merge, stamp
+from voice_engine.reel import generate, merge
+from voice_engine.hindi import hindi_text
 
+def read(day):
+    src=Path("news")/day
+    data=json.loads((src/"narration.json").read_text())
+    parts=data["segments"]
+    assert len(parts)==7
+    voice=(src/"voice_script.txt").read_text().strip().split("\n\n")
+    assert len(voice)==7
+    for i,(p,v) in enumerate(zip(parts,voice)):
+        assert hindi_text(v)==hindi_text(p["spoken"]), f"Voice mismatch {i}"
+        p["spoken"]=hindi_text(v)
+        assert " ".join(x[0] for x in p["mapping"])==p["text"]
+        assert " ".join(x[1] for x in p["mapping"])==v
+        assert all(x[0].split() and x[1].split() for x in p["mapping"])
+        assert not re.search(r"[\u25a0\u25a1\ufffd]",p["text"])
+        if 1<=i<=5: assert p["url"].startswith("https://")
+    assert 145<=sum(len(v.split()) for v in voice)<=170
+    assert 145<=sum(len(p["text"].split()) for p in parts)<=170
+    return parts
 
 def prepare(day):
-    folder = Path('output') / day
-    folder.mkdir(parents=True)
-    source = Path('news') / day / 'narration.json'
-    (folder / 'reel.json').write_bytes(source.read_bytes())
-    parts = load_edition(folder)
-    with tempfile.TemporaryDirectory() as work:
-        tmp = Path(work)
-        generate(parts, tmp)
-        times = merge(parts, tmp, folder / 'audio.wav')
-    (folder / 'timings.json').write_text(json.dumps(times))
-    (folder / 'script.txt').write_text('\n\n'.join(p['text'] for p in parts), encoding='utf-8')
-    sources = [p['title'] + '\n' + p['url'] for p in parts[1:6]]
-    (folder / 'sources.txt').write_text('\n\n'.join(sources), encoding='utf-8')
-    captions = []
-    for part, (start, end) in zip(parts, times):
-        groups = []
-        for word in part['text'].split():
-            if not groups or len(groups[-1].split()) >= 5 or len(groups[-1])+len(word) >= 30:
-                groups.append(word)
-            else:
-                groups[-1] += ' ' + word
-        left = start
-        total = sum(map(len, groups))
-        for line in groups:
-            right = left + (end-start)*len(line)/total
-            captions.append(f'{len(captions)+1}\n{stamp(left,True)} --> {stamp(right,True)}\n{line}\n')
-            left = right
-    (folder / 'captions.srt').write_text('\n'.join(captions), encoding='utf-8')
-
-
-if __name__ == '__main__':
-    prepare(os.environ['EDITION'])
+    parts=read(day); src=Path("news")/day; out=Path("output")/day
+    out.mkdir(parents=True,exist_ok=False)
+    for n in ["narration.json","voice_script.txt","sources.txt","caption.txt"]:
+        shutil.copy2(src/n,out/n)
+    (out/"script.txt").write_text("\n\n".join(p["text"] for p in parts),encoding="utf-8")
+    with tempfile.TemporaryDirectory() as d:
+        tmp=Path(d)
+        generate(parts,tmp)
+        # Exact segment boundary samples after all per-segment finishing.
+        times=merge(parts,tmp,out/"audio.wav")
+    with wave.open(str(out/"audio.wav")) as f: duration=f.getnframes()/f.getframerate()
+    assert abs(times[-1][1]-duration)<1/24000
+    (out/"segments.json").write_text(json.dumps(times))
+    # Measure integrated loudness, rather than assuming per-segment target.
+    r=subprocess.run(["ffmpeg","-hide_banner","-i",str(out/"audio.wav"),"-af","loudnorm=I=-14:TP=-1.5:LRA=7:print_format=json","-f","null","-"],capture_output=True,text=True,check=True)
+    loud=json.loads(r.stderr[r.stderr.rfind("{"):r.stderr.rfind("}")+1])
+    (out/"audio-qc.json").write_text(json.dumps({"duration":duration,"integrated_lufs":float(loud["input_i"]),"true_peak_db":float(loud["input_tp"])},indent=2))
+    if abs(float(loud["input_i"])+14)>1.0: raise RuntimeError("Merged loudness outside -14 +/-1 LUFS")
+if __name__=="__main__": prepare(os.environ["EDITION"])
