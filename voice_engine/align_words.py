@@ -10,7 +10,10 @@ bounds=json.loads((p/"segments.json").read_text())
 torch.set_num_threads(4)
 model=MMS_FA.get_model().eval(); tokenizer=MMS_FA.get_tokenizer(); aligner=MMS_FA.get_aligner()
 roman=uroman.Uroman()
-waveform,sr=torchaudio.load(str(p/"audio.wav"))
+with wave.open(str(p/"audio.wav"),"rb") as wav:
+    assert wav.getsampwidth()==2 and wav.getnchannels()==1, "Expected mono PCM16"
+    sr=wav.getframerate()
+    waveform=torch.frombuffer(bytearray(wav.readframes(wav.getnframes())),dtype=torch.int16).float().unsqueeze(0)/32768.0
 assert len(parts)==len(bounds)==7
 out=[]; captions=[]
 for i,(part,(a,b)) in enumerate(zip(parts,bounds)):
