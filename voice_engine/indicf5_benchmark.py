@@ -227,7 +227,7 @@ def _encode(audio, sample_rate):
 )
 def synthesize(text: str | list[str], reference: bytes, transcript: str, revision: str,
                model_dir: str, vocoder_dir: str, speed: float = 1.0,
-               cache_personal: bool = False):
+               cache_personal: bool = False, seed: int = 42):
     """One GPU allocation, one model load and one reference pass per request."""
     import torch
     from f5_tts.infer.utils_infer import infer_process, preprocess_ref_audio_text
@@ -244,7 +244,9 @@ def synthesize(text: str | list[str], reference: bytes, transcript: str, revisio
         ref_id = hashlib.sha256(reference).hexdigest()
         cache_file = Path(CACHE) / f"personal-v1-{revision}-{ref_id}.txt"
         transcript = _read_transcript(cache_file)
-    torch.manual_seed(42)
+    if not isinstance(seed,int) or not 0 <= seed < 2**31: raise ValueError('Invalid synthesis seed')
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
     started = time.monotonic()
     model, vocoder = load_components(model_dir, vocoder_dir, "cuda")
     torch.cuda.synchronize()
@@ -259,7 +261,10 @@ def synthesize(text: str | list[str], reference: bytes, transcript: str, revisio
                 raise RuntimeError("Empty reference transcription")
             prepared = time.monotonic()
             with torch.inference_mode():
-                for part in parts:
+                for index,part in enumerate(parts):
+                    segment_seed=(seed+index)%(2**31)
+                    torch.manual_seed(segment_seed)
+                    torch.cuda.manual_seed_all(segment_seed)
                     audio, rate, _ = infer_process(
                         prepared_path, prepared_text, part, model, vocoder,
                         mel_spec_type="vocos", device="cuda", speed=speed,
@@ -279,7 +284,7 @@ def synthesize(text: str | list[str], reference: bytes, transcript: str, revisio
         _save_transcript(cache_file, prepared_text)
     metrics = {
         "gpu": torch.cuda.get_device_name(0), "model_revision": revision,
-        "speed": speed, "sample_rate": 24000, "audio_seconds": round(frames / 24000, 3),
+        "seed": seed, "speed": speed, "sample_rate": 24000, "audio_seconds": round(frames / 24000, 3),
         "load_seconds": round(loaded - started, 3),
         "inference_seconds": round(finished - loaded, 3),
         "reference_seconds": round(prepared - loaded, 3),

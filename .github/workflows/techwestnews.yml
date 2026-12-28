@@ -68,12 +68,14 @@ jobs:
           python-version: '3.11'
       - if: env.SKIP != 'true'
         name: Verify GPU retry policy
-        run: python -m unittest discover -s tests -p test_gpu_retry_policy.py
+        run: |
+          python -m unittest discover -s tests -p test_gpu_retry_policy.py
+          python -m unittest discover -s tests -p test_audio_recovery.py
       - if: env.SKIP != 'true'
         name: Install production dependencies
         run: |
           command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
-          pip install requests==2.32.5 modal==1.7.1 huggingface_hub==0.36.2 playwright==1.51.0 uroman==1.3.1.1 faster-whisper==1.1.1 scipy==1.15.3 numpy==2.2.6 ctranslate2==4.6.0 'fonttools>=4.50,<5' 'uharfbuzz>=0.40,<1'
+          pip install requests==2.32.5 modal==1.7.1 huggingface_hub==0.36.2 playwright==1.51.0 uroman==1.3.1.1 faster-whisper==1.1.1 scipy==1.15.3 numpy==2.2.6 ctranslate2==4.6.0 transformers==4.49.0 'fonttools>=4.50,<5' 'uharfbuzz>=0.40,<1'
           pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
           playwright install --with-deps chromium
       - if: env.SKIP != 'true'

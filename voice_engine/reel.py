@@ -38,7 +38,7 @@ def load_edition(folder):
     return parts
 
 
-def generate(parts, tmp):
+def generate(parts, tmp, *, seed=42):
     # Use the same module layout and credentials as the tested Studio runner.
     for name in ('MODAL_TOKEN_ID', 'MODAL_TOKEN_SECRET', 'HF_TOKEN'):
         os.environ[name] = os.environ[name].strip().strip(chr(34)+chr(39)).strip()
@@ -51,7 +51,7 @@ def generate(parts, tmp):
         models = engine.prepare_models.remote(revision, os.environ['HF_TOKEN'])
         clips, metrics, _ = engine.synthesize.remote(
             [p['spoken'] for p in parts], reference, '', revision, *models, 1.08,
-            cache_personal=True)
+            cache_personal=True, seed=seed)
     print('Voice timing:', json.dumps(metrics))
     if len(clips) != len(parts):
         raise ValueError('Missing voice segments')

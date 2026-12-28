@@ -4,6 +4,7 @@ from pathlib import Path
 import torch, torchaudio, uroman
 from torchaudio.pipelines import MMS_FA
 from voice_engine.reel import stamp
+from voice_engine.hindi_ctc import HindiAligner, ALIGNMENT_VERSION
 p=Path(sys.argv[1])
 parts=json.loads((p/"narration.json").read_text())["segments"]
 bounds=json.loads((p/"segments.json").read_text())
@@ -66,6 +67,9 @@ def evaluate(emission,tokens):
     return objective,spans,scores
 diagnostics=[]
 failed=[]
+hindi=None
+used_native=False
+max_step=0
 
 out=[]; captions=[]
 for i,(part,(a,b)) in enumerate(zip(parts,bounds)):
@@ -100,6 +104,18 @@ for i,(part,(a,b)) in enumerate(zip(parts,bounds)):
     for word,ss,score in zip(spoken,spans,scores):
         voice.append({"word":word,"start":round(a+ss[0].start*ratio,4),"end":round(min(b,a+ss[-1].end*ratio),4),"confidence":round(score,4)})
     ok=min(scores)>=0.025 and sum(scores)/len(scores)>=0.20
+    max_step=max(max_step,ratio)
+    # Fail closed: native Hindi model must clear the SAME per-word and mean gates.
+    if not ok:
+        print(f"Segment {i}: trying native Hindi CTC on CPU",flush=True)
+        if hindi is None:hindi=HindiAligner()
+        candidate,native_step=hindi.recover(clip,part,a,b,voice)
+        if candidate:
+            voice=candidate
+            scores=[w["confidence"] for w in voice]
+            ok=min(scores)>=.025 and sum(scores)/len(scores)>=.20
+            used_native=used_native or ok
+            max_step=max(max_step,native_step)
     diag={"segment":i,"passed":ok,"min_confidence":min(scores),"mean_confidence":sum(scores)/len(scores),"baseline_min":min(baseline),"words":[dict(w,roman=t) for w,t in zip(voice,tokens)]}
     diagnostics.append(diag)
     print(json.dumps({"segment":i,"passed":ok,"min":min(scores),"mean":sum(scores)/len(scores),"weak":[w for w in diag["words"] if w["confidence"]<0.025]},ensure_ascii=False),flush=True)
@@ -117,10 +133,10 @@ for i,(part,(a,b)) in enumerate(zip(parts,bounds)):
     for c in chunks:
         captions.append(f"{len(captions)+1}\n{stamp(c[0]['start'],True)} --> {stamp(c[-1]['end'],True)}\n{' '.join(x['text'] for x in c)}\n")
     out.append({"start":a,"end":b,"words":groups,"voice_words":voice,"captions":chunks})
-(p/"alignment-diagnostics.json").write_text(json.dumps({"segments":diagnostics,"failed_segments":failed},ensure_ascii=False,indent=2),encoding="utf-8")
+(p/"alignment-diagnostics.json").write_text(json.dumps({"segments":diagnostics,"failed_segments":failed,"alignment_version":ALIGNMENT_VERSION},ensure_ascii=False,indent=2),encoding="utf-8")
 if failed:
     # Save diagnostic candidates, never pass them off as approved timings.
     (p/"alignment-candidate.json").write_text(json.dumps({"segments":out},ensure_ascii=False,indent=2),encoding="utf-8")
     raise RuntimeError(f"Low-confidence alignment in segments {failed}; inspect diagnostics or independent ASR")
-(p/"timings.json").write_text(json.dumps({"method":"MMS_FA_CTC","segments":out,"sample_rate":sr,"frame_step_seconds":ratio,"accuracy_note":"acoustic estimates, not independently verified +/-50 ms"},ensure_ascii=False,indent=2))
+(p/"timings.json").write_text(json.dumps({"method":"MMS_FA_CTC+HINDI_CTC" if used_native else "MMS_FA_CTC","alignment_version":ALIGNMENT_VERSION,"segments":out,"sample_rate":sr,"frame_step_seconds":max_step,"accuracy_note":"acoustic estimates, not independently verified +/-50 ms"},ensure_ascii=False,indent=2))
 (p/"captions.srt").write_text("\n".join(captions),encoding="utf-8")

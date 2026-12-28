@@ -7,7 +7,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from editor.quality import verify_fonts
 ap=argparse.ArgumentParser(); ap.add_argument("edition"); ap.add_argument("folder",type=Path); ap.add_argument("output",type=Path); ap.add_argument("--preview",action="store_true"); args=ap.parse_args()
 p=args.folder; out=args.output; out.mkdir(parents=True,exist_ok=True)
-data=json.loads((p/"narration.json").read_text()); timing=json.loads((p/"timings.json").read_text()); assert timing["method"]=="MMS_FA_CTC"
+data=json.loads((p/"narration.json").read_text()); timing=json.loads((p/"timings.json").read_text()); assert timing["method"] in ("MMS_FA_CTC","MMS_FA_CTC+HINDI_CTC")
 end=timing["segments"][-1]["end"]
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass

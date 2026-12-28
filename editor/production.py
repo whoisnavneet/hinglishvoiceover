@@ -7,6 +7,8 @@ from voice_engine.morning_audio import read
 from voice_engine.reel import generate, merge
 from editor.quality import speech_issues, preview_check, final_check
 from editor.gpu_retry_policy import GpuPolicy
+from voice_engine.audio_recovery import pcm_fingerprint,new_seed,changed_segments
+from voice_engine.hindi_ctc import ALIGNMENT_VERSION
 
 DAY=os.environ["EDITION"]
 assert dt.date.fromisoformat(DAY).isoformat()==DAY
@@ -97,9 +99,10 @@ def remaster():
 def make_initial():
     reason=GPU_POLICY.reserve(state,"initial")
     if reason:return wait("intervention",reason)
-    checkpoint("initial_audio",gpu_mode="manual" if GPU_POLICY.manual else "automatic")
+    seed=new_seed(state.get("gpu_seeds",[]));state.setdefault("gpu_seeds",[]).append(seed)
+    checkpoint("initial_audio",gpu_mode="manual" if GPU_POLICY.manual else "automatic",gpu_seed=seed)
     with tempfile.TemporaryDirectory() as t:
-        tmp=Path(t);generate(parts,tmp)
+        tmp=Path(t);generate(parts,tmp,seed=seed)
         (P/"segments").mkdir(exist_ok=True)
         for i in range(7): shutil.copy2(tmp/f"{i}-final.wav",P/"segments"/f"{i}-final.wav")
     remaster();checkpoint("audio_ready",audio_sha=sha(P/"audio.wav"))
@@ -110,13 +113,24 @@ def repair(indices):
     if reason:
         wait("intervention",reason)
         return False
-    # Persist the reservation before calling Modal, including manual run ID.
-    checkpoint("repair_audio",pending_repair=indices,gpu_mode="manual" if GPU_POLICY.manual else "automatic")
+    seed=new_seed(state.get("gpu_seeds",[]));state.setdefault("gpu_seeds",[]).append(seed)
+    before={i:pcm_fingerprint(P/"segments"/f"{i}-final.wav") for i in indices}
+    # Reserve seed and retry before GPU; the model/reference cache stays intact.
+    checkpoint("repair_audio",pending_repair=indices,gpu_mode="manual" if GPU_POLICY.manual else "automatic",gpu_seed=seed)
     with tempfile.TemporaryDirectory() as t:
-        tmp=Path(t); generate([parts[i] for i in indices],tmp)
-        for j,i in enumerate(indices):shutil.copy2(tmp/f"{j}-final.wav",P/"segments"/f"{i}-final.wav")
+        tmp=Path(t);generate([parts[i] for i in indices],tmp,seed=seed)
+        after={i:pcm_fingerprint(tmp/f"{j}-final.wav") for j,i in enumerate(indices)}
+        changed=changed_segments(before,after)
+        duplicates=[i for i in indices if i not in changed]
+        state.setdefault("gpu_results",[]).append({"seed":seed,"changed":changed,"identical":duplicates,"before":before,"after":after})
+        if not changed:
+            # No remaster, ASR or CTC rerun on byte-identical PCM.
+            return wait("intervention",f"Fresh seed {seed} returned identical PCM for segments {duplicates}; no further automatic GPU retry.") or False
+        for j,i in enumerate(indices):
+            if i in changed:shutil.copy2(tmp/f"{j}-final.wav",P/"segments"/f"{i}-final.wav")
     remaster();checkpoint("audio_ready",audio_sha=sha(P/"audio.wav"),pending_repair=[])
     return True
+
 def review(name,expected):
     f=D/name
     if not f.is_file():return None
@@ -190,9 +204,20 @@ def controller():
             checkpoint("audio_ready",audio_sha=sha(P/"audio.wav"),pending_repair=v.get("repair_segments",[]))
         else: make_initial()
         if not (P/"audio.wav").exists():return
+    # Revalidate existing audio when alignment code changes, before any GPU call.
+    # This migrates an already exhausted edition without resetting its counters.
+    if state.get("alignment_version")!=ALIGNMENT_VERSION:
+        for n in ("timings.json","captions.srt","alignment-diagnostics.json","alignment-candidate.json"):
+            (P/n).unlink(missing_ok=True)
+        shutil.rmtree(P/"preview",ignore_errors=True)
+        checkpoint("cpu_alignment_recovery",alignment_version=ALIGNMENT_VERSION,pending_repair=[])
     # A failed GPU attempt leaves pending_repair reserved and safely resumable.
     for cycle in range(4):
         pending=state.get("pending_repair",[])
+        if pending and state.get("gpu_results") and not GPU_POLICY.manual:
+            previous=state["gpu_results"][-1]
+            if not previous["changed"] and set(pending).issubset(previous["identical"]):
+                return wait("intervention","Identical PCM on previous fresh-seed repair; automatic GPU retry stopped. Manual run can try again.")
         if pending:
             if not repair(pending):return
         audio_sha=sha(P/"audio.wav")

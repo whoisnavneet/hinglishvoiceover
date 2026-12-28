@@ -96,7 +96,7 @@ def timing_check(p):
     t=load(p/"timings.json")
     bounds=load(p/"segments.json")
     diag=load(p/"alignment-diagnostics.json")
-    require(t["method"]=="MMS_FA_CTC" and len(t["segments"])==len(bounds)==len(data)==7,"Invalid timing schema")
+    require(t["method"] in ("MMS_FA_CTC","MMS_FA_CTC+HINDI_CTC") and len(t["segments"])==len(bounds)==len(data)==7,"Invalid timing schema")
     require(not diag["failed_segments"] and len(diag["segments"])==7 and all(x["passed"] for x in diag["segments"]),"Alignment gate failed")
     with wave.open(str(p/"audio.wav"),"rb") as f:
         require(f.getparams()[:3]==(1,2,24000),"Expected mono PCM16 24 kHz")
