@@ -1,6 +1,6 @@
 {
   "edition": "2026-12-28",
-  "stage": "repair_audio",
+  "stage": "audio_ready",
   "repairs": {
     "2": 3,
     "4": 1,
@@ -8,9 +8,7 @@
   },
   "initial_attempts": 0,
   "script_sha": "4ad59dcfff4f5193b5d08a258337e9ea1343f3ba16cb8a29f03fa5ad0142ced6",
-  "updated_at": "2026-12-28T10:08:04.249068+00:00",
+  "updated_at": "2026-12-28T10:09:26.675950+00:00",
   "audio_sha": "5b80928cd869504414ca6d16d7ecc90e4403e064cb455ce0f3f322e56b7db0a4",
-  "pending_repair": [
-    2
-  ]
+  "pending_repair": []
 }
