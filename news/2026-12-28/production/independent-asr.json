@@ -1,0 +1,1080 @@
+{
+  "model": "faster-whisper/large-v3",
+  "language": "hi",
+  "segments": [
+    {
+      "segment": 0,
+      "expected": "नया स्मार्टफोन खरीदने वाले हैं या अनलिमिटेड फाइव जी इस्तेमाल करते हैं? आज की ये पाँच टेक अपडेट्स आपके काम की हैं।",
+      "recognized": "नए स्मार्फोन खरीदने वाले हैं या Unlimited 5G इस्तमाल करते हैं आज की ये 5 Tech Updates आपके काम किये",
+      "words": [
+        {
+          "word": "नए",
+          "start": 0.0,
+          "end": 0.24,
+          "probability": 0.9164
+        },
+        {
+          "word": "स्मार्फोन",
+          "start": 0.24,
+          "end": 0.66,
+          "probability": 0.9425
+        },
+        {
+          "word": "खरीदने",
+          "start": 0.66,
+          "end": 1.06,
+          "probability": 0.9836
+        },
+        {
+          "word": "वाले",
+          "start": 1.06,
+          "end": 1.3,
+          "probability": 0.9933
+        },
+        {
+          "word": "हैं",
+          "start": 1.3,
+          "end": 1.56,
+          "probability": 0.9473
+        },
+        {
+          "word": "या",
+          "start": 1.56,
+          "end": 2.04,
+          "probability": 0.9503
+        },
+        {
+          "word": "Unlimited",
+          "start": 2.04,
+          "end": 2.54,
+          "probability": 0.7019
+        },
+        {
+          "word": "5G",
+          "start": 2.54,
+          "end": 3.58,
+          "probability": 0.9703
+        },
+        {
+          "word": "इस्तमाल",
+          "start": 3.58,
+          "end": 4.04,
+          "probability": 0.9365
+        },
+        {
+          "word": "करते",
+          "start": 4.04,
+          "end": 4.3,
+          "probability": 0.9995
+        },
+        {
+          "word": "हैं",
+          "start": 4.3,
+          "end": 4.54,
+          "probability": 0.9985
+        },
+        {
+          "word": "आज",
+          "start": 4.54,
+          "end": 5.04,
+          "probability": 0.9464
+        },
+        {
+          "word": "की",
+          "start": 5.04,
+          "end": 5.28,
+          "probability": 0.9895
+        },
+        {
+          "word": "ये",
+          "start": 5.28,
+          "end": 5.64,
+          "probability": 0.9319
+        },
+        {
+          "word": "5",
+          "start": 5.64,
+          "end": 5.86,
+          "probability": 0.6203
+        },
+        {
+          "word": "Tech",
+          "start": 5.86,
+          "end": 6.04,
+          "probability": 0.7644
+        },
+        {
+          "word": "Updates",
+          "start": 6.04,
+          "end": 6.5,
+          "probability": 0.9692
+        },
+        {
+          "word": "आपके",
+          "start": 6.5,
+          "end": 7.1,
+          "probability": 0.9982
+        },
+        {
+          "word": "काम",
+          "start": 7.1,
+          "end": 7.38,
+          "probability": 0.9994
+        },
+        {
+          "word": "किये",
+          "start": 7.38,
+          "end": 7.62,
+          "probability": 0.8845
+        }
+      ],
+      "mean_logprob": [
+        -0.09404744996234428,
+        -0.09404744996234428,
+        -0.09404744996234428
+      ]
+    },
+    {
+      "segment": 1,
+      "expected": "भारत अपने पहले वन ट्रिलियन पैरामीटर वाले एआई मॉडल पर काम आगे बढ़ाना चाहता है। सरकार कम से कम दो भारतीय कंपनियों को सपोर्ट करने की तैयारी में है।",
+      "recognized": "भारत ने पहले वन ट्रिलियन पैरामीटर वाले AI मॉडल पर काम आगे बढ़ाना चाता है सरकार कम से कम दो भारतिये कंपनियों को सपोर्ट करने की तयारी में है",
+      "words": [
+        {
+          "word": "भारत",
+          "start": 7.86,
+          "end": 8.22,
+          "probability": 0.8831
+        },
+        {
+          "word": "ने",
+          "start": 8.22,
+          "end": 8.42,
+          "probability": 0.9076
+        },
+        {
+          "word": "पहले",
+          "start": 8.42,
+          "end": 8.8,
+          "probability": 0.9994
+        },
+        {
+          "word": "वन",
+          "start": 8.8,
+          "end": 9.44,
+          "probability": 0.8627
+        },
+        {
+          "word": "ट्रिलियन",
+          "start": 9.44,
+          "end": 9.84,
+          "probability": 0.9959
+        },
+        {
+          "word": "पैरामीटर",
+          "start": 9.84,
+          "end": 10.48,
+          "probability": 0.941
+        },
+        {
+          "word": "वाले",
+          "start": 10.48,
+          "end": 10.82,
+          "probability": 0.9994
+        },
+        {
+          "word": "AI",
+          "start": 10.82,
+          "end": 11.44,
+          "probability": 0.5289
+        },
+        {
+          "word": "मॉडल",
+          "start": 11.44,
+          "end": 11.84,
+          "probability": 0.9638
+        },
+        {
+          "word": "पर",
+          "start": 11.84,
+          "end": 12.04,
+          "probability": 0.999
+        },
+        {
+          "word": "काम",
+          "start": 12.04,
+          "end": 12.32,
+          "probability": 0.999
+        },
+        {
+          "word": "आगे",
+          "start": 12.32,
+          "end": 13.0,
+          "probability": 0.9994
+        },
+        {
+          "word": "बढ़ाना",
+          "start": 13.0,
+          "end": 13.38,
+          "probability": 0.9952
+        },
+        {
+          "word": "चाता",
+          "start": 13.38,
+          "end": 13.66,
+          "probability": 0.9161
+        },
+        {
+          "word": "है",
+          "start": 13.66,
+          "end": 13.84,
+          "probability": 0.9995
+        },
+        {
+          "word": "सरकार",
+          "start": 13.84,
+          "end": 14.46,
+          "probability": 0.9301
+        },
+        {
+          "word": "कम",
+          "start": 14.46,
+          "end": 14.72,
+          "probability": 0.9957
+        },
+        {
+          "word": "से",
+          "start": 14.72,
+          "end": 14.9,
+          "probability": 0.9962
+        },
+        {
+          "word": "कम",
+          "start": 14.9,
+          "end": 15.14,
+          "probability": 0.9995
+        },
+        {
+          "word": "दो",
+          "start": 15.14,
+          "end": 15.4,
+          "probability": 0.9973
+        },
+        {
+          "word": "भारतिये",
+          "start": 15.4,
+          "end": 15.86,
+          "probability": 0.9552
+        },
+        {
+          "word": "कंपनियों",
+          "start": 15.86,
+          "end": 16.4,
+          "probability": 0.9155
+        },
+        {
+          "word": "को",
+          "start": 16.4,
+          "end": 16.76,
+          "probability": 0.9997
+        },
+        {
+          "word": "सपोर्ट",
+          "start": 16.76,
+          "end": 17.42,
+          "probability": 0.9907
+        },
+        {
+          "word": "करने",
+          "start": 17.42,
+          "end": 17.68,
+          "probability": 0.9995
+        },
+        {
+          "word": "की",
+          "start": 17.68,
+          "end": 17.86,
+          "probability": 0.9982
+        },
+        {
+          "word": "तयारी",
+          "start": 17.86,
+          "end": 18.16,
+          "probability": 0.9722
+        },
+        {
+          "word": "में",
+          "start": 18.16,
+          "end": 18.36,
+          "probability": 0.9672
+        },
+        {
+          "word": "है",
+          "start": 18.36,
+          "end": 18.44,
+          "probability": 0.9933
+        }
+      ],
+      "mean_logprob": [
+        -0.06327957436986213,
+        -0.06327957436986213
+      ]
+    },
+    {
+      "segment": 2,
+      "expected": "नथिंग फोन फोर सी भारत में लॉन्च हो गया है। तेईस हज़ार नौ सौ निन्यानवे रुपये की शुरुआती कीमत में पचास मेगापिक्सल कैमरा और पाँच हज़ार दो सौ एमएएच बैटरी मिलती है।",
+      "recognized": "नथिंग फोन 4C भारत में लॉंच हो गया है 23,999 रुपे की शुरुवाती कीमत में 50 मेगा पिक्सल कैमरा और 5,200 mAh बैटरी मिलती है",
+      "words": [
+        {
+          "word": "नथिंग",
+          "start": 18.68,
+          "end": 19.12,
+          "probability": 0.887
+        },
+        {
+          "word": "फोन",
+          "start": 19.12,
+          "end": 19.28,
+          "probability": 0.9576
+        },
+        {
+          "word": "4C",
+          "start": 19.28,
+          "end": 19.58,
+          "probability": 0.8172
+        },
+        {
+          "word": "भारत",
+          "start": 19.58,
+          "end": 19.78,
+          "probability": 0.9957
+        },
+        {
+          "word": "में",
+          "start": 19.78,
+          "end": 20.04,
+          "probability": 0.9985
+        },
+        {
+          "word": "लॉंच",
+          "start": 20.04,
+          "end": 20.38,
+          "probability": 0.863
+        },
+        {
+          "word": "हो",
+          "start": 20.38,
+          "end": 20.54,
+          "probability": 0.9946
+        },
+        {
+          "word": "गया",
+          "start": 20.54,
+          "end": 20.66,
+          "probability": 0.999
+        },
+        {
+          "word": "है",
+          "start": 20.66,
+          "end": 20.8,
+          "probability": 0.9958
+        },
+        {
+          "word": "23",
+          "start": 20.8,
+          "end": 21.16,
+          "probability": 0.3764
+        },
+        {
+          "word": ",999",
+          "start": 21.16,
+          "end": 22.32,
+          "probability": 0.9773
+        },
+        {
+          "word": "रुपे",
+          "start": 22.32,
+          "end": 23.04,
+          "probability": 0.9227
+        },
+        {
+          "word": "की",
+          "start": 23.04,
+          "end": 23.38,
+          "probability": 0.9986
+        },
+        {
+          "word": "शुरुवाती",
+          "start": 23.38,
+          "end": 23.98,
+          "probability": 0.9842
+        },
+        {
+          "word": "कीमत",
+          "start": 23.98,
+          "end": 24.38,
+          "probability": 0.9955
+        },
+        {
+          "word": "में",
+          "start": 24.38,
+          "end": 24.68,
+          "probability": 0.9985
+        },
+        {
+          "word": "50",
+          "start": 24.68,
+          "end": 25.2,
+          "probability": 0.9864
+        },
+        {
+          "word": "मेगा",
+          "start": 25.2,
+          "end": 25.62,
+          "probability": 0.9
+        },
+        {
+          "word": "पिक्सल",
+          "start": 25.62,
+          "end": 25.94,
+          "probability": 0.9223
+        },
+        {
+          "word": "कैमरा",
+          "start": 25.94,
+          "end": 26.38,
+          "probability": 0.9531
+        },
+        {
+          "word": "और",
+          "start": 26.38,
+          "end": 27.0,
+          "probability": 0.9958
+        },
+        {
+          "word": "5",
+          "start": 27.0,
+          "end": 27.38,
+          "probability": 0.9887
+        },
+        {
+          "word": ",200",
+          "start": 27.38,
+          "end": 28.36,
+          "probability": 0.8851
+        },
+        {
+          "word": "mAh",
+          "start": 28.36,
+          "end": 28.86,
+          "probability": 0.7347
+        },
+        {
+          "word": "बैटरी",
+          "start": 28.86,
+          "end": 29.16,
+          "probability": 0.9492
+        },
+        {
+          "word": "मिलती",
+          "start": 29.16,
+          "end": 29.44,
+          "probability": 0.9988
+        },
+        {
+          "word": "है",
+          "start": 29.44,
+          "end": 29.64,
+          "probability": 0.9997
+        }
+      ],
+      "mean_logprob": [
+        -0.09020152960134589,
+        -0.09020152960134589,
+        -0.09020152960134589
+      ]
+    },
+    {
+      "segment": 3,
+      "expected": "एक्सिस बैंक ने साइबर सिक्योरिटी इंसिडेंट की जानकारी दी है। वहीं सारस्वत बैंक ने एहतियात के तौर पर अपनी डिजिटल बैंकिंग सर्विस अस्थायी रूप से रोक दी है।",
+      "recognized": "एक्सिस बैंक ने साइबर सिक्योरिटी इंसिडेंट की जानकारी दी है वहीं सारस्वत बैंक ने एतियात के तोर पर अपनी डिजिटल बैंकिंग सर्विस अस्थाई रूप से रोक दी है",
+      "words": [
+        {
+          "word": "एक्सिस",
+          "start": 29.88,
+          "end": 30.32,
+          "probability": 0.8252
+        },
+        {
+          "word": "बैंक",
+          "start": 30.32,
+          "end": 30.62,
+          "probability": 0.9318
+        },
+        {
+          "word": "ने",
+          "start": 30.62,
+          "end": 30.92,
+          "probability": 0.9978
+        },
+        {
+          "word": "साइबर",
+          "start": 30.92,
+          "end": 31.52,
+          "probability": 0.9925
+        },
+        {
+          "word": "सिक्योरिटी",
+          "start": 31.52,
+          "end": 32.24,
+          "probability": 0.9774
+        },
+        {
+          "word": "इंसिडेंट",
+          "start": 32.24,
+          "end": 32.9,
+          "probability": 0.9772
+        },
+        {
+          "word": "की",
+          "start": 32.9,
+          "end": 33.12,
+          "probability": 0.9991
+        },
+        {
+          "word": "जानकारी",
+          "start": 33.12,
+          "end": 33.92,
+          "probability": 0.9977
+        },
+        {
+          "word": "दी",
+          "start": 33.92,
+          "end": 34.14,
+          "probability": 0.8363
+        },
+        {
+          "word": "है",
+          "start": 34.14,
+          "end": 34.24,
+          "probability": 0.9807
+        },
+        {
+          "word": "वहीं",
+          "start": 34.24,
+          "end": 34.72,
+          "probability": 0.8553
+        },
+        {
+          "word": "सारस्वत",
+          "start": 34.72,
+          "end": 35.12,
+          "probability": 0.9269
+        },
+        {
+          "word": "बैंक",
+          "start": 35.12,
+          "end": 35.36,
+          "probability": 0.9948
+        },
+        {
+          "word": "ने",
+          "start": 35.36,
+          "end": 35.62,
+          "probability": 0.9996
+        },
+        {
+          "word": "एतियात",
+          "start": 35.62,
+          "end": 36.28,
+          "probability": 0.9458
+        },
+        {
+          "word": "के",
+          "start": 36.28,
+          "end": 36.7,
+          "probability": 0.9984
+        },
+        {
+          "word": "तोर",
+          "start": 36.7,
+          "end": 36.88,
+          "probability": 0.8995
+        },
+        {
+          "word": "पर",
+          "start": 36.88,
+          "end": 37.04,
+          "probability": 0.9836
+        },
+        {
+          "word": "अपनी",
+          "start": 37.04,
+          "end": 37.22,
+          "probability": 0.9992
+        },
+        {
+          "word": "डिजिटल",
+          "start": 37.22,
+          "end": 37.8,
+          "probability": 0.9745
+        },
+        {
+          "word": "बैंकिंग",
+          "start": 37.8,
+          "end": 38.14,
+          "probability": 0.9976
+        },
+        {
+          "word": "सर्विस",
+          "start": 38.14,
+          "end": 38.44,
+          "probability": 0.953
+        },
+        {
+          "word": "अस्थाई",
+          "start": 38.44,
+          "end": 38.76,
+          "probability": 0.969
+        },
+        {
+          "word": "रूप",
+          "start": 38.76,
+          "end": 38.94,
+          "probability": 0.9942
+        },
+        {
+          "word": "से",
+          "start": 38.94,
+          "end": 39.08,
+          "probability": 0.9987
+        },
+        {
+          "word": "रोक",
+          "start": 39.08,
+          "end": 39.26,
+          "probability": 0.9485
+        },
+        {
+          "word": "दी",
+          "start": 39.26,
+          "end": 39.46,
+          "probability": 0.985
+        },
+        {
+          "word": "है",
+          "start": 39.46,
+          "end": 39.6,
+          "probability": 0.9964
+        }
+      ],
+      "mean_logprob": [
+        -0.0573505134899405,
+        -0.0573505134899405
+      ]
+    },
+    {
+      "segment": 4,
+      "expected": "गूगल ने जेमिनी में नई सिक्योरिटी गार्डरेल्स रोल आउट करनी शुरू की हैं, ताकि एआई का इस्तेमाल एन्क्रिप्शन तोड़ने के लिए न हो।",
+      "recognized": "गूगल ने जेमिनी में नई सेक्यूरिटी गार्डरेल्स रोल आउट करनी शुरू की हैं ताकि एक आईए का इस्तेमाल एंक्रिप्शन तोड़ने के लिए न हो।",
+      "words": [
+        {
+          "word": "गूगल",
+          "start": 39.8,
+          "end": 40.22,
+          "probability": 0.8725
+        },
+        {
+          "word": "ने",
+          "start": 40.22,
+          "end": 40.5,
+          "probability": 0.989
+        },
+        {
+          "word": "जेमिनी",
+          "start": 40.5,
+          "end": 41.36,
+          "probability": 0.9242
+        },
+        {
+          "word": "में",
+          "start": 41.36,
+          "end": 41.56,
+          "probability": 0.9977
+        },
+        {
+          "word": "नई",
+          "start": 41.56,
+          "end": 41.7,
+          "probability": 0.9861
+        },
+        {
+          "word": "सेक्यूरिटी",
+          "start": 41.7,
+          "end": 42.16,
+          "probability": 0.8811
+        },
+        {
+          "word": "गार्डरेल्स",
+          "start": 42.16,
+          "end": 42.6,
+          "probability": 0.9438
+        },
+        {
+          "word": "रोल",
+          "start": 42.6,
+          "end": 42.78,
+          "probability": 0.9804
+        },
+        {
+          "word": "आउट",
+          "start": 42.78,
+          "end": 43.08,
+          "probability": 0.989
+        },
+        {
+          "word": "करनी",
+          "start": 43.08,
+          "end": 43.26,
+          "probability": 0.9838
+        },
+        {
+          "word": "शुरू",
+          "start": 43.26,
+          "end": 43.58,
+          "probability": 0.9969
+        },
+        {
+          "word": "की",
+          "start": 43.58,
+          "end": 43.72,
+          "probability": 0.8344
+        },
+        {
+          "word": "हैं",
+          "start": 43.72,
+          "end": 43.98,
+          "probability": 0.8589
+        },
+        {
+          "word": "ताकि",
+          "start": 43.98,
+          "end": 44.64,
+          "probability": 0.9478
+        },
+        {
+          "word": "एक",
+          "start": 44.64,
+          "end": 45.26,
+          "probability": 0.9525
+        },
+        {
+          "word": "आईए",
+          "start": 45.26,
+          "end": 45.42,
+          "probability": 0.8284
+        },
+        {
+          "word": "का",
+          "start": 45.42,
+          "end": 45.68,
+          "probability": 0.8573
+        },
+        {
+          "word": "इस्तेमाल",
+          "start": 45.68,
+          "end": 46.1,
+          "probability": 0.9934
+        },
+        {
+          "word": "एंक्रिप्शन",
+          "start": 46.1,
+          "end": 46.44,
+          "probability": 0.9496
+        },
+        {
+          "word": "तोड़ने",
+          "start": 46.44,
+          "end": 46.76,
+          "probability": 0.9772
+        },
+        {
+          "word": "के",
+          "start": 46.76,
+          "end": 46.96,
+          "probability": 0.9988
+        },
+        {
+          "word": "लिए",
+          "start": 46.96,
+          "end": 47.04,
+          "probability": 0.9995
+        },
+        {
+          "word": "न",
+          "start": 47.04,
+          "end": 47.14,
+          "probability": 0.9998
+        },
+        {
+          "word": "हो।",
+          "start": 47.14,
+          "end": 47.4,
+          "probability": 0.8935
+        }
+      ],
+      "mean_logprob": [
+        -0.08564652404645934
+      ]
+    },
+    {
+      "segment": 5,
+      "expected": "जियो और वीआई के अनलिमिटेड फाइव जी प्रीपेड प्लान की न्यूनतम कीमत अब तीन सौ उनचास रुपये है, जो एयरटेल के बराबर है।",
+      "recognized": "जियो और वी आई के अनलिमिटेड फाइव जी प्रिपेट प्लान की नियूनतम कीमत अब 349 रुपए है जो ये अटेल के बराबर है",
+      "words": [
+        {
+          "word": "जियो",
+          "start": 47.6,
+          "end": 47.94,
+          "probability": 0.8755
+        },
+        {
+          "word": "और",
+          "start": 47.94,
+          "end": 48.42,
+          "probability": 0.9843
+        },
+        {
+          "word": "वी",
+          "start": 48.42,
+          "end": 48.62,
+          "probability": 0.8019
+        },
+        {
+          "word": "आई",
+          "start": 48.62,
+          "end": 48.78,
+          "probability": 0.9091
+        },
+        {
+          "word": "के",
+          "start": 48.78,
+          "end": 48.96,
+          "probability": 0.9897
+        },
+        {
+          "word": "अनलिमिटेड",
+          "start": 48.96,
+          "end": 49.42,
+          "probability": 0.9104
+        },
+        {
+          "word": "फाइव",
+          "start": 49.42,
+          "end": 49.76,
+          "probability": 0.9418
+        },
+        {
+          "word": "जी",
+          "start": 49.76,
+          "end": 50.24,
+          "probability": 0.9477
+        },
+        {
+          "word": "प्रिपेट",
+          "start": 50.24,
+          "end": 50.64,
+          "probability": 0.9574
+        },
+        {
+          "word": "प्लान",
+          "start": 50.64,
+          "end": 50.86,
+          "probability": 0.9957
+        },
+        {
+          "word": "की",
+          "start": 50.86,
+          "end": 51.14,
+          "probability": 0.9991
+        },
+        {
+          "word": "नियूनतम",
+          "start": 51.14,
+          "end": 51.6,
+          "probability": 0.8535
+        },
+        {
+          "word": "कीमत",
+          "start": 51.6,
+          "end": 52.12,
+          "probability": 0.9969
+        },
+        {
+          "word": "अब",
+          "start": 52.12,
+          "end": 52.62,
+          "probability": 0.9483
+        },
+        {
+          "word": "349",
+          "start": 52.62,
+          "end": 53.4,
+          "probability": 0.9085
+        },
+        {
+          "word": "रुपए",
+          "start": 53.4,
+          "end": 53.72,
+          "probability": 0.939
+        },
+        {
+          "word": "है",
+          "start": 53.72,
+          "end": 53.88,
+          "probability": 0.9903
+        },
+        {
+          "word": "जो",
+          "start": 53.88,
+          "end": 54.36,
+          "probability": 0.8831
+        },
+        {
+          "word": "ये",
+          "start": 54.36,
+          "end": 54.5,
+          "probability": 0.8166
+        },
+        {
+          "word": "अटेल",
+          "start": 54.5,
+          "end": 54.64,
+          "probability": 0.8122
+        },
+        {
+          "word": "के",
+          "start": 54.64,
+          "end": 54.82,
+          "probability": 0.9994
+        },
+        {
+          "word": "बराबर",
+          "start": 54.82,
+          "end": 55.1,
+          "probability": 0.9981
+        },
+        {
+          "word": "है",
+          "start": 55.1,
+          "end": 55.28,
+          "probability": 0.9999
+        }
+      ],
+      "mean_logprob": [
+        -0.1052598364518157
+      ]
+    },
+    {
+      "segment": 6,
+      "expected": "ऐसी ही टेक अपडेट्स के लिए टेकवेस्टन्यूज़ को फॉलो करना न भूलें। धन्यवाद!",
+      "recognized": "ऐसी ही टेक अपडेट्स के लिए टेक वेस्ट न्यूज को फॉलो करना न भूलें धन्यवाद",
+      "words": [
+        {
+          "word": "ऐसी",
+          "start": 55.52,
+          "end": 55.86,
+          "probability": 0.963
+        },
+        {
+          "word": "ही",
+          "start": 55.86,
+          "end": 56.16,
+          "probability": 0.9988
+        },
+        {
+          "word": "टेक",
+          "start": 56.16,
+          "end": 56.62,
+          "probability": 0.9292
+        },
+        {
+          "word": "अपडेट्स",
+          "start": 56.62,
+          "end": 57.0,
+          "probability": 0.9356
+        },
+        {
+          "word": "के",
+          "start": 57.0,
+          "end": 57.16,
+          "probability": 0.999
+        },
+        {
+          "word": "लिए",
+          "start": 57.16,
+          "end": 57.44,
+          "probability": 0.9996
+        },
+        {
+          "word": "टेक",
+          "start": 57.44,
+          "end": 58.04,
+          "probability": 0.9845
+        },
+        {
+          "word": "वेस्ट",
+          "start": 58.04,
+          "end": 58.34,
+          "probability": 0.9411
+        },
+        {
+          "word": "न्यूज",
+          "start": 58.34,
+          "end": 58.48,
+          "probability": 0.9163
+        },
+        {
+          "word": "को",
+          "start": 58.48,
+          "end": 58.66,
+          "probability": 0.947
+        },
+        {
+          "word": "फॉलो",
+          "start": 58.66,
+          "end": 58.96,
+          "probability": 0.9566
+        },
+        {
+          "word": "करना",
+          "start": 58.96,
+          "end": 59.28,
+          "probability": 0.9912
+        },
+        {
+          "word": "न",
+          "start": 59.28,
+          "end": 59.44,
+          "probability": 0.9989
+        },
+        {
+          "word": "भूलें",
+          "start": 59.44,
+          "end": 59.7,
+          "probability": 0.932
+        },
+        {
+          "word": "धन्यवाद",
+          "start": 59.7,
+          "end": 60.5,
+          "probability": 0.9735
+        }
+      ],
+      "mean_logprob": [
+        -0.07512826427637813,
+        -0.07512826427637813
+      ]
+    }
+  ],
+  "note": "Independent ASR diagnostic, not approved timing data"
+}
