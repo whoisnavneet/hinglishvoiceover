@@ -22,8 +22,17 @@ def command(*args):
 def probe(p):
     return json.loads(command("ffprobe","-v","error","-show_streams","-show_format","-of","json",p))
 
+def installed_font(family):
+    # Resolve actual installed bold face through fontconfig, never fetch
+    # binaries from the repository or silently accept a different family.
+    info=command("fc-match","-f","%{family}\t%{style}\t%{file}\n",family+":style=Bold").decode().strip().split("\t")
+    require(len(info)==3 and family in info[0].split(",") and "Bold" in info[1],f"Required bold font not installed: {family}")
+    path=Path(info[2])
+    require(path.is_file(),f"Installed font file missing: {family}")
+    return path
+
 def verify_fonts(data, media):
-    files=[Path("assets/fonts/Poppins-Bold.ttf"),Path("assets/fonts/NotoSansDevanagari-Bold.ttf")]
+    files=[installed_font("Noto Sans"),installed_font("Noto Sans Devanagari")]
     fonts=[]
     for path in files:
         with TTFont(path) as tt:
@@ -50,7 +59,7 @@ def verify_fonts(data, media):
                 runs[-1][1].append(ch);continue
             preferred=1 if 0x0900<=cp<=0x097f else 0
             choice=next((i for i in [preferred,1-preferred] if cp in fonts[i][0]),None)
-            require(choice is not None,f"Bundled fonts lack U+{cp:04X}")
+            require(choice is not None,f"Runner-installed fonts lack U+{cp:04X}")
             if not runs or runs[-1][0]!=choice:
                 runs.append((choice,[]))
             runs[-1][1].append(ch)

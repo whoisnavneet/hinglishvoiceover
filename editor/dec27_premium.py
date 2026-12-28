@@ -18,9 +18,9 @@ for n in ['audio.wav','script.txt','sources.txt','timings.json']:
 (out/'caption.txt').write_text('Five tech updates that matter to you: '+ ' • '.join(mixed(x['title']) for x in parts[1:6])+'\nFollow TechWestNews for daily technology news.\n#TechWestNews #TechNews #IndiaTech #CyberSecurity #Technology',encoding='utf8')
 W,H=1080,1920
 @lru_cache(None)
-def font(n): return ImageFont.truetype('assets/fonts/NotoSansDevanagari-Bold.ttf',n)
+def font(n): return ImageFont.truetype('/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf',n)
 @lru_cache(None)
-def latin(n): return ImageFont.truetype('assets/fonts/Poppins-Bold.ttf',n)
+def latin(n): return ImageFont.truetype('/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf',n)
 logo=Image.open('assets/logo/twn-horizontal-logo.png').convert('RGBA'); logo=logo.crop(logo.getbbox());logo.thumbnail((365,122))
 bg=Image.new('RGB',(W,H)); d=ImageDraw.Draw(bg)
 for y in range(H):

@@ -17,15 +17,18 @@ with sync_playwright() as pw:
     browser=pw.chromium.launch(headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
     page=browser.new_page(viewport={"width":1080,"height":1920},device_scale_factor=1)
     page.goto(f"http://127.0.0.1:{srv.server_port}/editor/broadcast.html")
-    page.evaluate("async()=>{await Promise.all([document.fonts.load('700 57px Poppins'),document.fonts.load('700 57px NotoHindi')]);await document.fonts.ready;}")
-    assert page.evaluate("document.fonts.check('700 57px Poppins') && document.fonts.check('700 57px NotoHindi') && document.querySelector('header img').naturalWidth>0")
-    page.evaluate("""()=>{let d=document.createElement('div');d.id='glyph';d.style.cssText='position:absolute;left:64px;top:1040px;width:952px;padding:20px;background:#070B14;color:white;font:700 57px Poppins,NotoHindi';d.textContent='India के 5G Startups में $2B Investment';document.body.append(d)}""")
+    page.evaluate("""async()=>{await Promise.all([document.fonts.load('700 57px "Noto Sans"','India 5G'),document.fonts.load('700 57px "Noto Sans Devanagari"','के में क्ष त्र ज्ञ हज़ार')]);await document.fonts.ready;}""")
+    assert page.evaluate("document.querySelector('header img').naturalWidth>0"), "Brand logo failed to load"
+    page.evaluate("""async()=>{let d=document.createElement('div');d.id='glyph';d.style.cssText="position:absolute;left:64px;top:1040px;width:952px;padding:20px;background:#070B14;color:white;font:700 57px 'Noto Sans','Noto Sans Devanagari',sans-serif";let s=document.createElement('span');s.id='mixed-glyph';s.textContent='India के 5G Startups में $2B Investment';d.append(s);document.body.append(d);await document.fonts.ready;d.getBoundingClientRect();}""")
     cdp=page.context.new_cdp_session(page)
     cdp.send("DOM.enable");cdp.send("CSS.enable")
     root=cdp.send("DOM.getDocument")["root"]["nodeId"]
-    node=cdp.send("DOM.querySelector",{"nodeId":root,"selector":"#glyph"})["nodeId"]
+    node=cdp.send("DOM.querySelector",{"nodeId":root,"selector":"#mixed-glyph"})["nodeId"]
     browser_fonts=cdp.send("CSS.getPlatformFontsForNode",{"nodeId":node})["fonts"]
-    assert len({f["familyName"] for f in browser_fonts if f["isCustomFont"] and f["glyphCount"]>0})>=2, "Mixed-script sample did not use both bundled fonts"
+    print("Actual Chromium fonts:",json.dumps(browser_fonts),flush=True)
+    actual={f["familyName"]:f for f in browser_fonts if f["glyphCount"]>0}
+    assert set(actual)=={"Noto Sans","Noto Sans Devanagari"}, "Mixed script used unexpected font fallback"
+    assert all("Bold" in f.get("postScriptName","") for f in actual.values()), "Expected bold runner-installed fonts"
     page.locator("#glyph").screenshot(path=str(out/"glyph.png"));page.locator("#glyph").evaluate("(el)=>el.remove()")
     entries=[]
     media_dir=Path("news")/args.edition/"media"

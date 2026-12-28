@@ -8,7 +8,7 @@
 
 ## Assets
 - **Logos (`assets/logo/`):** `twn-transparent-logo.png` (white text + blue "West", transparent bg) is **required** on dark headers & follow end-screen. Never use plain "TechWestNews" text. (`twn-horizontal-logo.png` for light cards; `favicon-twn.png` icon; `twn-yt-banner.png` banner.)
-- **Fonts (`assets/fonts/`):** `NotoSansDevanagari-Bold.ttf` (Hindi) + `Poppins-Bold.ttf` (English).
+- **Fonts:** runner-installed `Noto Sans Devanagari Bold` (Hindi) and `Noto Sans Bold` (English), from `fonts-noto-core`; no font binaries tracked.
 
 ## Video Spec (`1080x1920`, 30fps MP4)
 - Reuse our established Reel template (blue theme `#060D1F`–`#0B1836` bg, `#0066FF`–`#00A8FF` accents, captions, India map, follow screen).
