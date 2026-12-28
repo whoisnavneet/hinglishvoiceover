@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       edition:
-        description: 'IST edition YYYY-MM-DD; blank = today'
+        description: 'IST edition YYYY-MM-DD; blank = today. Manual run allows one fresh GPU attempt if needed.'
         required: false
         type: string
       decision:
@@ -66,6 +66,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - if: env.SKIP != 'true'
+        name: Verify GPU retry policy
+        run: python -m unittest discover -s tests -p test_gpu_retry_policy.py
       - if: env.SKIP != 'true'
         name: Install production dependencies
         run: |

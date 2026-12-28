@@ -6,6 +6,7 @@ import requests
 from voice_engine.morning_audio import read
 from voice_engine.reel import generate, merge
 from editor.quality import speech_issues, preview_check, final_check
+from editor.gpu_retry_policy import GpuPolicy
 
 DAY=os.environ["EDITION"]
 assert dt.date.fromisoformat(DAY).isoformat()==DAY
@@ -15,6 +16,7 @@ S=P/"state.json"
 P.mkdir(parents=True,exist_ok=True)
 state=json.loads(S.read_text()) if S.exists() else {"edition":DAY,"stage":"research","repairs":{},"initial_attempts":0}
 assert state["edition"]==DAY
+GPU_POLICY=GpuPolicy(os.environ.get("GITHUB_EVENT_NAME",""),os.environ.get("DECISION",""),os.environ.get("GITHUB_RUN_ID",""),os.environ.get("GITHUB_RUN_ATTEMPT","1"))
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save_json(p,v):
     p=Path(p); tmp=p.with_suffix(p.suffix+".tmp"); tmp.write_text(json.dumps(v,ensure_ascii=False,indent=2)+"\n",encoding="utf-8"); tmp.replace(p)
@@ -93,9 +95,9 @@ def remaster():
     shutil.rmtree(P/"preview",ignore_errors=True)
     shutil.rmtree(P/"render",ignore_errors=True)
 def make_initial():
-    n=state["initial_attempts"]
-    if n>=4: return wait("intervention","Initial narration failed after one generation and three retries.")
-    checkpoint("initial_audio",initial_attempts=n+1)
+    reason=GPU_POLICY.reserve(state,"initial")
+    if reason:return wait("intervention",reason)
+    checkpoint("initial_audio",gpu_mode="manual" if GPU_POLICY.manual else "automatic")
     with tempfile.TemporaryDirectory() as t:
         tmp=Path(t);generate(parts,tmp)
         (P/"segments").mkdir(exist_ok=True)
@@ -104,14 +106,12 @@ def make_initial():
 def repair(indices):
     indices=sorted(set(indices))
     assert indices and all(type(i)==int and 0<=i<7 for i in indices)
-    exhausted=[i for i in indices if state["repairs"].get(str(i),0)>=3]
-    if exhausted:
-        wait("intervention",f"Audio retry limit reached for segments {exhausted}. Review pronunciation and alignment before continuing.")
+    reason=GPU_POLICY.reserve(state,"repair",indices)
+    if reason:
+        wait("intervention",reason)
         return False
-    # Reserve retries durably before GPU invocation; a cancelled job cannot
-    # silently exceed the per-segment cap.
-    for i in indices:state["repairs"][str(i)]=state["repairs"].get(str(i),0)+1
-    checkpoint("repair_audio",pending_repair=indices)
+    # Persist the reservation before calling Modal, including manual run ID.
+    checkpoint("repair_audio",pending_repair=indices,gpu_mode="manual" if GPU_POLICY.manual else "automatic")
     with tempfile.TemporaryDirectory() as t:
         tmp=Path(t); generate([parts[i] for i in indices],tmp)
         for j,i in enumerate(indices):shutil.copy2(tmp/f"{j}-final.wav",P/"segments"/f"{i}-final.wav")
