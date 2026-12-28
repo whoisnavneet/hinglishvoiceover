@@ -1,0 +1,9 @@
+{
+  "raw_artifact_id": 18035422035,
+  "repair_segments": [
+    2,
+    4,
+    6
+  ],
+  "reason": "Preserve original and retry only segments with failed alignment (2,4) or suspect brand pronunciation (6); full Whisper confirms numeric price."
+}

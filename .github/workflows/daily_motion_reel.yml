@@ -1,8 +1,8 @@
-name: Legacy date-specific motion renderer (retired)
+name: daily_motion_reel (retired — unified production)
 on:
   workflow_dispatch:
 jobs:
-  instructions:
+  retired:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Use broadcast_v2.yml; legacy renderer retained only as historical code."
+      - run: echo "Use techwestnews.yml; no production tasks are run here."
