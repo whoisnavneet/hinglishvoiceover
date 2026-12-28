@@ -16,3 +16,6 @@ The repository no longer tracks TTF files. The unified Ubuntu runner installs `f
 
 ## Full timeline layout gate
 Before capturing previews or encoding, Chromium checks every output frame at 30 fps, all seven scenes and every visible caption state. Headline and caption text dynamically fit within fixed safe regions, and SVG labels fit within their allocated boxes. Layout validation records counts, minimum font sizes, failed frame/time/scene details and exact HTML/script/timing hashes in `layout-qc.json`. Rendering is blocked on any failure; preview QA independently checks the report and seven scene screenshots. Existing audio checkpoints and GPU retry limits are untouched.
+
+## External rendering handoff
+The user requested video generation outside GitHub Actions. The unified workflow now stops after validated audio and caption alignment, stores production/render-handoff.json with the source hashes, and exports the exact PCM, timing, narration, media, brand asset and layout HTML as one external-render-inputs artifact. GitHub does not generate or encode video, and cannot send an externally generated video until a separately verified external output/delivery mechanism is provided. Existing authenticated publication decisions still work for previously delivered videos. No automatic GPU cap changes.

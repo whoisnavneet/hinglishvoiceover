@@ -251,37 +251,12 @@ def controller():
     else:
         return wait("intervention","Audio alignment/repair loop exhausted; review saved diagnostics.")
     if not (P/"timings.json").exists():return wait("intervention","Word alignment not verified.")
-    if not (P/"preview"/"glyph-qc.json").exists() or not (P/"preview"/"layout-qc.json").exists():
-        shutil.rmtree(P/"preview",ignore_errors=True)
-        run(sys.executable,"editor/broadcast.py",DAY,P,P/"preview","--preview")
-    preview_qa=preview_check(P)
-    fp=fingerprint_preview()
-    save_json(P/"preview-qa.json",preview_qa)
-    save_json(D/"preview-review.json",{"audio_sha256":audio_sha,"script_sha256":script_sha,"timings_sha256":sha(P/"timings.json"),"preview_sha256":fp,"approved":True,"speech_verified":True,"review_type":"automated technical QA"})
-    checkpoint("preview_passed",preview_sha256=fp,timings_sha256=sha(P/"timings.json"),detail="Automated glyph, preview and audio-sync checks passed")
-    # Review is bound to the exact render inputs, not just a date.
-    if not (D/"reel.mp4").exists():
-        dest=P/"render";shutil.rmtree(dest,ignore_errors=True)
-        run(sys.executable,"editor/broadcast.py",DAY,P,dest)
-        assert sha(dest/"reel.mp4")==json.loads((dest/"verification.json").read_text())["sha256"]
-        for n in ["reel.mp4","verification.json","thumbnail.png","audio.wav","timings.json","captions.srt","audio-qc.json"]:
-            shutil.copy2(dest/n,D/n)
-        checkpoint("rendered",video_sha256=sha(D/"reel.mp4"))
-    video_sha=sha(D/"reel.mp4")
-    final_qa=final_check(D,P)
-    save_json(P/"final-qa.json",final_qa)
-    save_json(D/"final-review.json",{"video_sha256":video_sha,"preview_sha256":fp,"approved":True,"review_type":"automated technical QA"})
-    checkpoint("final_passed",video_sha256=video_sha,detail="Automated ffprobe, decode, size and audio-content sync checks passed")
-    receipt=D/"telegram-receipt.json"
-    if receipt.exists():
-        assert json.loads(receipt.read_text())["sha256"]==video_sha
-        checkpoint("delivered");return
-    if state.get("delivery_started"):
-        return wait("intervention","Previous Telegram send outcome is uncertain. Reconcile receipt before retrying to avoid duplicates.")
-    checkpoint("delivery_started",delivery_started=True)
-    run(sys.executable,"editor/send_video.py",D,DAY)
-    assert receipt.exists()
-    checkpoint("delivered",telegram_message_id=json.loads(receipt.read_text())["message_id"],detail="Awaiting explicit APPROVED")
+    # External renderer owns video generation. GitHub only prepares a hash-bound
+    # handoff; do not invoke Chromium encoding or deliver unverified video here.
+    handoff={"edition":DAY,"audio_sha256":audio_sha,"script_sha256":script_sha,"timings_sha256":sha(P/"timings.json"),"alignment_method":json.loads((P/"timings.json").read_text())["method"],"render_owner":"external","status":"ready"}
+    save_json(P/"render-handoff.json",handoff)
+    checkpoint("external_render_ready",detail="Audio, media and caption timing ready for external video generation",render_handoff_sha256=sha(P/"render-handoff.json"))
+    return
 if __name__=="__main__":
     try:controller()
     except Exception as e:

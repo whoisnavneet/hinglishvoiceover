@@ -10,5 +10,7 @@
   "qa_version": "automatic-v1",
   "alignment_recovery_version": "hindi-ctc-v1",
   "typography_version": "runner-noto-v1",
-  "layout_version": "full-timeline-v1"
+  "layout_version": "full-timeline-v1",
+  "render_owner": "external",
+  "external_handoff_version": 1
 }

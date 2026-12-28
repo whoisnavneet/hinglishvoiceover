@@ -94,6 +94,27 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python -m editor.production
+      - if: env.SKIP != 'true' && success() && inputs.decision == ''
+        name: Export validated external rendering inputs
+        run: |
+          set -euo pipefail
+          base="news/$EDITION"
+          if [[ ! -f "$base/production/render-handoff.json" ]]; then exit 0; fi
+          mkdir -p "$RUNNER_TEMP/techwestnews-handoff/production" "$RUNNER_TEMP/techwestnews-handoff/media" "$RUNNER_TEMP/techwestnews-handoff/assets/logo" "$RUNNER_TEMP/techwestnews-handoff/editor"
+          for file in audio.wav timings.json captions.srt audio-qc.json alignment-diagnostics.json independent-asr.json segments.json narration.json script.txt voice_script.txt sources.txt caption.txt render-handoff.json; do
+            cp "$base/production/$file" "$RUNNER_TEMP/techwestnews-handoff/production/"
+          done
+          cp -a "$base/media/." "$RUNNER_TEMP/techwestnews-handoff/media/"
+          cp assets/logo/twn-horizontal-logo.png "$RUNNER_TEMP/techwestnews-handoff/assets/logo/"
+          cp editor/broadcast.html "$RUNNER_TEMP/techwestnews-handoff/editor/"
+          echo "HANDOFF_READY=true" >> "$GITHUB_ENV"
+      - if: env.HANDOFF_READY == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: external-render-inputs-${{ env.EDITION }}
+          path: ${{ runner.temp }}/techwestnews-handoff/
+          if-no-files-found: error
+          retention-days: 7
       - if: failure()
         name: Notify dependency or workflow failure
         env:
