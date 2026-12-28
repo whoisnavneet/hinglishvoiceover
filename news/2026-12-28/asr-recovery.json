@@ -1,4 +1,5 @@
 {
   "artifact_id": 18035422035,
-  "reason": "independent speech recognition only, repair missing requests dependency and pin compatible versions"
+  "model": "large-v3",
+  "reason": "Unprompted full-size Whisper cross-check of suspected price and brand pronunciation; preserve existing audio."
 }

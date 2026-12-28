@@ -35,6 +35,9 @@ jobs:
           unzip -q /tmp/raw.zip -d input
           cmp "news/$day/narration.json" input/narration.json
           echo "EDITION=$day" >> "$GITHUB_ENV"
+          model=$(jq -r '.model // "large-v3-turbo"' "$marker")
+          [[ "$model" == large-v3 || "$model" == large-v3-turbo ]]
+          echo "ASR_MODEL=$model" >> "$GITHUB_ENV"
       - run: |
           pip install faster-whisper==1.1.1 scipy==1.15.3 numpy==2.2.6 requests==2.32.5 huggingface_hub==0.36.2 ctranslate2==4.6.0
           python -m voice_engine.independent_asr input

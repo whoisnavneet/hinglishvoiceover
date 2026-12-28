@@ -1,5 +1,5 @@
 """Independent, unprompted Hindi ASR for investigating suspect acoustic timings."""
-import json, sys, wave
+import json, sys, wave, os
 from pathlib import Path
 import numpy as np
 from faster_whisper import WhisperModel
@@ -14,7 +14,9 @@ with wave.open(str(p/"audio.wav"),"rb") as f:
 from scipy.signal import resample_poly
 from math import gcd
 g=gcd(sr,16000)
-model=WhisperModel("large-v3-turbo",device="cpu",compute_type="int8",cpu_threads=4,num_workers=1)
+model_name=os.getenv("ASR_MODEL","large-v3-turbo")
+assert model_name in ("large-v3-turbo","large-v3")
+model=WhisperModel(model_name,device="cpu",compute_type="int8",cpu_threads=4,num_workers=1)
 results=[]
 for i,(a,b) in enumerate(bounds):
     pcm=resample_poly(audio[round(a*sr):round(b*sr)],16000//g,sr//g).astype(np.float32)
@@ -24,4 +26,4 @@ for i,(a,b) in enumerate(bounds):
     result={"segment":i,"expected":parts[i]["spoken"],"recognized":" ".join(s.text.strip() for s in spans),"words":words,"mean_logprob":[s.avg_logprob for s in spans]}
     results.append(result)
     print(json.dumps(result,ensure_ascii=False),flush=True)
-(p/"independent-asr.json").write_text(json.dumps({"model":"faster-whisper/large-v3-turbo","language":"hi","segments":results,"note":"Independent ASR diagnostic, not approved timing data"},ensure_ascii=False,indent=2),encoding="utf-8")
+(p/"independent-asr.json").write_text(json.dumps({"model":"faster-whisper/"+model_name,"language":"hi","segments":results,"note":"Independent ASR diagnostic, not approved timing data"},ensure_ascii=False,indent=2),encoding="utf-8")
