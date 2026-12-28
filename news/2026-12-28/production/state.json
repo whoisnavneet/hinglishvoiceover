@@ -1,6 +1,6 @@
 {
   "edition": "2026-12-28",
-  "stage": "preview_passed",
+  "stage": "external_render_ready",
   "repairs": {
     "2": 3,
     "4": 1,
@@ -8,10 +8,10 @@
   },
   "initial_attempts": 0,
   "script_sha": "4ad59dcfff4f5193b5d08a258337e9ea1343f3ba16cb8a29f03fa5ad0142ced6",
-  "updated_at": "2026-12-28T11:47:51.894051+00:00",
+  "updated_at": "2026-12-28T11:47:53.519164+00:00",
   "audio_sha": "5b80928cd869504414ca6d16d7ecc90e4403e064cb455ce0f3f322e56b7db0a4",
   "pending_repair": [],
-  "detail": "Automated glyph, preview and audio-sync checks passed",
+  "detail": "Audio, media and caption timing ready for external video generation",
   "last_alert": "4307003f73e3dff0ddd724034724b4adf0a37b86115deb3c0b84dfc1b40c18f0",
   "manual_gpu_runs": {
     "52279291168:1": {
@@ -25,5 +25,6 @@
   "alignment_version": "hindi-ctc-v1",
   "last_error": "CalledProcessError (exit 1)",
   "preview_sha256": "f783d5a793d7290fc1a451a1cd6137ddd17676d1c71ab025d75cf00a429813b5",
-  "timings_sha256": "efaee764d7548233638db0b465c2ac745d898d234062a9b26b20309a71ce462e"
+  "timings_sha256": "efaee764d7548233638db0b465c2ac745d898d234062a9b26b20309a71ce462e",
+  "render_handoff_sha256": "a9ab5949ac7210a343731690fd02b37ff4a302e8a521fe727c0048810ba690ce"
 }
