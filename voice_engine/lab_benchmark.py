@@ -20,6 +20,8 @@ SCRIPTS = [
     "आज की टेक न्यूज़ में Microsoft Intune, AI और cybersecurity के तीन नए अपडेट हैं।",
     "पच्चीस हज़ार रुपये, तीन दशमलव पाँच प्रतिशत और सत्ताईस दिसंबर।",
 ]
+COMPARE_SCRIPT = "अगर आपके लैपटॉप की सी ड्राइव भर रही है, तो विंडोज़ इलेवन में सेटिंग्स खोलिए। स्टोरेज सेंस ऑन करें, टेम्परेरी फ़ाइल्स हटाएँ, लेकिन सिस्टम थर्टी टू फ़ोल्डर को कभी भी डिलीट मत कीजिए।"
+COMPARE_REFS={"oct10-clean","current-compare"}
 VOX_SOURCE="300e4260b509066151d623dc9c0aa922cf82232b"
 VOX_REVISION="7936080b41163874f38610f46f438e2c0757f9fd"
 VOX_REPO="openbmb/VoxCPM2"
@@ -54,15 +56,17 @@ def read_reference(name,engine):
         raise ValueError("Unexpected transcript length")
     return wav,data,transcript
 
-def spec(engine, source_digest, limit):
+def spec(engine, source_digest, limit, name="oct10"):
+    texts=[COMPARE_SCRIPT] if name in COMPARE_REFS else SCRIPTS[:limit]
+    if name in COMPARE_REFS and limit!=1: raise ValueError("Comparison is one continuous script")
     if engine=="voxcpm2":
-        return [VOX_REPO,VOX_REVISION,VOX_SOURCE,ADAPTERS[engine]], VOX_SETTINGS, SCRIPTS[:limit]
+        return [VOX_REPO,VOX_REVISION,VOX_SOURCE,ADAPTERS[engine]], VOX_SETTINGS, texts
     from voice_engine.indicf5_benchmark import MODEL,MODEL_REVISION,SOURCE_COMMIT
-    return [MODEL,MODEL_REVISION,SOURCE_COMMIT,source_digest,ADAPTERS[engine]], INDIC_SETTINGS, SCRIPTS[:limit]
+    return [MODEL,MODEL_REVISION,SOURCE_COMMIT,source_digest,ADAPTERS[engine]], INDIC_SETTINGS, texts
 
 def keys_for(engine,name,source_digest,limit,seed):
     _,data,transcript=read_reference(name,engine)
-    model,settings,texts=spec(engine,source_digest,limit)
+    model,settings,texts=spec(engine,source_digest,limit,name)
     return [segment_key(model,sha(data),sha(transcript.encode()) if engine=="indicf5" else "",
                         text,(seed+i)%2**31,settings) for i,text in enumerate(texts)]
 
@@ -119,7 +123,7 @@ def generate_gpu(engine,name,source_digest,limit,seed,expected_keys,model_dir,vo
     keys=keys_for(engine,name,source_digest,limit,seed)
     if keys!=expected_keys:
         raise RuntimeError("Reference/config changed after preflight")
-    model,settings,texts=spec(engine,source_digest,limit)
+    model,settings,texts=spec(engine,source_digest,limit,name)
     rate=settings["rate"]
     missing=plan(RESULTS,keys,rate)
     if not missing:
@@ -216,7 +220,7 @@ def inspect_body(engine,name,source_digest,limit,seed):
     start=time.monotonic()
     modal.Volume.from_name("webline-voice-lab-private-v1").reload()
     keys=keys_for(engine,name,source_digest,limit,seed)
-    _,settings,_=spec(engine,source_digest,limit)
+    _,settings,_=spec(engine,source_digest,limit,name)
     missing=plan(RESULTS,keys,settings["rate"])
     return {"keys":keys,"missing":missing,"cpu_preflight_seconds":secs(start)}
 

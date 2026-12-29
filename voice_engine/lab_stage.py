@@ -6,6 +6,9 @@ import argparse
 import base64
 import hashlib
 import io
+import subprocess
+import tempfile
+import zipfile
 import json
 import os
 from pathlib import Path
@@ -136,9 +139,91 @@ def export_result(pem):
             b"techwestnews-voice-lab-result-v1")
     return sealed,{"status":"sealed-private-result","quality":quality,"ciphertext_bytes":len(sealed)}
 
+def prepare_compare(current):
+    import modal
+    from voice_engine.lab_cache import atomic_write
+    from voice_engine.indicf5_benchmark import MODEL_REVISION
+    lab=modal.Volume.from_name(VOLUME)
+    lab.reload()
+    baseline=modal.Volume.from_name("webline-indicf5-cache")
+    baseline.reload()
+    references=LAB/"references"
+    original=references/"oct10.wav"
+    clean=references/"oct10-clean.wav"
+    if not original.is_file():
+        raise ValueError("Approved October reference not staged")
+    with wave.open(io.BytesIO(current),"rb") as w:
+        if (w.getnchannels(),w.getsampwidth(),w.getframerate())!=(1,2,24000):
+            raise ValueError("Unexpected current reference encoding")
+    refsha=hashlib.sha256(current).hexdigest()
+    cached=Path("/model-cache")/f"personal-v1-{MODEL_REVISION}-{refsha}.txt"
+    if not cached.is_file():
+        raise ValueError("Current IndicF5 reference transcript cache not found; no GPU started")
+    transcript=cached.read_text().strip()
+    if not transcript or len(transcript)>2000:
+        raise ValueError("Invalid existing transcript; no GPU started")
+    if not clean.is_file():
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/"clean.wav"
+            subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-i",str(original),
+                            "-af","highpass=f=70,afftdn=nr=9:nf=-35:tn=1",
+                            "-ac","1","-ar","24000","-c:a","pcm_s16le",str(path)],check=True)
+            data=path.read_bytes()
+            with wave.open(io.BytesIO(data),"rb") as w:
+                if (w.getnchannels(),w.getsampwidth(),w.getframerate())!=(1,2,24000) or not 9.3<=w.getnframes()/w.getframerate()<=9.5:
+                    raise ValueError("Unexpected cleaned reference format")
+            atomic_write(clean,data)
+    for target,data in [(references/"current-compare.wav",current),
+                        (references/"current-compare.txt",transcript.encode())]:
+        if target.exists() and target.read_bytes()!=data:
+            raise ValueError("Refusing to overwrite existing comparison reference")
+        if not target.exists(): atomic_write(target,data)
+    lab.commit()
+    return {"status":"comparison-references-ready","vox_reference":"October light denoise",
+            "indic_reference":"current production reference with cached transcript","gpu_used":False}
+
+def export_comparison(pem):
+    import modal
+    from cryptography.hazmat.primitives import hashes,serialization
+    from cryptography.hazmat.primitives.asymmetric import padding,rsa
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    from voice_engine.lab_cache import read_checkpoint
+    vol=modal.Volume.from_name(VOLUME)
+    vol.reload()
+    public=serialization.load_pem_public_key(pem)
+    if not isinstance(public,rsa.RSAPublicKey) or public.key_size!=3072:
+        raise ValueError("Expected ephemeral 3072-bit RSA public key")
+    out=io.BytesIO()
+    summary={}
+    with zipfile.ZipFile(out,"w",compression=zipfile.ZIP_DEFLATED) as package:
+        for engine,name,rate in [("voxcpm2","oct10-clean",48000),("indicf5","current-compare",24000)]:
+            records=[]
+            for path in (LAB/"batches"/engine/name).glob("*.json"):
+                record=json.loads(path.read_text())
+                if record.get("seed")==42 and record.get("rate")==rate and len(record.get("keys",[]))==1:
+                    records.append(record)
+            if len(records)!=1:
+                raise ValueError("Expected unique comparison result")
+            key=records[0]["keys"][0]
+            if not re.fullmatch("[0-9a-f]{64}",key):
+                raise ValueError("Invalid result key")
+            root=LAB/"results"
+            quality=read_checkpoint(root,key,rate)
+            if quality is None: raise ValueError("Invalid checkpoint")
+            package.writestr(engine+".wav",(root/key/"audio.wav").read_bytes())
+            summary[engine]=quality
+    raw=out.getvalue()
+    data_key=AESGCM.generate_key(bit_length=256)
+    nonce=os.urandom(12)
+    wrapped=public.encrypt(data_key,padding.OAEP(mgf=padding.MGF1(algorithm=hashes.SHA256()),
+                          algorithm=hashes.SHA256(),label=None))
+    sealed=MAGIC+wrapped+nonce+AESGCM(data_key).encrypt(nonce,raw,
+            b"techwestnews-voice-lab-comparison-v1")
+    return sealed,{"status":"sealed-private-comparison","quality":summary,"ciphertext_bytes":len(sealed)}
+
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("action",choices=["key","stage","export"])
+    p.add_argument("action",choices=["key","stage","export","prepare-compare","export-compare"])
     p.add_argument("--key-id")
     p.add_argument("--blob")
     p.add_argument("--metrics",type=Path,required=True)
@@ -165,10 +250,20 @@ def main():
         if not args.key_id: p.error("key ID required")
         fn=app.function(**opts)(accept_envelope)
         with app.run(): result=fn.remote(args.key_id,sealed)
+    elif args.action=="prepare-compare":
+        # Tiny CPU-only image; reuse the production reference and cached transcript.
+        baseline=modal.Volume.from_name("webline-indicf5-cache")
+        cpu_image=(modal.Image.debian_slim(python_version="3.11").apt_install("ffmpeg")
+                   .add_local_python_source("voice_engine.lab_stage","voice_engine.lab_cache","voice_engine.indicf5_benchmark"))
+        prepare_opts=dict(opts,image=cpu_image,cpu=1,memory=1024,
+                          volumes={str(LAB):volume,"/model-cache":baseline})
+        fn=app.function(**prepare_opts)(prepare_compare)
+        with app.run():
+            result=fn.remote(Path("voice_engine/voice_samples/indicf5_voice_reference.wav").read_bytes())
     else:
         if not args.sealed_output: p.error("Encrypted output path required")
         pem=get_opaque_blob(args.blob)
-        fn=app.function(**opts)(export_result)
+        fn=app.function(**opts)(export_comparison if args.action=="export-compare" else export_result)
         with app.run(): sealed,result=fn.remote(pem)
         args.sealed_output.parent.mkdir(parents=True,exist_ok=True)
         args.sealed_output.write_bytes(sealed)
