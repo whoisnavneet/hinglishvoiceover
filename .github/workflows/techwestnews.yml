@@ -37,6 +37,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   production:
+    if: github.ref == 'refs/heads/main' # Experimental branch must not run production jobs.
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     steps:
