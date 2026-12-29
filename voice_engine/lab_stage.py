@@ -1,0 +1,135 @@
+"""One-time encrypted transfer into the existing private Modal lab volume.
+Only a public key and an opaque encrypted, unreferenced Git blob cross GitHub.
+The private key is created and consumed exclusively in Modal.
+"""
+import argparse
+import base64
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import re
+import time
+import urllib.request
+import uuid
+import wave
+import zlib
+
+LAB=Path("/voice-lab")
+VOLUME="webline-voice-lab-private-v1"
+AAD=b"techwestnews-voice-lab-oct10-v1"
+MAGIC=b"VLAB1"
+LIMIT=5_000_000
+def rsa_key_path(key_id):
+    if not re.fullmatch("[0-9a-f]{32}",key_id):
+        raise ValueError("Invalid key id")
+    return LAB/"staging"/(key_id+".pem")
+
+def make_key():
+    import modal
+    from cryptography.hazmat.primitives.asymmetric import rsa
+    from cryptography.hazmat.primitives import serialization
+    volume=modal.Volume.from_name(VOLUME)
+    volume.reload()
+    key_id=uuid.uuid4().hex
+    path=rsa_key_path(key_id)
+    path.parent.mkdir(parents=True,exist_ok=True)
+    # Remove stale one-time keys only; never delete reference/weights/checkpoints.
+    for old in path.parent.glob("*.pem"):
+        if time.time()-old.stat().st_mtime>3600:
+            old.unlink()
+    key=rsa.generate_private_key(public_exponent=65537,key_size=3072)
+    data=key.private_bytes(serialization.Encoding.PEM,serialization.PrivateFormat.PKCS8,
+                           serialization.NoEncryption())
+    fd=os.open(path,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600)
+    with os.fdopen(fd,"wb") as out: out.write(data)
+    volume.commit()
+    pub=key.public_key().public_bytes(serialization.Encoding.PEM,serialization.PublicFormat.SubjectPublicKeyInfo)
+    return {"key_id":key_id,"public_key_b64":base64.b64encode(pub).decode(),
+            "expires_after_seconds":3600}
+
+def accept_envelope(key_id,sealed):
+    import modal
+    from cryptography.hazmat.primitives import hashes,serialization
+    from cryptography.hazmat.primitives.asymmetric import padding
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    from voice_engine.lab_cache import atomic_write
+    volume=modal.Volume.from_name(VOLUME)
+    volume.reload()
+    path=rsa_key_path(key_id)
+    if not path.is_file() or time.time()-path.stat().st_mtime>3600:
+        raise ValueError("One-time key missing or expired")
+    if not sealed.startswith(MAGIC) or not 420<len(sealed)<LIMIT+1024:
+        raise ValueError("Invalid encrypted envelope")
+    key=serialization.load_pem_private_key(path.read_bytes(),password=None)
+    wrapped=sealed[5:389]; nonce=sealed[389:401]; ciphertext=sealed[401:]
+    data_key=key.decrypt(wrapped,padding.OAEP(mgf=padding.MGF1(algorithm=hashes.SHA256()),
+                        algorithm=hashes.SHA256(),label=None))
+    compressed=AESGCM(data_key).decrypt(nonce,ciphertext,AAD)
+    d=zlib.decompressobj()
+    data=d.decompress(compressed,LIMIT+1)
+    if len(data)>LIMIT or not d.eof or d.unused_data:
+        raise ValueError("Invalid bounded compressed WAV")
+    with wave.open(io.BytesIO(data),"rb") as w:
+        if (w.getnchannels(),w.getsampwidth(),w.getframerate())!=(1,2,24000):
+            raise ValueError("Must be mono PCM16/24kHz")
+        duration=w.getnframes()/w.getframerate()
+        if not 3<=duration<=15 or len(w.readframes(w.getnframes()))!=w.getnframes()*2:
+            raise ValueError("Invalid reference duration or size")
+    target=LAB/"references"/"oct10.wav"
+    if target.exists():
+        if hashlib.sha256(target.read_bytes()).digest()!=hashlib.sha256(data).digest():
+            raise ValueError("Existing private reference differs; refusing overwrite")
+    else:
+        atomic_write(target,data)
+    path.unlink()
+    volume.commit()
+    return {"status":"staged-private-reference","duration_seconds":round(duration,3),"bytes":len(data)}
+def get_opaque_blob(sha):
+    if not re.fullmatch("[0-9a-f]{40}",sha):
+        raise ValueError("Invalid blob SHA")
+    url="https://api.github.com/repos/whoisnavneet/hinglishvoiceover/git/blobs/"+sha
+    token=os.environ.get("GH_TOKEN","")
+    headers={"Accept":"application/vnd.github+json","User-Agent":"Private-Voice-Lab"}
+    if token: headers["Authorization"]="Bearer "+token
+    with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=30) as response:
+        payload=json.loads(response.read(8_000_000))
+    if payload.get("sha")!=sha or payload.get("encoding")!="base64":
+        raise ValueError("Unexpected encrypted blob")
+    data=base64.b64decode(payload["content"])
+    digest=hashlib.sha1(("blob "+str(len(data))+"\0").encode()+data).hexdigest()
+    if digest!=sha: raise ValueError("Encrypted blob digest mismatch")
+    return data
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("action",choices=["key","stage"])
+    p.add_argument("--key-id")
+    p.add_argument("--blob")
+    p.add_argument("--metrics",type=Path,required=True)
+    args=p.parse_args()
+    if os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("GITHUB_REF")!="refs/heads/voice-model-lab":
+        p.error("Isolated branch only")
+    for name in ("MODAL_TOKEN_ID","MODAL_TOKEN_SECRET"):
+        if name in os.environ:
+            os.environ[name]=os.environ[name].strip().strip(chr(34)+chr(39)).strip()
+    import modal
+    app=modal.App("webline-voice-lab-private-stage")
+    volume=modal.Volume.from_name(VOLUME,create_if_missing=True)
+    image=(modal.Image.debian_slim(python_version="3.11")
+           .pip_install("cryptography==45.0.7")
+           .add_local_python_source("voice_engine.lab_stage","voice_engine.lab_cache"))
+    opts=dict(image=image,cpu=.25,memory=512,min_containers=0,max_containers=1,
+              scaledown_window=2,retries=0,timeout=120,serialized=True,volumes={str(LAB):volume})
+    if args.action=="key":
+        fn=app.function(**opts)(make_key)
+        with app.run(): result=fn.remote()
+    else:
+        sealed=get_opaque_blob(args.blob)
+        if not args.key_id: p.error("key ID required")
+        fn=app.function(**opts)(accept_envelope)
+        with app.run(): result=fn.remote(args.key_id,sealed)
+    args.metrics.write_text(json.dumps(result,indent=2))
+    print(json.dumps(result,indent=2)) # public key or aggregate confirmation ONLY
+if __name__=="__main__": main()

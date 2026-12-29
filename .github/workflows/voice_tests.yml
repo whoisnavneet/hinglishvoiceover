@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       job_id:
-        description: 'Studio session ID (main); lab-cpu, lab-vox-oct10-plan, lab-vox-oct10, lab-vox-oct10-full, lab-indic-oct10 on voice-model-lab'
+        description: 'Studio session ID (main); lab-cpu, lab-vox-oct10-plan, lab-vox-oct10, lab-vox-oct10-full, lab-indic-oct10, lab-key, lab-vox-stage-KEYID-BLOB on voice-model-lab'
         required: true
         type: string
   push:
@@ -59,7 +59,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/voice-lab-metrics"
           echo "LAB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
           case "$LAB_MODE" in
-            lab-cpu|lab-vox-oct10-plan|lab-vox-oct10|lab-vox-oct10-full|lab-indic-oct10) ;;
+            lab-cpu|lab-vox-oct10-plan|lab-vox-oct10|lab-vox-oct10-full|lab-indic-oct10|lab-key) ;;
+            lab-vox-stage-*) [[ "$LAB_MODE" =~ ^lab-vox-stage-[0-9a-f]{32}-[0-9a-f]{40}$ ]] ;;
             *) echo "Unknown lab mode"; exit 1 ;;
           esac
       - uses: actions/checkout@v4
@@ -69,7 +70,7 @@ jobs:
       - name: Validate incremental cache and audio quality gates
         run: |
           python3 -m voice_engine.lab_measure "$RUNNER_TEMP/voice-lab-metrics/tests.time" -- python3 -m unittest discover -s tests -p test_voice_lab_cache.py
-          python3 -m py_compile voice_engine/lab_benchmark.py voice_engine/lab_runner_report.py
+          python3 -m py_compile voice_engine/lab_benchmark.py voice_engine/lab_runner_report.py voice_engine/lab_stage.py
       - if: env.LAB_MODE != 'lab-cpu'
         uses: actions/setup-python@v5
         with:
@@ -108,8 +109,17 @@ jobs:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
+          if [[ "$LAB_MODE" == lab-key ]]; then
+            .lab-venv/bin/python -m voice_engine.lab_stage key --metrics "$RUNNER_TEMP/voice-lab-metrics/stage-key.json"
+            exit 0
+          fi
+          if [[ "$LAB_MODE" =~ ^lab-vox-stage-([0-9a-f]{32})-([0-9a-f]{40})$ ]]; then
+            .lab-venv/bin/python -m voice_engine.lab_stage stage --key-id "${BASH_REMATCH[1]}" --blob "${BASH_REMATCH[2]}" --metrics "$RUNNER_TEMP/voice-lab-metrics/stage-result.json"
+            LAB_MODE=lab-vox-oct10
+          fi
           case "$LAB_MODE" in
             lab-vox-oct10-plan) engine=voxcpm2; n=1; plan=(--plan-only) ;;
             lab-vox-oct10) engine=voxcpm2; n=1; plan=() ;;
@@ -128,4 +138,5 @@ jobs:
           path: ${{ runner.temp }}/voice-lab-metrics/*.json
           retention-days: 7
           if-no-files-found: error
+
 
