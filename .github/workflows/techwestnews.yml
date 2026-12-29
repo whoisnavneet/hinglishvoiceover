@@ -20,6 +20,8 @@ on:
   push:
     branches: [main]
     paths:
+      - '.github/workflows/techwestnews.yml'
+      - 'news/*/narration.json'
       - 'news/*/production-input.json'
       - 'news/*/audio-review.json'
       - 'news/*/revision-input.json'
@@ -51,7 +53,8 @@ jobs:
           day=$(TZ=Asia/Kolkata date +%F)
           if [[ "$EVENT" == workflow_dispatch && -n "$REQUESTED" ]]; then day="$REQUESTED"; fi
           if [[ "$EVENT" == push ]]; then
-            day=$(git diff --name-only "$BEFORE" "$AFTER" | sed -nE 's@^news/([0-9]{4}-[0-9]{2}-[0-9]{2})/(production-input|audio-review|revision-input)\.json$@\1@p' | sort -u)
+            changed=$(git diff --name-only "$BEFORE" "$AFTER" | sed -nE 's@^news/([0-9]{4}-[0-9]{2}-[0-9]{2})/(narration|production-input|audio-review|revision-input)\.json$@\1@p' | sort -u)
+            if [[ -n "$changed" ]]; then day="$changed"; fi
           fi
           [[ "$day" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
           echo "EDITION=$day" >> "$GITHUB_ENV"
