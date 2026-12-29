@@ -1,0 +1,113 @@
+name: Windows explainer | personal narration
+on:
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: 'Windows explainer date YYYY-MM-DD'
+        required: true
+        type: string
+      script_sha256:
+        description: 'Exact finalized UTF-8 script SHA-256'
+        required: true
+        type: string
+      approved_retry:
+        description: 'Only for an explicitly authorized correction or retry'
+        required: false
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - 'windows/*/script.txt'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: windows-explainer-personal-voice
+  cancel-in-progress: false
+jobs:
+  narration:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Validate finalized script and exclude duplicate synthesis
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          REQUESTED: ${{ inputs.edition }}
+          EXPECTED: ${{ inputs.script_sha256 }}
+          APPROVED_RETRY: ${{ inputs.approved_retry }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT" == push ]]; then
+            edition=$(git diff --name-only "$BEFORE" "$AFTER" | sed -nE 's@^windows/([0-9]{4}-[0-9]{2}-[0-9]{2})/script\.txt$@\1@p' | sort -u)
+          else
+            edition="$REQUESTED"
+          fi
+          [[ "$edition" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
+          [[ "$edition" == "$(TZ=Asia/Kolkata date +%F)" ]] || { echo "Only the current IST explainers may generate automatically"; exit 1; }
+          folder="windows/$edition"
+          [[ -s "$folder/script.txt" && -s "$folder/sources.txt" ]]
+          digest=$(sha256sum "$folder/script.txt" | cut -d' ' -f1)
+          if [[ "$EVENT" != push ]]; then [[ "$digest" == "$EXPECTED" ]]; fi
+          echo "EDITION=$edition" >> "$GITHUB_ENV"
+          echo "SCRIPT_SHA=$digest" >> "$GITHUB_ENV"
+          if [[ -s "$folder/audio.wav" ]]; then
+            echo "Already mastered; no GPU synthesis. New audio requires explicit new revision handling."
+            echo "SKIP=true" >> "$GITHUB_ENV"
+          elif [[ "$EVENT" != push && "$APPROVED_RETRY" != true ]]; then
+            echo "Use the automatic push from the finalized script, or explicitly authorize a retry."
+            echo "SKIP=true" >> "$GITHUB_ENV"
+          elif [[ "$EVENT" == push ]]; then
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/windows-explainer-audio.yml/runs?head_sha=$AFTER&event=push" --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID)] | length")
+            if [[ "$count" != 0 || "${{ github.run_attempt }}" != 1 ]]; then
+              echo "Run already exists or is a rerun; no duplicate GPU."
+              echo "SKIP=true" >> "$GITHUB_ENV"
+            fi
+          fi
+      - if: env.SKIP != 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - if: env.SKIP != 'true'
+        name: Install only voice dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          pip install modal==1.7.1 huggingface_hub==0.36.2 requests==2.32.5
+      - if: env.SKIP != 'true'
+        name: Generate authentic personal narration and timing
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python -m voice_engine.windows_explainer
+      - if: env.SKIP != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-explainer-audio-${{ env.EDITION }}
+          path: ${{ runner.temp }}/windows-explainer-audio/
+          if-no-files-found: error
+          retention-days: 7
+      - if: env.SKIP != 'true'
+        name: Archive only the verified original narration
+        run: |
+          set -euo pipefail
+          folder="windows/$EDITION"
+          [[ "$(sha256sum "$folder/script.txt" | cut -d' ' -f1)" == "$SCRIPT_SHA" ]]
+          cp "$RUNNER_TEMP/windows-explainer-audio/audio.wav" "$folder/audio.wav"
+          git switch -c "windows-voice-$GITHUB_RUN_ID"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$folder/audio.wav"
+          git commit -m "Windows explainer $EDITION: original voice"
+          git pull --rebase origin main
+          [[ "$(sha256sum "$folder/script.txt" | cut -d' ' -f1)" == "$SCRIPT_SHA" ]]
+          git push origin HEAD:main
