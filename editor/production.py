@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo
 import requests
 from voice_engine.morning_audio import read
 from voice_engine.reel import generate, merge
+from voice_engine.presenter_profile import master_merged
 from editor.quality import speech_issues, preview_check, final_check
 from editor.gpu_retry_policy import GpuPolicy
 from editor.edition_storage import edition_paths, archive_ready, write_canonical
@@ -88,19 +89,10 @@ def remaster():
     # necessary, is a constant gain (no timing change).
     tmp=P/"merged.tmp.wav"
     times=merge(parts,P/"segments",tmp)
-    def measure(path):
-        v=run("ffmpeg","-hide_banner","-i",path,"-af","loudnorm=I=-14:TP=-1.5:LRA=7:print_format=json","-f","null","-",capture_output=True,text=True).stderr
-        return json.loads(v[v.rfind("{"):v.rfind("}")+1])
-    q=measure(tmp)
-    if abs(float(q["input_i"])+14)>1:
-        gain=min(-14-float(q["input_i"]),-1.5-float(q["input_tp"]))
-        norm=P/"normalized.tmp.wav"
-        run("ffmpeg","-v","error","-y","-i",tmp,"-af",f"volume={gain}dB","-c:a","pcm_s16le",norm)
-        tmp.unlink();norm.replace(tmp);q=measure(tmp)
-    assert abs(float(q["input_i"])+14)<=1 and float(q["input_tp"])<=-1.0, "Audio loudness or peak out of range"
+    q=master_merged(tmp)
     tmp.replace(P/"audio.wav")
     save_json(P/"segments.json",times)
-    save_json(P/"audio-qc.json",{"duration":times[-1][1],"integrated_lufs":float(q["input_i"]),"true_peak_db":float(q["input_tp"])})
+    save_json(P/"audio-qc.json",{"duration":times[-1][1],**q})
     for name in ["timings.json","captions.srt","alignment-diagnostics.json","alignment-candidate.json","independent-asr.json"]:
         (P/name).unlink(missing_ok=True)
     shutil.rmtree(P/"preview",ignore_errors=True)
