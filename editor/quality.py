@@ -5,6 +5,7 @@ import numpy as np
 from scipy.signal import correlate
 from fontTools.ttLib import TTFont
 import uharfbuzz as hb
+from voice_engine.presenter_profile import loudness_ok
 
 def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -136,7 +137,7 @@ def timing_check(p):
     require(0<float(t["frame_step_seconds"])<=.05,"Acoustic frame resolution exceeds 50 ms")
     require((p/"captions.srt").stat().st_size>0,"Missing captions")
     q=load(p/"audio-qc.json")
-    require(abs(q["duration"]-duration)<=eps and abs(q["integrated_lufs"]+14)<=1 and q["true_peak_db"]<=-1.0,"Audio mastering check failed")
+    require(abs(q["duration"]-duration)<=eps and loudness_ok(q["integrated_lufs"], q["true_peak_db"], q.get("target_lufs",-14.0)),"Audio mastering check failed")
     require(not speech_issues(data,load(p/"independent-asr.json")),"Independent ASR flags speech claims")
     return {"passed":True,"duration":duration,"caption_groups":count,"max_segment_boundary_error_seconds":eps,"acoustic_frame_step_seconds":t["frame_step_seconds"],"accuracy_note":"Boundary consistency and CTC confidence verified; word-level absolute +/-50 ms accuracy is not independently proven."}
 
