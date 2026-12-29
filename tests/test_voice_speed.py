@@ -86,25 +86,10 @@ class VoiceSpeedTests(unittest.TestCase):
                 call([],b'personal',True)
 
     def test_reel_single_remote_call_and_order(self):
-        engine = MagicMock()
-        engine.app.run.return_value = contextlib.nullcontext()
-        engine.MODEL_REVISION = 'xyz'
         parts = [{'spoken':str(i)} for i in range(7)]
-        engine.synthesize.remote.return_value = ([bytes([i]) for i in range(7)], {}, 'ref')
-        def finish(src,dst,*,energetic=False):
-            self.assertTrue(energetic)
-            with src.open('rb') as f:
-                dst.write_bytes(f.read())
-        creds = dict(MODAL_TOKEN_ID='x',MODAL_TOKEN_SECRET='x',HF_TOKEN='x')
-        with (patch.dict(sys.modules, indicf5_benchmark=engine),
-              patch.dict('os.environ',creds),
-              patch('voice_engine.presenter_post.finish',finish),
-              patch.object(Path,'read_bytes',return_value=b'ref')):
-            reel.generate(parts, self.path)
-        engine.synthesize.remote.assert_called_once()
-        self.assertEqual(engine.synthesize.remote.call_args.args[-1], 1.15)
-        self.assertEqual(engine.synthesize.remote.call_args.args[0],[str(i) for i in range(7)])
-        self.assertEqual([(self.path/f'{i}-final.wav').read_bytes() for i in range(7)],[bytes([i]) for i in range(7)])
+        with patch('voice_engine.voxcpm2_production.generate') as generate:
+            reel.generate(parts,self.path,seed=42)
+        generate.assert_called_once_with(parts,self.path,seed=42)
 
     def test_presenter_loudness_gate_legacy_and_future(self):
         from voice_engine.presenter_profile import loudness_ok, TARGET_LUFS
@@ -118,3 +103,4 @@ class VoiceSpeedTests(unittest.TestCase):
 
 if __name__=='__main__':
     unittest.main()
+

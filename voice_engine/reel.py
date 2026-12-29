@@ -11,7 +11,7 @@ import tempfile
 import wave
 
 from voice_engine.hindi import hindi_date, hindi_text
-from voice_engine.presenter_profile import SPEED
+
 
 FILES = ('script.txt', 'sources.txt', 'audio.wav', 'captions.srt', 'reel.mp4')
 
@@ -40,31 +40,9 @@ def load_edition(folder):
 
 
 def generate(parts, tmp, *, seed=42):
-    # Use the same module layout and credentials as the tested Studio runner.
-    for name in ('MODAL_TOKEN_ID', 'MODAL_TOKEN_SECRET', 'HF_TOKEN'):
-        os.environ[name] = os.environ[name].strip().strip(chr(34)+chr(39)).strip()
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    import indicf5_benchmark as engine
-    from voice_engine.presenter_post import finish
-    reference = engine.validate_reference(Path('voice_engine/voice_samples/indicf5_voice_reference.wav').read_bytes())
-    revision = engine.MODEL_REVISION
-    with engine.app.run():
-        models = engine.prepare_models.remote(revision, os.environ['HF_TOKEN'])
-        clips, metrics, _ = engine.synthesize.remote(
-            [p['spoken'] for p in parts], reference, '', revision, *models, SPEED,
-            cache_personal=True, seed=seed)
-    print('Voice timing:', json.dumps(metrics))
-    if len(clips) != len(parts):
-        raise ValueError('Missing voice segments')
-
-    def master(i):
-        src = tmp / f'{i}.wav'
-        src.write_bytes(clips[i])
-        finish(src, tmp / f'{i}-final.wav', energetic=True)
-
-    # Only CPU work remains. Preserve the original index for captions and merging.
-    with ThreadPoolExecutor(max_workers=min(3, os.cpu_count() or 1)) as pool:
-        list(pool.map(master, range(len(clips))))
+    """Both daily lanes use the owner-approved HQ VoxCPM2 voice; fail closed."""
+    from voice_engine.voxcpm2_production import generate as generate_vox
+    return generate_vox(parts, tmp, seed=seed)
 
 
 def merge(parts, tmp, destination):
@@ -196,3 +174,4 @@ if __name__ == '__main__':
             tmp = Path(work)
             generate(parts, tmp)
             render(folder, parts, merge(parts, tmp, folder/'audio.wav'), tmp)
+
