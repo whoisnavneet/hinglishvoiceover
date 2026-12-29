@@ -1,8 +1,9 @@
 """Dual-track narration. Audio is generated from voice_script.txt only."""
-import json, os, tempfile, re, subprocess, wave, shutil
+import json, os, tempfile, re, wave, shutil
 from pathlib import Path
 from voice_engine.reel import generate, merge
 from voice_engine.hindi import hindi_text
+from voice_engine.presenter_profile import master_merged
 
 def read(day, src=None):
     src=Path(src) if src is not None else Path("news")/day
@@ -37,9 +38,7 @@ def prepare(day):
     with wave.open(str(out/"audio.wav")) as f: duration=f.getnframes()/f.getframerate()
     assert abs(times[-1][1]-duration)<1/24000
     (out/"segments.json").write_text(json.dumps(times))
-    # Measure integrated loudness, rather than assuming per-segment target.
-    r=subprocess.run(["ffmpeg","-hide_banner","-i",str(out/"audio.wav"),"-af","loudnorm=I=-14:TP=-1.5:LRA=7:print_format=json","-f","null","-"],capture_output=True,text=True,check=True)
-    loud=json.loads(r.stderr[r.stderr.rfind("{"):r.stderr.rfind("}")+1])
-    (out/"audio-qc.json").write_text(json.dumps({"duration":duration,"integrated_lufs":float(loud["input_i"]),"true_peak_db":float(loud["input_tp"])},indent=2))
-    if abs(float(loud["input_i"])+14)>1.0: raise RuntimeError("Merged loudness outside -14 +/-1 LUFS")
+    # Measure the final PCM; gain-only correction preserves all segment timing.
+    q=master_merged(out/"audio.wav")
+    (out/"audio-qc.json").write_text(json.dumps({"duration":duration,**q},indent=2))
 if __name__=="__main__": prepare(os.environ["EDITION"])
