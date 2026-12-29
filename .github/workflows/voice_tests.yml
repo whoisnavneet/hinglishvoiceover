@@ -6,6 +6,13 @@ on:
         description: 'Studio session ID (main); lab-cpu, lab-vox-oct10-plan, lab-vox-oct10, lab-vox-oct10-full, lab-indic-oct10 on voice-model-lab'
         required: true
         type: string
+  push:
+    branches: [voice-model-lab]
+    paths:
+      - '.github/workflows/voice_tests.yml'
+      - 'voice_engine/lab_cache.py'
+      - 'voice_engine/lab_benchmark.py'
+      - 'tests/test_voice_lab_cache.py'
 permissions:
   contents: read
 jobs:
@@ -36,14 +43,14 @@ jobs:
         run: python -m voice_engine.regression_session
 
   lab:
-    if: github.ref == 'refs/heads/voice-model-lab' && startsWith(inputs.job_id, 'lab-')
+    if: github.ref == 'refs/heads/voice-model-lab' && (github.event_name == 'push' || startsWith(inputs.job_id, 'lab-'))
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     concurrency:
       group: isolated-voice-model-lab
       cancel-in-progress: false
     env:
-      LAB_MODE: ${{ inputs.job_id }}
+      LAB_MODE: ${{ github.event_name == 'push' && 'lab-cpu' || inputs.job_id }}
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - name: Start measurement and validate explicit lab mode
