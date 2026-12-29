@@ -52,7 +52,9 @@ def make_key():
     return {"key_id":key_id,"public_key_b64":base64.b64encode(pub).decode(),
             "expires_after_seconds":3600}
 
-def accept_envelope(key_id,sealed):
+def accept_envelope(key_id,sealed,reference="oct10",current_ref_sha=""):
+    if reference not in ("oct10","hq-raw"):
+        raise ValueError("Unrecognized private reference target")
     import modal
     from cryptography.hazmat.primitives import hashes,serialization
     from cryptography.hazmat.primitives.asymmetric import padding
@@ -74,13 +76,27 @@ def accept_envelope(key_id,sealed):
     data=d.decompress(compressed,LIMIT+1)
     if len(data)>LIMIT or not d.eof or d.unused_data:
         raise ValueError("Invalid bounded compressed WAV")
+    expected_rate=48000 if reference=="hq-raw" else 24000
     with wave.open(io.BytesIO(data),"rb") as w:
-        if (w.getnchannels(),w.getsampwidth(),w.getframerate())!=(1,2,24000):
-            raise ValueError("Must be mono PCM16/24kHz")
+        if (w.getnchannels(),w.getsampwidth(),w.getframerate())!=(1,2,expected_rate):
+            raise ValueError("Unexpected mono PCM16 reference rate")
         duration=w.getnframes()/w.getframerate()
         if not 3<=duration<=15 or len(w.readframes(w.getnframes()))!=w.getnframes()*2:
             raise ValueError("Invalid reference duration or size")
-    target=LAB/"references"/"oct10.wav"
+    if reference=="hq-raw":
+        from voice_engine.indicf5_benchmark import MODEL_REVISION
+        baseline=modal.Volume.from_name("webline-indicf5-cache")
+        baseline.reload()
+        if not re.fullmatch("[0-9a-f]{64}",current_ref_sha) or abs(duration-13.3)>.01:
+            raise ValueError("HQ reference must align to verified existing transcript")
+        transcript=(Path("/model-cache")/f"personal-v1-{MODEL_REVISION}-{current_ref_sha}.txt").read_text().strip()
+        if not transcript or len(transcript)>2000:
+            raise ValueError("Invalid existing transcript")
+        txt=LAB/"references"/"hq-raw.txt"
+        if txt.exists() and txt.read_text()!=transcript:
+            raise ValueError("Refusing conflicting transcript")
+        if not txt.exists(): atomic_write(txt,transcript.encode())
+    target=LAB/"references"/(reference+".wav")
     if target.exists():
         if hashlib.sha256(target.read_bytes()).digest()!=hashlib.sha256(data).digest():
             raise ValueError("Existing private reference differs; refusing overwrite")
@@ -88,7 +104,7 @@ def accept_envelope(key_id,sealed):
         atomic_write(target,data)
     path.unlink()
     volume.commit()
-    return {"status":"staged-private-reference","duration_seconds":round(duration,3),"bytes":len(data)}
+    return {"status":"staged-private-reference","duration_seconds":round(duration,3),"sample_rate":expected_rate,"bytes":len(data)}
 def get_opaque_blob(sha):
     if not re.fullmatch("[0-9a-f]{40}",sha):
         raise ValueError("Invalid blob SHA")
@@ -182,7 +198,8 @@ def prepare_compare(current):
     return {"status":"comparison-references-ready","vox_reference":"October light denoise",
             "indic_reference":"current production reference with cached transcript","gpu_used":False}
 
-def export_comparison(pem):
+def export_comparison(pem,reference="oct10"):
+    if reference not in ("oct10","hq-raw"): raise ValueError("Unknown comparison reference set")
     import modal
     from cryptography.hazmat.primitives import hashes,serialization
     from cryptography.hazmat.primitives.asymmetric import padding,rsa
@@ -196,7 +213,7 @@ def export_comparison(pem):
     out=io.BytesIO()
     summary={}
     with zipfile.ZipFile(out,"w",compression=zipfile.ZIP_DEFLATED) as package:
-        for engine,name,rate in [("voxcpm2","oct10-clean",48000),("indicf5","current-compare",24000)]:
+        for engine,name,rate in [("voxcpm2","hq-raw" if reference=="hq-raw" else "oct10-clean",48000),("indicf5","hq-raw" if reference=="hq-raw" else "current-compare",24000)]:
             records=[]
             for path in (LAB/"batches"/engine/name).glob("*.json"):
                 record=json.loads(path.read_text())
@@ -225,6 +242,7 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("action",choices=["key","stage","export","prepare-compare","export-compare"])
     p.add_argument("--key-id")
+    p.add_argument("--reference",choices=["oct10","hq-raw"],default="oct10")
     p.add_argument("--blob")
     p.add_argument("--metrics",type=Path,required=True)
     p.add_argument("--sealed-output",type=Path)
@@ -248,8 +266,16 @@ def main():
     elif args.action=="stage":
         sealed=get_opaque_blob(args.blob)
         if not args.key_id: p.error("key ID required")
-        fn=app.function(**opts)(accept_envelope)
-        with app.run(): result=fn.remote(args.key_id,sealed)
+        if args.reference=="hq-raw":
+            baseline=modal.Volume.from_name("webline-indicf5-cache")
+            image=image.add_local_python_source("voice_engine.indicf5_benchmark")
+            stage_opts=dict(opts,image=image,volumes={str(LAB):volume,"/model-cache":baseline})
+            current_sha=hashlib.sha256(Path("voice_engine/voice_samples/indicf5_voice_reference.wav").read_bytes()).hexdigest()
+            fn=app.function(**stage_opts)(accept_envelope)
+            with app.run(): result=fn.remote(args.key_id,sealed,args.reference,current_sha)
+        else:
+            fn=app.function(**opts)(accept_envelope)
+            with app.run(): result=fn.remote(args.key_id,sealed)
     elif args.action=="prepare-compare":
         # Tiny CPU-only image; reuse the production reference and cached transcript.
         baseline=modal.Volume.from_name("webline-indicf5-cache")
@@ -264,7 +290,9 @@ def main():
         if not args.sealed_output: p.error("Encrypted output path required")
         pem=get_opaque_blob(args.blob)
         fn=app.function(**opts)(export_comparison if args.action=="export-compare" else export_result)
-        with app.run(): sealed,result=fn.remote(pem)
+        with app.run():
+            if args.action=="export-compare": sealed,result=fn.remote(pem,args.reference)
+            else: sealed,result=fn.remote(pem)
         args.sealed_output.parent.mkdir(parents=True,exist_ok=True)
         args.sealed_output.write_bytes(sealed)
     args.metrics.write_text(json.dumps(result,indent=2))

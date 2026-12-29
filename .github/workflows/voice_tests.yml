@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       job_id:
-        description: 'Studio session ID (main); lab-cpu, lab-vox-oct10-plan, lab-vox-oct10, lab-vox-oct10-full, lab-indic-oct10, lab-key, lab-vox-stage-KEYID-BLOB, lab-export-BLOB, lab-compare-BLOB on voice-model-lab'
+        description: 'Studio session ID (main); lab-cpu, lab-vox-oct10-plan, lab-vox-oct10, lab-vox-oct10-full, lab-indic-oct10, lab-key, lab-vox-stage-KEYID-BLOB, lab-export-BLOB, lab-compare-BLOB, lab-hq-KEYID-BLOB-PUB on voice-model-lab'
         required: true
         type: string
   push:
@@ -63,6 +63,7 @@ jobs:
             lab-vox-stage-*) [[ "$LAB_MODE" =~ ^lab-vox-stage-[0-9a-f]{32}-[0-9a-f]{40}$ ]] ;;
             lab-export-*) [[ "$LAB_MODE" =~ ^lab-export-[0-9a-f]{40}$ ]] ;;
             lab-compare-*) [[ "$LAB_MODE" =~ ^lab-compare-[0-9a-f]{40}$ ]] ;;
+            lab-hq-*) [[ "$LAB_MODE" =~ ^lab-hq-[0-9a-f]{32}-[0-9a-f]{40}-[0-9a-f]{40}$ ]] ;;
             *) echo "Unknown lab mode"; exit 1 ;;
           esac
       - uses: actions/checkout@v4
@@ -118,6 +119,14 @@ jobs:
             .lab-venv/bin/python -m voice_engine.lab_stage key --metrics "$RUNNER_TEMP/voice-lab-metrics/stage-key.json"
             exit 0
           fi
+          if [[ "$LAB_MODE" =~ ^lab-hq-([0-9a-f]{32})-([0-9a-f]{40})-([0-9a-f]{40})$ ]]; then
+            keyid="${BASH_REMATCH[1]}"; refblob="${BASH_REMATCH[2]}"; pubblob="${BASH_REMATCH[3]}"
+            .lab-venv/bin/python -m voice_engine.lab_stage stage --reference hq-raw --key-id "$keyid" --blob "$refblob" --metrics "$RUNNER_TEMP/voice-lab-metrics/hq-stage.json"
+            python3 -m voice_engine.lab_measure "$RUNNER_TEMP/voice-lab-metrics/vox-hq.time" -- .lab-venv/bin/python -m voice_engine.lab_benchmark --engine voxcpm2 --reference hq-raw --limit 1 --metrics "$RUNNER_TEMP/voice-lab-metrics/benchmark-voxcpm2.json"
+            python3 -m voice_engine.lab_measure "$RUNNER_TEMP/voice-lab-metrics/indic-hq.time" -- .lab-venv/bin/python -m voice_engine.lab_benchmark --engine indicf5 --reference hq-raw --limit 1 --metrics "$RUNNER_TEMP/voice-lab-metrics/benchmark-indicf5.json"
+            .lab-venv/bin/python -m voice_engine.lab_stage export-compare --reference hq-raw --blob "$pubblob" --metrics "$RUNNER_TEMP/voice-lab-metrics/hq-export.json" --sealed-output "$RUNNER_TEMP/voice-lab-export/compare-result.sealed"
+            exit 0
+          fi
           if [[ "$LAB_MODE" =~ ^lab-compare-([0-9a-f]{40})$ ]]; then
             pubblob="${BASH_REMATCH[1]}"
             .lab-venv/bin/python -m voice_engine.lab_stage prepare-compare --metrics "$RUNNER_TEMP/voice-lab-metrics/compare-prep.json"
@@ -161,7 +170,7 @@ jobs:
           path: ${{ runner.temp }}/voice-lab-export/oct10-result.sealed
           retention-days: 1
           if-no-files-found: error
-      - if: success() && startsWith(env.LAB_MODE, 'lab-compare-')
+      - if: success() && (startsWith(env.LAB_MODE, 'lab-compare-') || startsWith(env.LAB_MODE, 'lab-hq-'))
         uses: actions/upload-artifact@v4
         with:
           name: voice-lab-sealed-comparison-${{ github.run_id }}

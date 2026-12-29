@@ -21,7 +21,7 @@ SCRIPTS = [
     "पच्चीस हज़ार रुपये, तीन दशमलव पाँच प्रतिशत और सत्ताईस दिसंबर।",
 ]
 COMPARE_SCRIPT = "अगर आपके लैपटॉप की सी ड्राइव भर रही है, तो विंडोज़ इलेवन में सेटिंग्स खोलिए। स्टोरेज सेंस ऑन करें, टेम्परेरी फ़ाइल्स हटाएँ, लेकिन सिस्टम थर्टी टू फ़ोल्डर को कभी भी डिलीट मत कीजिए।"
-COMPARE_REFS={"oct10-clean","current-compare"}
+COMPARE_REFS={"oct10-clean","current-compare","hq-raw"}
 VOX_SOURCE="300e4260b509066151d623dc9c0aa922cf82232b"
 VOX_REVISION="7936080b41163874f38610f46f438e2c0757f9fd"
 VOX_REPO="openbmb/VoxCPM2"
