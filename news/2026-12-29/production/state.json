@@ -1,15 +1,18 @@
 {
   "edition": "2026-12-29",
-  "stage": "alignment_retry",
-  "repairs": {},
+  "stage": "repair_audio",
+  "repairs": {
+    "5": 1
+  },
   "initial_attempts": 1,
   "script_sha": "770da72bf03297db5dbaa0bbe83ca31b0efcbbc906ef2198b34880344651f397",
-  "updated_at": "2026-12-29T04:46:37.008703+00:00",
+  "updated_at": "2026-12-29T04:46:38.448255+00:00",
   "gpu_seeds": [
-    1731676762
+    1731676762,
+    16837206
   ],
   "gpu_mode": "automatic",
-  "gpu_seed": 1731676762,
+  "gpu_seed": 16837206,
   "audio_sha": "ce56856f0b19d9a879ee3027c02224ed69c2a075449634a348047d0a0ffbd6d7",
   "alignment_version": "hindi-ctc-v1",
   "pending_repair": [
