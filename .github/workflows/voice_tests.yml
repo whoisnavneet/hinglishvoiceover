@@ -63,6 +63,7 @@ jobs:
             lab-vox-stage-*) [[ "$LAB_MODE" =~ ^lab-vox-stage-[0-9a-f]{32}-[0-9a-f]{40}$ ]] ;;
             lab-export-*) [[ "$LAB_MODE" =~ ^lab-export-[0-9a-f]{40}$ ]] ;;
             lab-compare-*) [[ "$LAB_MODE" =~ ^lab-compare-[0-9a-f]{40}$ ]] ;;
+            lab-prod-preflight-*) [[ "$LAB_MODE" =~ ^lab-prod-preflight-[0-9a-f]{40}$ ]] ;;
             lab-voice-*) [[ "$LAB_MODE" =~ ^lab-voice-[0-9a-f]{40}-[0-9a-f]{40}$ ]] ;;
             lab-hq-*) [[ "$LAB_MODE" =~ ^lab-hq-[0-9a-f]{32}-[0-9a-f]{40}-[0-9a-f]{40}$ ]] ;;
             *) echo "Unknown lab mode"; exit 1 ;;
@@ -118,6 +119,10 @@ jobs:
           set -eu
           if [[ "$LAB_MODE" == lab-key ]]; then
             .lab-venv/bin/python -m voice_engine.lab_stage key --metrics "$RUNNER_TEMP/voice-lab-metrics/stage-key.json"
+            exit 0
+          fi
+          if [[ "$LAB_MODE" =~ ^lab-prod-preflight-([0-9a-f]{40})$ ]]; then
+            .lab-venv/bin/python -m voice_engine.voxcpm2_preflight --script-blob "${BASH_REMATCH[1]}" --metrics "$RUNNER_TEMP/voice-lab-metrics/production-preflight.json"
             exit 0
           fi
           if [[ "$LAB_MODE" =~ ^lab-voice-([0-9a-f]{40})-([0-9a-f]{40})$ ]]; then

@@ -59,7 +59,7 @@ def read_reference(name,engine):
 def spec(engine, source_digest, limit, name="oct10", custom_texts=None):
     texts=[COMPARE_SCRIPT] if name in COMPARE_REFS else SCRIPTS[:limit]
     if custom_texts is not None:
-        if engine!="voxcpm2" or name!="hq-raw" or not 1<=len(custom_texts)<=8 or len(custom_texts)!=limit or any(not isinstance(t,str) or not 1<=len(t)<=450 for t in custom_texts):
+        if engine!="voxcpm2" or name!="hq-raw" or not 1<=len(custom_texts)<=10 or len(custom_texts)!=limit or any(not isinstance(t,str) or not 1<=len(t)<=500 for t in custom_texts):
             raise ValueError("Invalid custom Vox script")
         texts=custom_texts
     elif name in COMPARE_REFS and limit!=1: raise ValueError("Comparison is one continuous script")

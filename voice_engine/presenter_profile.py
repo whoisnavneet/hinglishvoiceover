@@ -1,6 +1,6 @@
 """Shared mastering profile for future TechWestNews news and Windows reels.
 
-The voice model/reference and standalone Voice Studio settings are unchanged.
+Both daily lanes use the approved VoxCPM2 HQ reference. Standalone Studio is unchanged.
 """
 import json
 import math
@@ -9,8 +9,8 @@ import subprocess
 import tempfile
 import wave
 
-PROFILE = "twn-presenter-v2"
-SPEED = 1.15
+PROFILE = "twn-voxcpm2-v1"
+SPEED = 1.0  # natural VoxCPM2 pace, no artificial time stretching
 TARGET_LUFS = -12.5
 TARGET_PEAK_DB = -1.5
 MAX_PEAK_DB = -1.0
@@ -51,4 +51,5 @@ def master_merged(path):
                 raise ValueError("Audio loudness or peak out of range")
             norm.replace(path)
     return {"integrated_lufs":lufs,"true_peak_db":peak,"target_lufs":TARGET_LUFS,
-            "voice_profile":PROFILE,"synthesis_speed":SPEED}
+            "voice_profile":PROFILE,"voice_model":"VoxCPM2","synthesis_speed":SPEED}
+
