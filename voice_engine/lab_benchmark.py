@@ -56,17 +56,21 @@ def read_reference(name,engine):
         raise ValueError("Unexpected transcript length")
     return wav,data,transcript
 
-def spec(engine, source_digest, limit, name="oct10"):
+def spec(engine, source_digest, limit, name="oct10", custom_texts=None):
     texts=[COMPARE_SCRIPT] if name in COMPARE_REFS else SCRIPTS[:limit]
-    if name in COMPARE_REFS and limit!=1: raise ValueError("Comparison is one continuous script")
+    if custom_texts is not None:
+        if engine!="voxcpm2" or name!="hq-raw" or not 1<=len(custom_texts)<=8 or len(custom_texts)!=limit or any(not isinstance(t,str) or not 1<=len(t)<=450 for t in custom_texts):
+            raise ValueError("Invalid custom Vox script")
+        texts=custom_texts
+    elif name in COMPARE_REFS and limit!=1: raise ValueError("Comparison is one continuous script")
     if engine=="voxcpm2":
         return [VOX_REPO,VOX_REVISION,VOX_SOURCE,ADAPTERS[engine]], VOX_SETTINGS, texts
     from voice_engine.indicf5_benchmark import MODEL,MODEL_REVISION,SOURCE_COMMIT
     return [MODEL,MODEL_REVISION,SOURCE_COMMIT,source_digest,ADAPTERS[engine]], INDIC_SETTINGS, texts
 
-def keys_for(engine,name,source_digest,limit,seed):
+def keys_for(engine,name,source_digest,limit,seed,custom_texts=None):
     _,data,transcript=read_reference(name,engine)
-    model,settings,texts=spec(engine,source_digest,limit,name)
+    model,settings,texts=spec(engine,source_digest,limit,name,custom_texts)
     return [segment_key(model,sha(data),sha(transcript.encode()) if engine=="indicf5" else "",
                         text,(seed+i)%2**31,settings) for i,text in enumerate(texts)]
 
@@ -115,15 +119,15 @@ def encode_pcm(audio,rate):
     sf.write(buf,a,rate,format="WAV",subtype="PCM_16")
     return buf.getvalue()
 
-def generate_gpu(engine,name,source_digest,limit,seed,expected_keys,model_dir,vocoder_dir,lab_volume):
+def generate_gpu(engine,name,source_digest,limit,seed,expected_keys,model_dir,vocoder_dir,lab_volume,custom_texts=None):
     import torch
     started=time.monotonic()
     cpu=time.process_time()
     lab_volume.reload()
-    keys=keys_for(engine,name,source_digest,limit,seed)
+    keys=keys_for(engine,name,source_digest,limit,seed,custom_texts)
     if keys!=expected_keys:
         raise RuntimeError("Reference/config changed after preflight")
-    model,settings,texts=spec(engine,source_digest,limit,name)
+    model,settings,texts=spec(engine,source_digest,limit,name,custom_texts)
     rate=settings["rate"]
     missing=plan(RESULTS,keys,rate)
     if not missing:
@@ -215,12 +219,12 @@ def generate_gpu(engine,name,source_digest,limit,seed,expected_keys,model_dir,vo
             "peak_reserved_vram_mib":round(torch.cuda.max_memory_reserved()/1048576,1),
             "segments":segment_times,**sampler.report()}
 
-def inspect_body(engine,name,source_digest,limit,seed):
+def inspect_body(engine,name,source_digest,limit,seed,custom_texts=None):
     import modal
     start=time.monotonic()
     modal.Volume.from_name("webline-voice-lab-private-v1").reload()
-    keys=keys_for(engine,name,source_digest,limit,seed)
-    _,settings,_=spec(engine,source_digest,limit,name)
+    keys=keys_for(engine,name,source_digest,limit,seed,custom_texts)
+    _,settings,_=spec(engine,source_digest,limit,name,custom_texts)
     missing=plan(RESULTS,keys,settings["rate"])
     return {"keys":keys,"missing":missing,"cpu_preflight_seconds":secs(start)}
 
@@ -252,11 +256,11 @@ def indic_gpu_body(name,source_digest,limit,seed,keys,model_dir,vocoder_dir):
     return generate_gpu("indicf5",name,source_digest,limit,seed,keys,model_dir,vocoder_dir,
                         modal.Volume.from_name("webline-voice-lab-private-v1"))
 
-def vox_gpu_body(name,source_digest,limit,seed,keys,model_dir):
+def vox_gpu_body(name,source_digest,limit,seed,keys,model_dir,custom_texts=None):
     import modal
     modal.Volume.from_name("webline-voxcpm2-cache-v1").reload()
     return generate_gpu("voxcpm2",name,source_digest,limit,seed,keys,model_dir,None,
-                        modal.Volume.from_name("webline-voice-lab-private-v1"))
+                        modal.Volume.from_name("webline-voice-lab-private-v1"),custom_texts)
 
 def run_plan(args,source_digest):
     import modal
@@ -268,7 +272,7 @@ def run_plan(args,source_digest):
                          min_containers=0,max_containers=1,scaledown_window=2,retries=0,
                          serialized=True)(inspect_body)
     with app.run():
-        return inspect.remote(args.engine,args.reference,source_digest,args.limit,args.seed)
+        return inspect.remote(args.engine,args.reference,source_digest,args.limit,args.seed,args.custom_texts)
 
 def run_gpu(args,source_digest,keys,report):
     import modal
@@ -315,7 +319,7 @@ def run_gpu(args,source_digest,keys,report):
     before=time.monotonic()
     with app.run():
         remote_start=time.monotonic()
-        result=gpu.remote(args.reference,source_digest,args.limit,args.seed,keys,model_dir)
+        result=gpu.remote(args.reference,source_digest,args.limit,args.seed,keys,model_dir,args.custom_texts)
         report["gpu_remote_wall_seconds"]=secs(remote_start)
     report["gpu_app_including_build_wall_seconds"]=secs(before)
     return result
@@ -325,10 +329,18 @@ def main():
     p.add_argument("--engine",choices=["indicf5","voxcpm2"],required=True)
     p.add_argument("--reference",required=True)
     p.add_argument("--limit",type=int,choices=[1,2,3],default=1)
+    p.add_argument("--script-blob")
     p.add_argument("--seed",type=int,default=42)
     p.add_argument("--plan-only",action="store_true")
     p.add_argument("--metrics",type=Path,required=True)
     args=p.parse_args()
+    args.custom_texts=None
+    if args.script_blob:
+        from voice_engine.lab_stage import get_opaque_blob
+        args.custom_texts=json.loads(get_opaque_blob(args.script_blob))
+        if not isinstance(args.custom_texts,list): p.error("Expected JSON list of spoken segments")
+        args.limit=len(args.custom_texts)
+        spec(args.engine,"",args.limit,args.reference,args.custom_texts)
     if not 0<=args.seed<2**31: p.error("Invalid seed")
     if os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("GITHUB_REF")!="refs/heads/voice-model-lab":
         p.error("Only the isolated branch may execute")

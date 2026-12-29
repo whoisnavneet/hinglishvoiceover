@@ -238,12 +238,41 @@ def export_comparison(pem,reference="oct10"):
             b"techwestnews-voice-lab-comparison-v1")
     return sealed,{"status":"sealed-private-comparison","quality":summary,"ciphertext_bytes":len(sealed)}
 
+def export_voice(pem,texts):
+    import modal
+    from cryptography.hazmat.primitives import hashes,serialization
+    from cryptography.hazmat.primitives.asymmetric import padding,rsa
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    from voice_engine.lab_benchmark import keys_for
+    from voice_engine.lab_cache import read_checkpoint
+    vol=modal.Volume.from_name(VOLUME)
+    vol.reload()
+    public=serialization.load_pem_public_key(pem)
+    if not isinstance(public,rsa.RSAPublicKey) or public.key_size!=3072:
+        raise ValueError("Expected ephemeral 3072-bit RSA public key")
+    keys=keys_for("voxcpm2","hq-raw","",len(texts),42,texts)
+    out=io.BytesIO()
+    summary=[]
+    with zipfile.ZipFile(out,"w",compression=zipfile.ZIP_DEFLATED) as package:
+        for i,key in enumerate(keys):
+            root=LAB/"results"
+            quality=read_checkpoint(root,key,48000)
+            if quality is None: raise ValueError("Missing or invalid checkpoint")
+            package.writestr(f"segment-{i:02d}.wav",(root/key/"audio.wav").read_bytes())
+            summary.append(quality)
+    data_key=AESGCM.generate_key(bit_length=256)
+    nonce=os.urandom(12)
+    wrapped=public.encrypt(data_key,padding.OAEP(mgf=padding.MGF1(algorithm=hashes.SHA256()),algorithm=hashes.SHA256(),label=None))
+    sealed=MAGIC+wrapped+nonce+AESGCM(data_key).encrypt(nonce,out.getvalue(),b"techwestnews-voice-lab-custom-v1")
+    return sealed,{"status":"sealed-private-voice","quality":summary,"ciphertext_bytes":len(sealed)}
+
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("action",choices=["key","stage","export","prepare-compare","export-compare"])
+    p.add_argument("action",choices=["key","stage","export","prepare-compare","export-compare","export-voice"])
     p.add_argument("--key-id")
     p.add_argument("--reference",choices=["oct10","hq-raw"],default="oct10")
     p.add_argument("--blob")
+    p.add_argument("--script-blob")
     p.add_argument("--metrics",type=Path,required=True)
     p.add_argument("--sealed-output",type=Path)
     args=p.parse_args()
@@ -289,10 +318,16 @@ def main():
     else:
         if not args.sealed_output: p.error("Encrypted output path required")
         pem=get_opaque_blob(args.blob)
-        fn=app.function(**opts)(export_comparison if args.action=="export-compare" else export_result)
-        with app.run():
-            if args.action=="export-compare": sealed,result=fn.remote(pem,args.reference)
-            else: sealed,result=fn.remote(pem)
+        if args.action=="export-voice":
+            texts=json.loads(get_opaque_blob(args.script_blob))
+            export_opts=dict(opts,image=image.add_local_python_source("voice_engine.lab_benchmark"))
+            fn=app.function(**export_opts)(export_voice)
+            with app.run(): sealed,result=fn.remote(pem,texts)
+        else:
+            fn=app.function(**opts)(export_comparison if args.action=="export-compare" else export_result)
+            with app.run():
+                if args.action=="export-compare": sealed,result=fn.remote(pem,args.reference)
+                else: sealed,result=fn.remote(pem)
         args.sealed_output.parent.mkdir(parents=True,exist_ok=True)
         args.sealed_output.write_bytes(sealed)
     args.metrics.write_text(json.dumps(result,indent=2))

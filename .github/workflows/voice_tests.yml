@@ -63,6 +63,7 @@ jobs:
             lab-vox-stage-*) [[ "$LAB_MODE" =~ ^lab-vox-stage-[0-9a-f]{32}-[0-9a-f]{40}$ ]] ;;
             lab-export-*) [[ "$LAB_MODE" =~ ^lab-export-[0-9a-f]{40}$ ]] ;;
             lab-compare-*) [[ "$LAB_MODE" =~ ^lab-compare-[0-9a-f]{40}$ ]] ;;
+            lab-voice-*) [[ "$LAB_MODE" =~ ^lab-voice-[0-9a-f]{40}-[0-9a-f]{40}$ ]] ;;
             lab-hq-*) [[ "$LAB_MODE" =~ ^lab-hq-[0-9a-f]{32}-[0-9a-f]{40}-[0-9a-f]{40}$ ]] ;;
             *) echo "Unknown lab mode"; exit 1 ;;
           esac
@@ -117,6 +118,12 @@ jobs:
           set -eu
           if [[ "$LAB_MODE" == lab-key ]]; then
             .lab-venv/bin/python -m voice_engine.lab_stage key --metrics "$RUNNER_TEMP/voice-lab-metrics/stage-key.json"
+            exit 0
+          fi
+          if [[ "$LAB_MODE" =~ ^lab-voice-([0-9a-f]{40})-([0-9a-f]{40})$ ]]; then
+            scriptblob="${BASH_REMATCH[1]}"; pubblob="${BASH_REMATCH[2]}"
+            python3 -m voice_engine.lab_measure "$RUNNER_TEMP/voice-lab-metrics/vox-voice.time" -- .lab-venv/bin/python -m voice_engine.lab_benchmark --engine voxcpm2 --reference hq-raw --script-blob "$scriptblob" --metrics "$RUNNER_TEMP/voice-lab-metrics/benchmark-voxcpm2.json"
+            .lab-venv/bin/python -m voice_engine.lab_stage export-voice --script-blob "$scriptblob" --blob "$pubblob" --metrics "$RUNNER_TEMP/voice-lab-metrics/voice-export.json" --sealed-output "$RUNNER_TEMP/voice-lab-export/voice-result.sealed"
             exit 0
           fi
           if [[ "$LAB_MODE" =~ ^lab-hq-([0-9a-f]{32})-([0-9a-f]{40})-([0-9a-f]{40})$ ]]; then
@@ -175,5 +182,13 @@ jobs:
         with:
           name: voice-lab-sealed-comparison-${{ github.run_id }}
           path: ${{ runner.temp }}/voice-lab-export/compare-result.sealed
+          retention-days: 1
+          if-no-files-found: error
+
+      - if: success() && startsWith(env.LAB_MODE, 'lab-voice-')
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-lab-sealed-voice-${{ github.run_id }}
+          path: ${{ runner.temp }}/voice-lab-export/voice-result.sealed
           retention-days: 1
           if-no-files-found: error
