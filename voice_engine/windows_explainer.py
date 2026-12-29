@@ -6,9 +6,9 @@ import json
 import os
 import re
 import shutil
-import subprocess
 import tempfile
 import wave
+from voice_engine.presenter_profile import master_merged
 
 def digest(path):
     with Path(path).open("rb") as f:
@@ -41,6 +41,7 @@ def main():
         tmp=Path(scratch)
         generate(parts,tmp)
         times=merge(parts,tmp,target/"audio.wav")
+    q=master_merged(target/"audio.wav")
     # Preserve exactly the original mastered narration. No new video or second
     # voice generation; segment timing aids the external Claude renderer.
     with wave.open(str(target/"audio.wav"),"rb") as f:
@@ -48,17 +49,13 @@ def main():
         duration=f.getnframes()/f.getframerate()
     if abs(times[-1][1]-duration)>1/24000: raise ValueError("Timing mismatch")
     if not 15<=duration<=90: raise ValueError("Unexpected explainer duration")
-    r=subprocess.run(["ffmpeg","-hide_banner","-i",str(target/"audio.wav"),"-af","loudnorm=I=-14:TP=-1.5:LRA=7:print_format=json","-f","null","-"],capture_output=True,text=True,check=True)
-    q=json.loads(r.stderr[r.stderr.rfind("{"):r.stderr.rfind("}")+1])
-    if float(q["input_tp"])>-0.5 or float(q["input_i"])<-27:
-        raise ValueError("Clipping or abnormally quiet audio")
     shutil.copy2(src/"script.txt",target/"script.txt")
     shutil.copy2(src/"sources.txt",target/"sources.txt")
     (target/"timing.json").write_text(json.dumps(times,separators=(",",":")))
     (target/"manifest.json").write_text(json.dumps({
         "edition":day,"kind":"windows","script_sha256":expected,"audio_sha256":digest(target/"audio.wav"),
         "sources_sha256":digest(target/"sources.txt"),"timing_sha256":digest(target/"timing.json"),
-        "duration_seconds":duration,"integrated_lufs":float(q["input_i"]),"true_peak_db":float(q["input_tp"]),
+        "duration_seconds":duration,**q,
         "format":"mono PCM16 24000 Hz","groups":len(parts)
     },indent=2))
 if __name__=="__main__":
