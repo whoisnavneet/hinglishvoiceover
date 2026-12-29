@@ -1,0 +1,1038 @@
+{
+  "model": "faster-whisper/large-v3",
+  "language": "hi",
+  "segments": [
+    {
+      "segment": 0,
+      "expected": "आईफोन इस्तेमाल करते हैं? सिक्योरिटी अलर्ट ज़रूर जानिए, साथ में आधार, गगनयान और भारत की टेक खबरें।",
+      "recognized": "आईफोन इस्तेमाल करते हैं सिक्योरिटी अलर्ट जरूर जानिये साथ में आधार, गगनियान और भारत की टेक खबरिन",
+      "words": [
+        {
+          "word": "आईफोन",
+          "start": 0.0,
+          "end": 0.36,
+          "probability": 0.8783
+        },
+        {
+          "word": "इस्तेमाल",
+          "start": 0.36,
+          "end": 0.74,
+          "probability": 0.9589
+        },
+        {
+          "word": "करते",
+          "start": 0.74,
+          "end": 1.02,
+          "probability": 0.9989
+        },
+        {
+          "word": "हैं",
+          "start": 1.02,
+          "end": 1.24,
+          "probability": 0.9917
+        },
+        {
+          "word": "सिक्योरिटी",
+          "start": 1.24,
+          "end": 2.04,
+          "probability": 0.9295
+        },
+        {
+          "word": "अलर्ट",
+          "start": 2.04,
+          "end": 2.36,
+          "probability": 0.9259
+        },
+        {
+          "word": "जरूर",
+          "start": 2.36,
+          "end": 2.58,
+          "probability": 0.9868
+        },
+        {
+          "word": "जानिये",
+          "start": 2.58,
+          "end": 2.94,
+          "probability": 0.9367
+        },
+        {
+          "word": "साथ",
+          "start": 2.94,
+          "end": 3.62,
+          "probability": 0.9819
+        },
+        {
+          "word": "में",
+          "start": 3.62,
+          "end": 3.78,
+          "probability": 0.9913
+        },
+        {
+          "word": "आधार,",
+          "start": 3.78,
+          "end": 4.14,
+          "probability": 0.9963
+        },
+        {
+          "word": "गगनियान",
+          "start": 4.16,
+          "end": 4.96,
+          "probability": 0.9333
+        },
+        {
+          "word": "और",
+          "start": 4.96,
+          "end": 5.1,
+          "probability": 0.9948
+        },
+        {
+          "word": "भारत",
+          "start": 5.1,
+          "end": 5.34,
+          "probability": 0.9966
+        },
+        {
+          "word": "की",
+          "start": 5.34,
+          "end": 5.52,
+          "probability": 0.9979
+        },
+        {
+          "word": "टेक",
+          "start": 5.52,
+          "end": 5.66,
+          "probability": 0.9933
+        },
+        {
+          "word": "खबरिन",
+          "start": 5.66,
+          "end": 6.0,
+          "probability": 0.9187
+        }
+      ],
+      "mean_logprob": [
+        -0.09246720001101494,
+        -0.09246720001101494,
+        -0.09246720001101494
+      ]
+    },
+    {
+      "segment": 1,
+      "expected": "सर्ट इन ने ऐपल डिवाइस के लिए चेतावनी जारी की है। एक खामी का इस्तेमाल हमलावर कर रहे हैं, इसलिए डिवाइस का नवीनतम अपडेट लगाइए।",
+      "recognized": "सर्ट, इनने एपल डिवाइस के लिए चेतावनी जारी की है, एक खामी का इस्तेमाल हमलावर कर रहे हैं, इसलिए डिवाइस का नवीनतम अपडेट लगाई",
+      "words": [
+        {
+          "word": "सर्ट,",
+          "start": 6.3,
+          "end": 6.78,
+          "probability": 0.9223
+        },
+        {
+          "word": "इनने",
+          "start": 6.8,
+          "end": 7.3,
+          "probability": 0.9814
+        },
+        {
+          "word": "एपल",
+          "start": 7.3,
+          "end": 7.6,
+          "probability": 0.8886
+        },
+        {
+          "word": "डिवाइस",
+          "start": 7.6,
+          "end": 7.9,
+          "probability": 0.9698
+        },
+        {
+          "word": "के",
+          "start": 7.9,
+          "end": 8.1,
+          "probability": 0.9994
+        },
+        {
+          "word": "लिए",
+          "start": 8.1,
+          "end": 8.22,
+          "probability": 0.9996
+        },
+        {
+          "word": "चेतावनी",
+          "start": 8.22,
+          "end": 8.72,
+          "probability": 0.944
+        },
+        {
+          "word": "जारी",
+          "start": 8.72,
+          "end": 9.0,
+          "probability": 0.9987
+        },
+        {
+          "word": "की",
+          "start": 9.0,
+          "end": 9.18,
+          "probability": 0.9977
+        },
+        {
+          "word": "है,",
+          "start": 9.18,
+          "end": 9.34,
+          "probability": 0.9997
+        },
+        {
+          "word": "एक",
+          "start": 9.56,
+          "end": 9.8,
+          "probability": 0.9991
+        },
+        {
+          "word": "खामी",
+          "start": 9.8,
+          "end": 10.08,
+          "probability": 0.9982
+        },
+        {
+          "word": "का",
+          "start": 10.08,
+          "end": 10.3,
+          "probability": 0.9992
+        },
+        {
+          "word": "इस्तेमाल",
+          "start": 10.3,
+          "end": 10.78,
+          "probability": 0.9644
+        },
+        {
+          "word": "हमलावर",
+          "start": 10.78,
+          "end": 11.26,
+          "probability": 0.9984
+        },
+        {
+          "word": "कर",
+          "start": 11.26,
+          "end": 11.64,
+          "probability": 0.9997
+        },
+        {
+          "word": "रहे",
+          "start": 11.64,
+          "end": 11.84,
+          "probability": 0.999
+        },
+        {
+          "word": "हैं,",
+          "start": 11.84,
+          "end": 12.04,
+          "probability": 0.9834
+        },
+        {
+          "word": "इसलिए",
+          "start": 12.04,
+          "end": 12.7,
+          "probability": 0.998
+        },
+        {
+          "word": "डिवाइस",
+          "start": 12.7,
+          "end": 13.06,
+          "probability": 0.9992
+        },
+        {
+          "word": "का",
+          "start": 13.06,
+          "end": 13.24,
+          "probability": 0.9998
+        },
+        {
+          "word": "नवीनतम",
+          "start": 13.24,
+          "end": 13.74,
+          "probability": 0.9407
+        },
+        {
+          "word": "अपडेट",
+          "start": 13.74,
+          "end": 14.18,
+          "probability": 0.9974
+        },
+        {
+          "word": "लगाई",
+          "start": 14.18,
+          "end": 14.46,
+          "probability": 0.9982
+        }
+      ],
+      "mean_logprob": [
+        -0.0410527577341506
+      ]
+    },
+    {
+      "segment": 2,
+      "expected": "यू आई डी ए आई के मुताबिक आधार ऐप के डाउनलोड्स दस करोड़ से ज़्यादा हैं। इसमें मोबाइल नंबर या पता बदलने और बायोमेट्रिक्स लॉक करने जैसी सुविधाएँ मिलती हैं।",
+      "recognized": "UID AI के मुताबिक आधार एप के डाउनलोड्स 10 करोड से ज़्यादा है इसमें मॉबाईल नंबर या पता बदलने और बायोमेट्रिक्स लॉग करने जैसी सुविधाएं मिलती है",
+      "words": [
+        {
+          "word": "UID",
+          "start": 14.8,
+          "end": 15.24,
+          "probability": 0.8788
+        },
+        {
+          "word": "AI",
+          "start": 15.24,
+          "end": 15.96,
+          "probability": 0.2606
+        },
+        {
+          "word": "के",
+          "start": 15.96,
+          "end": 16.48,
+          "probability": 0.996
+        },
+        {
+          "word": "मुताबिक",
+          "start": 16.48,
+          "end": 16.9,
+          "probability": 0.9607
+        },
+        {
+          "word": "आधार",
+          "start": 16.9,
+          "end": 17.34,
+          "probability": 0.9777
+        },
+        {
+          "word": "एप",
+          "start": 17.34,
+          "end": 17.86,
+          "probability": 0.8174
+        },
+        {
+          "word": "के",
+          "start": 17.86,
+          "end": 18.1,
+          "probability": 0.9884
+        },
+        {
+          "word": "डाउनलोड्स",
+          "start": 18.1,
+          "end": 18.72,
+          "probability": 0.9635
+        },
+        {
+          "word": "10",
+          "start": 18.72,
+          "end": 19.16,
+          "probability": 0.739
+        },
+        {
+          "word": "करोड",
+          "start": 19.16,
+          "end": 19.58,
+          "probability": 0.989
+        },
+        {
+          "word": "से",
+          "start": 19.58,
+          "end": 19.68,
+          "probability": 0.9684
+        },
+        {
+          "word": "ज़्यादा",
+          "start": 19.68,
+          "end": 19.94,
+          "probability": 0.9424
+        },
+        {
+          "word": "है",
+          "start": 19.94,
+          "end": 20.1,
+          "probability": 0.9997
+        },
+        {
+          "word": "इसमें",
+          "start": 20.1,
+          "end": 20.8,
+          "probability": 0.8896
+        },
+        {
+          "word": "मॉबाईल",
+          "start": 20.8,
+          "end": 21.58,
+          "probability": 0.895
+        },
+        {
+          "word": "नंबर",
+          "start": 21.58,
+          "end": 21.98,
+          "probability": 0.9579
+        },
+        {
+          "word": "या",
+          "start": 21.98,
+          "end": 22.16,
+          "probability": 0.9982
+        },
+        {
+          "word": "पता",
+          "start": 22.16,
+          "end": 22.42,
+          "probability": 0.9997
+        },
+        {
+          "word": "बदलने",
+          "start": 22.42,
+          "end": 22.84,
+          "probability": 0.997
+        },
+        {
+          "word": "और",
+          "start": 22.84,
+          "end": 23.24,
+          "probability": 0.9996
+        },
+        {
+          "word": "बायोमेट्रिक्स",
+          "start": 23.24,
+          "end": 23.78,
+          "probability": 0.9564
+        },
+        {
+          "word": "लॉग",
+          "start": 23.78,
+          "end": 24.02,
+          "probability": 0.9227
+        },
+        {
+          "word": "करने",
+          "start": 24.02,
+          "end": 24.26,
+          "probability": 0.9925
+        },
+        {
+          "word": "जैसी",
+          "start": 24.26,
+          "end": 24.5,
+          "probability": 0.9857
+        },
+        {
+          "word": "सुविधाएं",
+          "start": 24.5,
+          "end": 24.96,
+          "probability": 0.93
+        },
+        {
+          "word": "मिलती",
+          "start": 24.96,
+          "end": 25.18,
+          "probability": 0.9984
+        },
+        {
+          "word": "है",
+          "start": 25.18,
+          "end": 25.36,
+          "probability": 0.9998
+        }
+      ],
+      "mean_logprob": [
+        -0.07379309023420016,
+        -0.07379309023420016
+      ]
+    },
+    {
+      "segment": 3,
+      "expected": "इसरो के गगनयान मिशन का ऑर्बिटल मॉड्यूल पर्यावरण परीक्षणों में सफल रहा। बाकी परीक्षणों के बाद जनवरी में इसे श्रीहरिकोटा भेजने की तैयारी है।",
+      "recognized": "इस्रो के गगन्यान मिशन का ओर्बिटल मॉड्यूल पर्यावरण परिक्षनों में सफल रहा बाकी परिक्षनों के बाद जन्वरी में इसे स्रीरिकोटा भेजने की तयारी है",
+      "words": [
+        {
+          "word": "इस्रो",
+          "start": 25.64,
+          "end": 25.92,
+          "probability": 0.8441
+        },
+        {
+          "word": "के",
+          "start": 25.92,
+          "end": 26.18,
+          "probability": 0.9892
+        },
+        {
+          "word": "गगन्यान",
+          "start": 26.18,
+          "end": 26.72,
+          "probability": 0.9612
+        },
+        {
+          "word": "मिशन",
+          "start": 26.72,
+          "end": 27.04,
+          "probability": 0.9937
+        },
+        {
+          "word": "का",
+          "start": 27.04,
+          "end": 27.38,
+          "probability": 0.998
+        },
+        {
+          "word": "ओर्बिटल",
+          "start": 27.38,
+          "end": 28.42,
+          "probability": 0.9379
+        },
+        {
+          "word": "मॉड्यूल",
+          "start": 28.42,
+          "end": 29.2,
+          "probability": 0.9195
+        },
+        {
+          "word": "पर्यावरण",
+          "start": 29.2,
+          "end": 29.82,
+          "probability": 0.9135
+        },
+        {
+          "word": "परिक्षनों",
+          "start": 29.82,
+          "end": 30.32,
+          "probability": 0.9552
+        },
+        {
+          "word": "में",
+          "start": 30.32,
+          "end": 30.5,
+          "probability": 0.9993
+        },
+        {
+          "word": "सफल",
+          "start": 30.5,
+          "end": 31.32,
+          "probability": 0.9981
+        },
+        {
+          "word": "रहा",
+          "start": 31.32,
+          "end": 31.52,
+          "probability": 0.9989
+        },
+        {
+          "word": "बाकी",
+          "start": 31.52,
+          "end": 32.2,
+          "probability": 0.8863
+        },
+        {
+          "word": "परिक्षनों",
+          "start": 32.2,
+          "end": 32.76,
+          "probability": 0.9983
+        },
+        {
+          "word": "के",
+          "start": 32.76,
+          "end": 32.9,
+          "probability": 0.9994
+        },
+        {
+          "word": "बाद",
+          "start": 32.9,
+          "end": 33.08,
+          "probability": 0.998
+        },
+        {
+          "word": "जन्वरी",
+          "start": 33.08,
+          "end": 33.5,
+          "probability": 0.9698
+        },
+        {
+          "word": "में",
+          "start": 33.5,
+          "end": 33.78,
+          "probability": 0.9996
+        },
+        {
+          "word": "इसे",
+          "start": 33.78,
+          "end": 34.22,
+          "probability": 0.9982
+        },
+        {
+          "word": "स्रीरिकोटा",
+          "start": 34.22,
+          "end": 34.74,
+          "probability": 0.9397
+        },
+        {
+          "word": "भेजने",
+          "start": 34.74,
+          "end": 35.16,
+          "probability": 0.9991
+        },
+        {
+          "word": "की",
+          "start": 35.16,
+          "end": 35.32,
+          "probability": 0.9992
+        },
+        {
+          "word": "तयारी",
+          "start": 35.32,
+          "end": 35.68,
+          "probability": 0.9495
+        },
+        {
+          "word": "है",
+          "start": 35.68,
+          "end": 35.86,
+          "probability": 0.9994
+        }
+      ],
+      "mean_logprob": [
+        -0.059822831428735644,
+        -0.059822831428735644
+      ]
+    },
+    {
+      "segment": 4,
+      "expected": "तेजस नेटवर्क्स भारतनेट के लिए बीस हज़ार से ज़्यादा राउटर्स सप्लाई करेगा। राजस्थान, हरियाणा और असम में इससे ग्रामीण ब्रॉडबैंड के विस्तार में मदद मिलेगी।",
+      "recognized": "तेजस नेटवर्क्स भारत नेट के लिए 20,000 से ज्यादा राउटर सप्लाई करेगा। राजस्थान, हरियाना और असम में इससे ग्रामीन ब्राउटबैंड के विस्तार में मदद मिलेगी।",
+      "words": [
+        {
+          "word": "तेजस",
+          "start": 36.08,
+          "end": 36.5,
+          "probability": 0.941
+        },
+        {
+          "word": "नेटवर्क्स",
+          "start": 36.5,
+          "end": 37.14,
+          "probability": 0.9414
+        },
+        {
+          "word": "भारत",
+          "start": 37.14,
+          "end": 37.78,
+          "probability": 0.9825
+        },
+        {
+          "word": "नेट",
+          "start": 37.78,
+          "end": 37.98,
+          "probability": 0.8818
+        },
+        {
+          "word": "के",
+          "start": 37.98,
+          "end": 38.14,
+          "probability": 0.9978
+        },
+        {
+          "word": "लिए",
+          "start": 38.14,
+          "end": 38.24,
+          "probability": 0.9995
+        },
+        {
+          "word": "20",
+          "start": 38.24,
+          "end": 38.9,
+          "probability": 0.8272
+        },
+        {
+          "word": ",000",
+          "start": 38.9,
+          "end": 39.34,
+          "probability": 0.9835
+        },
+        {
+          "word": "से",
+          "start": 39.34,
+          "end": 39.62,
+          "probability": 0.9961
+        },
+        {
+          "word": "ज्यादा",
+          "start": 39.62,
+          "end": 40.22,
+          "probability": 0.9523
+        },
+        {
+          "word": "राउटर",
+          "start": 40.22,
+          "end": 40.44,
+          "probability": 0.9834
+        },
+        {
+          "word": "सप्लाई",
+          "start": 40.44,
+          "end": 40.96,
+          "probability": 0.9592
+        },
+        {
+          "word": "करेगा।",
+          "start": 40.96,
+          "end": 41.56,
+          "probability": 0.9102
+        },
+        {
+          "word": "राजस्थान,",
+          "start": 41.56,
+          "end": 42.26,
+          "probability": 0.992
+        },
+        {
+          "word": "हरियाना",
+          "start": 42.28,
+          "end": 43.04,
+          "probability": 0.949
+        },
+        {
+          "word": "और",
+          "start": 43.04,
+          "end": 43.3,
+          "probability": 0.9908
+        },
+        {
+          "word": "असम",
+          "start": 43.3,
+          "end": 43.54,
+          "probability": 0.9631
+        },
+        {
+          "word": "में",
+          "start": 43.54,
+          "end": 43.84,
+          "probability": 0.9922
+        },
+        {
+          "word": "इससे",
+          "start": 43.84,
+          "end": 44.64,
+          "probability": 0.9363
+        },
+        {
+          "word": "ग्रामीन",
+          "start": 44.64,
+          "end": 45.56,
+          "probability": 0.9626
+        },
+        {
+          "word": "ब्राउटबैंड",
+          "start": 45.56,
+          "end": 46.04,
+          "probability": 0.886
+        },
+        {
+          "word": "के",
+          "start": 46.04,
+          "end": 46.16,
+          "probability": 0.9994
+        },
+        {
+          "word": "विस्तार",
+          "start": 46.16,
+          "end": 46.44,
+          "probability": 0.9844
+        },
+        {
+          "word": "में",
+          "start": 46.44,
+          "end": 46.66,
+          "probability": 0.9996
+        },
+        {
+          "word": "मदद",
+          "start": 46.66,
+          "end": 46.9,
+          "probability": 0.9984
+        },
+        {
+          "word": "मिलेगी।",
+          "start": 46.9,
+          "end": 47.32,
+          "probability": 0.999
+        }
+      ],
+      "mean_logprob": [
+        -0.06791418383580557,
+        -0.06791418383580557
+      ]
+    },
+    {
+      "segment": 5,
+      "expected": "एल एंड टी की व्योमा ए आई ने एनविडिया की साझेदारी में ए आई कंप्यूट प्लैटफॉर्म पेश किया है। भारत में ए आई फैक्ट्री बनाने की योजना है, यह अभी चालू नहीं है।",
+      "recognized": "L&T की VUMA, AI ने NVIDIA की साज़ेदारी में AI Compute Platform पेश किया है भारत में AI Factory बनाने की योजना है या भी चालू नहीं है",
+      "words": [
+        {
+          "word": "L",
+          "start": 47.425,
+          "end": 47.625,
+          "probability": 0.8053
+        },
+        {
+          "word": "&T",
+          "start": 47.625,
+          "end": 48.145,
+          "probability": 0.8938
+        },
+        {
+          "word": "की",
+          "start": 48.145,
+          "end": 48.385,
+          "probability": 0.9977
+        },
+        {
+          "word": "VUMA,",
+          "start": 48.385,
+          "end": 48.665,
+          "probability": 0.6828
+        },
+        {
+          "word": "AI",
+          "start": 48.805,
+          "end": 49.425,
+          "probability": 0.9929
+        },
+        {
+          "word": "ने",
+          "start": 49.425,
+          "end": 49.985,
+          "probability": 0.9993
+        },
+        {
+          "word": "NVIDIA",
+          "start": 49.985,
+          "end": 50.605,
+          "probability": 0.8634
+        },
+        {
+          "word": "की",
+          "start": 50.605,
+          "end": 50.885,
+          "probability": 0.9999
+        },
+        {
+          "word": "साज़ेदारी",
+          "start": 50.885,
+          "end": 51.385,
+          "probability": 0.903
+        },
+        {
+          "word": "में",
+          "start": 51.385,
+          "end": 51.665,
+          "probability": 0.9998
+        },
+        {
+          "word": "AI",
+          "start": 51.665,
+          "end": 52.185,
+          "probability": 0.9937
+        },
+        {
+          "word": "Compute",
+          "start": 52.185,
+          "end": 52.705,
+          "probability": 0.8821
+        },
+        {
+          "word": "Platform",
+          "start": 52.705,
+          "end": 52.965,
+          "probability": 0.844
+        },
+        {
+          "word": "पेश",
+          "start": 52.965,
+          "end": 53.385,
+          "probability": 0.9832
+        },
+        {
+          "word": "किया",
+          "start": 53.385,
+          "end": 53.605,
+          "probability": 0.9982
+        },
+        {
+          "word": "है",
+          "start": 53.605,
+          "end": 53.765,
+          "probability": 0.9997
+        },
+        {
+          "word": "भारत",
+          "start": 53.765,
+          "end": 54.505,
+          "probability": 0.8921
+        },
+        {
+          "word": "में",
+          "start": 54.505,
+          "end": 54.805,
+          "probability": 0.9998
+        },
+        {
+          "word": "AI",
+          "start": 54.805,
+          "end": 55.205,
+          "probability": 0.9963
+        },
+        {
+          "word": "Factory",
+          "start": 55.205,
+          "end": 55.585,
+          "probability": 0.8609
+        },
+        {
+          "word": "बनाने",
+          "start": 55.585,
+          "end": 56.065,
+          "probability": 0.9995
+        },
+        {
+          "word": "की",
+          "start": 56.065,
+          "end": 56.205,
+          "probability": 0.9993
+        },
+        {
+          "word": "योजना",
+          "start": 56.205,
+          "end": 56.465,
+          "probability": 0.9663
+        },
+        {
+          "word": "है",
+          "start": 56.465,
+          "end": 56.625,
+          "probability": 0.9598
+        },
+        {
+          "word": "या",
+          "start": 56.625,
+          "end": 57.065,
+          "probability": 0.8158
+        },
+        {
+          "word": "भी",
+          "start": 57.065,
+          "end": 57.205,
+          "probability": 0.9663
+        },
+        {
+          "word": "चालू",
+          "start": 57.205,
+          "end": 57.565,
+          "probability": 0.9911
+        },
+        {
+          "word": "नहीं",
+          "start": 57.565,
+          "end": 57.725,
+          "probability": 0.9993
+        },
+        {
+          "word": "है",
+          "start": 57.725,
+          "end": 57.845,
+          "probability": 0.9997
+        }
+      ],
+      "mean_logprob": [
+        -0.06777307481476755,
+        -0.06777307481476755
+      ]
+    },
+    {
+      "segment": 6,
+      "expected": "ऐसी ही टेक खबरों के लिए टेकवेस्टन्यूज़ को फॉलो करें। धन्यवाद!",
+      "recognized": "ऐसी टेक खबरों के लिए टेक वेस्ट यूज को फॉलो करें धन्यवाद",
+      "words": [
+        {
+          "word": "ऐसी",
+          "start": 58.045,
+          "end": 58.345,
+          "probability": 0.9508
+        },
+        {
+          "word": "टेक",
+          "start": 58.345,
+          "end": 58.585,
+          "probability": 0.8914
+        },
+        {
+          "word": "खबरों",
+          "start": 58.585,
+          "end": 58.945,
+          "probability": 0.9858
+        },
+        {
+          "word": "के",
+          "start": 58.945,
+          "end": 59.085,
+          "probability": 0.9993
+        },
+        {
+          "word": "लिए",
+          "start": 59.085,
+          "end": 59.205,
+          "probability": 0.9994
+        },
+        {
+          "word": "टेक",
+          "start": 59.205,
+          "end": 59.385,
+          "probability": 0.9236
+        },
+        {
+          "word": "वेस्ट",
+          "start": 59.385,
+          "end": 59.605,
+          "probability": 0.9306
+        },
+        {
+          "word": "यूज",
+          "start": 59.605,
+          "end": 59.725,
+          "probability": 0.904
+        },
+        {
+          "word": "को",
+          "start": 59.725,
+          "end": 59.865,
+          "probability": 0.9407
+        },
+        {
+          "word": "फॉलो",
+          "start": 59.865,
+          "end": 60.065,
+          "probability": 0.941
+        },
+        {
+          "word": "करें",
+          "start": 60.065,
+          "end": 60.365,
+          "probability": 0.9815
+        },
+        {
+          "word": "धन्यवाद",
+          "start": 60.365,
+          "end": 61.125,
+          "probability": 0.9746
+        }
+      ],
+      "mean_logprob": [
+        -0.07479510806275136,
+        -0.07479510806275136
+      ]
+    }
+  ],
+  "note": "Independent ASR diagnostic, not approved timing data"
+}
