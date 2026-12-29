@@ -50,7 +50,7 @@ jobs:
       group: isolated-voice-model-lab
       cancel-in-progress: false
     env:
-      LAB_MODE: ${{ github.event_name == 'push' && (github.event.head_commit.message == 'Verify VoxCPM2 production cache-only' && 'lab-prod-preflight-db4855ddcf397e7563e1a4a7cbf0f7aebfbe2d66' || 'lab-cpu') || inputs.job_id }}
+      LAB_MODE: ${{ github.event_name == 'push' && 'lab-cpu' || inputs.job_id }}
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - name: Start measurement and validate explicit lab mode
