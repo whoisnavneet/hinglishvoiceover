@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       job_id:
-        description: 'Studio session ID (main); lab-cpu, lab-vox-oct10-plan, lab-vox-oct10, lab-vox-oct10-full, lab-indic-oct10, lab-key, lab-vox-stage-KEYID-BLOB, lab-export-BLOB, lab-compare-BLOB, lab-hq-KEYID-BLOB-PUB on voice-model-lab'
+        description: 'Studio session ID (main); lab-cpu, lab-vox-oct10-plan, lab-vox-oct10, lab-vox-oct10-full, lab-indic-oct10, lab-key, lab-vox-stage-KEYID-BLOB, lab-export-BLOB, lab-compare-BLOB, lab-hq-KEYID-BLOB-PUB, lab-prod-preflight-SCRIPT on voice-model-lab'
         required: true
         type: string
   push:
