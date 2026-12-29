@@ -91,7 +91,8 @@ class VoiceSpeedTests(unittest.TestCase):
         engine.MODEL_REVISION = 'xyz'
         parts = [{'spoken':str(i)} for i in range(7)]
         engine.synthesize.remote.return_value = ([bytes([i]) for i in range(7)], {}, 'ref')
-        def finish(src,dst):
+        def finish(src,dst,*,energetic=False):
+            self.assertTrue(energetic)
             with src.open('rb') as f:
                 dst.write_bytes(f.read())
         creds = dict(MODAL_TOKEN_ID='x',MODAL_TOKEN_SECRET='x',HF_TOKEN='x')
@@ -101,8 +102,18 @@ class VoiceSpeedTests(unittest.TestCase):
               patch.object(Path,'read_bytes',return_value=b'ref')):
             reel.generate(parts, self.path)
         engine.synthesize.remote.assert_called_once()
+        self.assertEqual(engine.synthesize.remote.call_args.args[-1], 1.15)
         self.assertEqual(engine.synthesize.remote.call_args.args[0],[str(i) for i in range(7)])
         self.assertEqual([(self.path/f'{i}-final.wav').read_bytes() for i in range(7)],[bytes([i]) for i in range(7)])
+
+    def test_presenter_loudness_gate_legacy_and_future(self):
+        from voice_engine.presenter_profile import loudness_ok, TARGET_LUFS
+        self.assertEqual(TARGET_LUFS, -12.5)
+        self.assertTrue(loudness_ok(-12.8,-1.4))
+        self.assertTrue(loudness_ok(-14.0,-1.5,-14.0))
+        self.assertFalse(loudness_ok(-14.0,-1.5))
+        self.assertFalse(loudness_ok(-12.5,-0.3))
+        self.assertFalse(loudness_ok(float('nan'),-1.5))
 
 
 if __name__=='__main__':
