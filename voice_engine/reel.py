@@ -11,6 +11,7 @@ import tempfile
 import wave
 
 from voice_engine.hindi import hindi_date, hindi_text
+from voice_engine.presenter_profile import SPEED
 
 FILES = ('script.txt', 'sources.txt', 'audio.wav', 'captions.srt', 'reel.mp4')
 
@@ -50,7 +51,7 @@ def generate(parts, tmp, *, seed=42):
     with engine.app.run():
         models = engine.prepare_models.remote(revision, os.environ['HF_TOKEN'])
         clips, metrics, _ = engine.synthesize.remote(
-            [p['spoken'] for p in parts], reference, '', revision, *models, 1.08,
+            [p['spoken'] for p in parts], reference, '', revision, *models, SPEED,
             cache_personal=True, seed=seed)
     print('Voice timing:', json.dumps(metrics))
     if len(clips) != len(parts):
@@ -59,7 +60,7 @@ def generate(parts, tmp, *, seed=42):
     def master(i):
         src = tmp / f'{i}.wav'
         src.write_bytes(clips[i])
-        finish(src, tmp / f'{i}-final.wav')
+        finish(src, tmp / f'{i}-final.wav', energetic=True)
 
     # Only CPU work remains. Preserve the original index for captions and merging.
     with ThreadPoolExecutor(max_workers=min(3, os.cpu_count() or 1)) as pool:
