@@ -1,9 +1,0 @@
-{
-  "edition": "2026-12-29",
-  "audio_sha256": "466db3be46d10896dddc3e1cc25562e006aed6e3685894df69b5a0e14b2fa79a",
-  "script_sha256": "770da72bf03297db5dbaa0bbe83ca31b0efcbbc906ef2198b34880344651f397",
-  "timings_sha256": "0b2ca50639c597d66f22ba74f99a36fa83a54a414c9c27043c1ef1f757dc03dc",
-  "alignment_method": "MMS_FA_CTC",
-  "render_owner": "external",
-  "status": "ready"
-}

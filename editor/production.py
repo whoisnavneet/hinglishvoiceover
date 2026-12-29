@@ -7,12 +7,17 @@ from voice_engine.morning_audio import read
 from voice_engine.reel import generate, merge
 from editor.quality import speech_issues, preview_check, final_check
 from editor.gpu_retry_policy import GpuPolicy
+from editor.edition_storage import edition_paths, archive_ready, write_canonical
 from voice_engine.audio_recovery import pcm_fingerprint,new_seed,changed_segments
 from voice_engine.hindi_ctc import ALIGNMENT_VERSION
 
 DAY=os.environ["EDITION"]
 assert dt.date.fromisoformat(DAY).isoformat()==DAY
-D=Path("news")/DAY
+N,D=edition_paths(DAY)
+# A completed archive without active input is not a new production request.
+if archive_ready(N) and not (D/"narration.json").is_file():
+    print("Canonical archive already complete; nothing to regenerate.")
+    sys.exit(0)
 P=D/"production"
 S=P/"state.json"
 P.mkdir(parents=True,exist_ok=True)
@@ -28,7 +33,11 @@ def checkpoint(stage=None,**extra):
     if stage: state["stage"]=stage
     state.update(extra); state["updated_at"]=dt.datetime.now(dt.timezone.utc).isoformat()
     save_json(S,state)
-    run("git","add","--",D)
+    if stage=="external_render_ready":
+        write_canonical(N,P)
+    paths=[D]
+    if N != D and N.exists(): paths.append(N)
+    run("git","add","--",*paths)
     if subprocess.run(["git","diff","--cached","--quiet"]).returncode:
         run("git","commit","-m",f"TechWestNews {DAY}: {state['stage']}")
         run("git","pull","--rebase","origin","main")
@@ -172,7 +181,7 @@ def controller():
     revision()
     if not all((D/n).is_file() for n in ["narration.json","voice_script.txt","sources.txt","caption.txt","media/manifest.json"]):
         return wait("research_required","Today's verified news, dual-track scripts or media manifest are missing. Research handoff required.")
-    parts=read(DAY)
+    parts=read(DAY,D)
     # Bind all checkpoints to scripts; a changed edition must be reviewed,
     # not silently combined with a previous recording.
     script_sha=sha(D/"narration.json")

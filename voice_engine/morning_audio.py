@@ -4,8 +4,8 @@ from pathlib import Path
 from voice_engine.reel import generate, merge
 from voice_engine.hindi import hindi_text
 
-def read(day):
-    src=Path("news")/day
+def read(day, src=None):
+    src=Path(src) if src is not None else Path("news")/day
     data=json.loads((src/"narration.json").read_text())
     parts=data["segments"]
     assert len(parts)==7

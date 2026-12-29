@@ -25,6 +25,10 @@ on:
       - 'news/*/production-input.json'
       - 'news/*/audio-review.json'
       - 'news/*/revision-input.json'
+      - 'production-state/*/narration.json'
+      - 'production-state/*/production-input.json'
+      - 'production-state/*/audio-review.json'
+      - 'production-state/*/revision-input.json'
 permissions:
   contents: write
   actions: read
@@ -53,14 +57,20 @@ jobs:
           day=$(TZ=Asia/Kolkata date +%F)
           if [[ "$EVENT" == workflow_dispatch && -n "$REQUESTED" ]]; then day="$REQUESTED"; fi
           if [[ "$EVENT" == push ]]; then
-            changed=$(git diff --name-only "$BEFORE" "$AFTER" | sed -nE 's@^news/([0-9]{4}-[0-9]{2}-[0-9]{2})/(narration|production-input|audio-review|revision-input)\.json$@\1@p' | sort -u)
+            changed=$(git diff --name-only "$BEFORE" "$AFTER" | sed -nE 's@^(news|production-state)/([0-9]{4}-[0-9]{2}-[0-9]{2})/(narration|production-input|audio-review|revision-input)\.json$@\2@p' | sort -u)
             if [[ -n "$changed" ]]; then day="$changed"; fi
           fi
           [[ "$day" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
           echo "EDITION=$day" >> "$GITHUB_ENV"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [[ "$EVENT" == schedule && "$(TZ=Asia/Kolkata date +%H%M)" > 1230 ]]; then
+          # A canonical archive with no active input is already complete.
+          # Never trigger GPU from a workflow-only edit to a published edition.
+          active="production-state/$day"
+          if [[ ! -d "$active" && -f "news/$day/narration.json" ]]; then active="news/$day"; fi
+          if [[ -s "news/$day/script.txt" && -s "news/$day/sources.txt" && -s "news/$day/audio.wav" && ! -f "$active/narration.json" ]]; then
+            echo "SKIP=true" >> "$GITHUB_ENV"
+          elif [[ "$EVENT" == schedule && "$(TZ=Asia/Kolkata date +%H%M)" > 1230 ]]; then
             echo "SKIP=true" >> "$GITHUB_ENV"
           elif [[ -f "news/$day/telegram-receipt.json" && -z "$DECISION" && "$EVENT" == schedule ]]; then
             echo "SKIP=true" >> "$GITHUB_ENV"
@@ -72,6 +82,7 @@ jobs:
       - if: env.SKIP != 'true'
         name: Verify GPU retry policy
         run: |
+          python -m unittest discover -s tests -p test_edition_storage.py
           python -m unittest discover -s tests -p test_gpu_retry_policy.py
           python -m unittest discover -s tests -p test_audio_recovery.py
           python -m unittest discover -s tests -p test_cinematic_storyboard.py
@@ -102,7 +113,8 @@ jobs:
         name: Export validated external rendering inputs
         run: |
           set -euo pipefail
-          base="news/$EDITION"
+          base="production-state/$EDITION"
+          if [[ ! -d "$base" && -f "news/$EDITION/narration.json" ]]; then base="news/$EDITION"; fi
           if [[ ! -f "$base/production/render-handoff.json" ]]; then exit 0; fi
           mkdir -p "$RUNNER_TEMP/techwestnews-handoff/production" "$RUNNER_TEMP/techwestnews-handoff/media" "$RUNNER_TEMP/techwestnews-handoff/assets/logo" "$RUNNER_TEMP/techwestnews-handoff/editor"
           for file in audio.wav timings.json captions.srt audio-qc.json alignment-diagnostics.json independent-asr.json segments.json narration.json script.txt voice_script.txt sources.txt caption.txt render-handoff.json; do
