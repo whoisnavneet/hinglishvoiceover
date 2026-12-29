@@ -76,11 +76,12 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: pip
+          cache-dependency-path: .github/workflows/windows-explainer-audio.yml
       - if: env.SKIP != 'true'
         name: Install only voice dependencies
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y ffmpeg
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
           pip install modal==1.7.1 huggingface_hub==0.36.2 requests==2.32.5
       - if: env.SKIP != 'true'
         name: Generate authentic personal narration and timing
