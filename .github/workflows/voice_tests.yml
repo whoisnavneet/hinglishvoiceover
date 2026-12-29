@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       job_id:
-        description: Studio development session ID
+        description: 'Studio session ID (main); lab-cpu, lab-vox-oct10-plan, lab-vox-oct10, lab-vox-oct10-full, lab-indic-oct10 on voice-model-lab'
         required: true
         type: string
 permissions:
@@ -34,3 +34,91 @@ jobs:
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python -m voice_engine.regression_session
+
+  lab:
+    if: github.ref == 'refs/heads/voice-model-lab' && startsWith(inputs.job_id, 'lab-')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    concurrency:
+      group: isolated-voice-model-lab
+      cancel-in-progress: false
+    env:
+      LAB_MODE: ${{ inputs.job_id }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Start measurement and validate explicit lab mode
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/voice-lab-metrics"
+          echo "LAB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
+          case "$LAB_MODE" in
+            lab-cpu|lab-vox-oct10-plan|lab-vox-oct10|lab-vox-oct10-full|lab-indic-oct10) ;;
+            *) echo "Unknown lab mode"; exit 1 ;;
+          esac
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Validate incremental cache and audio quality gates
+        run: |
+          python3 -m voice_engine.lab_measure "$RUNNER_TEMP/voice-lab-metrics/tests.time" -- python3 -m unittest discover -s tests -p test_voice_lab_cache.py
+          python3 -m py_compile voice_engine/lab_benchmark.py voice_engine/lab_runner_report.py
+      - if: env.LAB_MODE != 'lab-cpu'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - if: env.LAB_MODE != 'lab-cpu'
+        id: runtime
+        run: echo "python=$(python -c 'import platform;print(platform.python_version())')" >> "$GITHUB_OUTPUT"
+      - if: env.LAB_MODE != 'lab-cpu'
+        uses: actions/cache@v4
+        id: lab_deps
+        with:
+          path: .lab-venv
+          key: voice-lab-venv-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.runtime.outputs.python }}-${{ hashFiles('voice_engine/lab_requirements.txt') }}
+      - if: env.LAB_MODE != 'lab-cpu'
+        name: Reuse installed client dependencies; install only on miss
+        env:
+          CACHE_HIT: ${{ steps.lab_deps.outputs.cache-hit }}
+        run: |
+          set -eu
+          echo "LAB_CACHE_HIT=${CACHE_HIT:-false}" >> "$GITHUB_ENV"
+          if [[ "$CACHE_HIT" == true ]] && .lab-venv/bin/python -c 'import modal,huggingface_hub' && .lab-venv/bin/python -m pip check; then
+            echo "Exact installed SDK cache verified."
+          else
+            if [[ "$CACHE_HIT" == true ]]; then
+              echo "LAB_CACHE_HIT=invalid" >> "$GITHUB_ENV"
+              echo "Exact cache failed validation. Refusing to overwrite it; change cache schema after investigation."
+              exit 1
+            fi
+            python -m venv .lab-venv
+            python3 -m voice_engine.lab_measure "$RUNNER_TEMP/voice-lab-metrics/install.time" -- .lab-venv/bin/python -m pip install --disable-pip-version-check -q -r voice_engine/lab_requirements.txt
+            .lab-venv/bin/python -m pip check
+          fi
+      - if: env.LAB_MODE != 'lab-cpu'
+        name: Run private preflight or one controlled batch
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          set -eu
+          case "$LAB_MODE" in
+            lab-vox-oct10-plan) engine=voxcpm2; n=1; plan=(--plan-only) ;;
+            lab-vox-oct10) engine=voxcpm2; n=1; plan=() ;;
+            lab-vox-oct10-full) engine=voxcpm2; n=3; plan=() ;;
+            lab-indic-oct10) engine=indicf5; n=3; plan=() ;;
+            *) exit 1 ;;
+          esac
+          python3 -m voice_engine.lab_measure "$RUNNER_TEMP/voice-lab-metrics/benchmark.time" -- .lab-venv/bin/python -m voice_engine.lab_benchmark --engine "$engine" --reference oct10 --limit "$n" "${plan[@]}" --metrics "$RUNNER_TEMP/voice-lab-metrics/benchmark-$engine.json"
+      - if: always()
+        name: Summarize only resource measurements
+        run: python3 -m voice_engine.lab_runner_report
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-lab-resource-metrics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/voice-lab-metrics/*.json
+          retention-days: 7
+          if-no-files-found: error
+
