@@ -102,12 +102,47 @@ def get_opaque_blob(sha):
     if digest!=sha: raise ValueError("Encrypted blob digest mismatch")
     return data
 
+def export_result(pem):
+    import modal
+    from cryptography.hazmat.primitives import hashes,serialization
+    from cryptography.hazmat.primitives.asymmetric import padding,rsa
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    from voice_engine.lab_cache import read_checkpoint
+    vol=modal.Volume.from_name(VOLUME)
+    vol.reload()
+    public=serialization.load_pem_public_key(pem)
+    if not isinstance(public,rsa.RSAPublicKey) or public.key_size!=3072:
+        raise ValueError("Expected ephemeral 3072-bit RSA public key")
+    matches=[]
+    for path in (LAB/"batches"/"voxcpm2"/"oct10").glob("*.json"):
+        record=json.loads(path.read_text())
+        if record.get("seed")==42 and record.get("rate")==48000 and len(record.get("keys",[]))==1:
+            matches.append(record)
+    if len(matches)!=1:
+        raise ValueError("Expected one unique successful one-segment batch")
+    key=matches[0]["keys"][0]
+    if not re.fullmatch("[0-9a-f]{64}",key):
+        raise ValueError("Invalid result key")
+    root=LAB/"results"
+    quality=read_checkpoint(root,key,48000)
+    if quality is None:
+        raise ValueError("Private output failed checkpoint verification")
+    data=(root/key/"audio.wav").read_bytes()
+    data_key=AESGCM.generate_key(bit_length=256)
+    nonce=os.urandom(12)
+    wrapped=public.encrypt(data_key,padding.OAEP(mgf=padding.MGF1(algorithm=hashes.SHA256()),
+                          algorithm=hashes.SHA256(),label=None))
+    sealed=MAGIC+wrapped+nonce+AESGCM(data_key).encrypt(nonce,zlib.compress(data,9),
+            b"techwestnews-voice-lab-result-v1")
+    return sealed,{"status":"sealed-private-result","quality":quality,"ciphertext_bytes":len(sealed)}
+
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("action",choices=["key","stage"])
+    p.add_argument("action",choices=["key","stage","export"])
     p.add_argument("--key-id")
     p.add_argument("--blob")
     p.add_argument("--metrics",type=Path,required=True)
+    p.add_argument("--sealed-output",type=Path)
     args=p.parse_args()
     if os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("GITHUB_REF")!="refs/heads/voice-model-lab":
         p.error("Isolated branch only")
@@ -125,11 +160,18 @@ def main():
     if args.action=="key":
         fn=app.function(**opts)(make_key)
         with app.run(): result=fn.remote()
-    else:
+    elif args.action=="stage":
         sealed=get_opaque_blob(args.blob)
         if not args.key_id: p.error("key ID required")
         fn=app.function(**opts)(accept_envelope)
         with app.run(): result=fn.remote(args.key_id,sealed)
+    else:
+        if not args.sealed_output: p.error("Encrypted output path required")
+        pem=get_opaque_blob(args.blob)
+        fn=app.function(**opts)(export_result)
+        with app.run(): sealed,result=fn.remote(pem)
+        args.sealed_output.parent.mkdir(parents=True,exist_ok=True)
+        args.sealed_output.write_bytes(sealed)
     args.metrics.write_text(json.dumps(result,indent=2))
     print(json.dumps(result,indent=2)) # public key or aggregate confirmation ONLY
 if __name__=="__main__": main()

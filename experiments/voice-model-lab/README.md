@@ -100,3 +100,9 @@ partial miss, content change, corrupted/truncated output, and missing
 manifest. No GPU required. Live Modal measurements are pending the private
 reference being staged and a successful manual run.
 
+
+### Private transfer and retrieval using GitHub runner only
+
+Run `lab-key` to generate a one-time RSA public key on a CPU Modal function using the existing GitHub credentials. Encrypt the authorized, normalized reference locally with AES-256-GCM and wrap its symmetric key with RSA-OAEP. Upload only the sealed ciphertext as an unreferenced Git blob (never a commit or branch file). Dispatch `lab-vox-stage-KEYID-BLOB` to decrypt and validate in the private Modal volume, consume the one-time private key, and run the first segment. Subsequent requests use `lab-vox-oct10` and do not retransfer the source.
+
+After a successful one-segment benchmark, a locally generated RSA public key can be submitted as an unreferenced blob with `lab-export-BLOB`; the CPU-only Modal export verifies the output checkpoint and returns only encrypted bytes to a short-lived Actions artifact. Decrypt on the private computer, never in a runner log. No raw audio, private keys, tokens or private transcript are published by the workflow. Retain the existing model cache and private output checkpoint. The artifact is ciphertext only, expires after one day.
