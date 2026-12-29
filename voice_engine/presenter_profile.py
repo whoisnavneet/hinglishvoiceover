@@ -1,0 +1,54 @@
+"""Shared mastering profile for future TechWestNews news and Windows reels.
+
+The voice model/reference and standalone Voice Studio settings are unchanged.
+"""
+import json
+import math
+from pathlib import Path
+import subprocess
+import tempfile
+import wave
+
+PROFILE = "twn-presenter-v2"
+SPEED = 1.15
+TARGET_LUFS = -12.5
+TARGET_PEAK_DB = -1.5
+MAX_PEAK_DB = -1.0
+TOLERANCE_LUFS = 1.0
+
+def loudness_filter(target=TARGET_LUFS):
+    return f"loudnorm=I={target}:TP={TARGET_PEAK_DB}:LRA=7"
+
+def measure(path):
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path),
+                        "-af", loudness_filter()+":print_format=json",
+                        "-f", "null", "-"], capture_output=True, text=True, check=True)
+    q = json.loads(r.stderr[r.stderr.rfind("{"):r.stderr.rfind("}")+1])
+    return float(q["input_i"]), float(q["input_tp"])
+
+def loudness_ok(lufs, peak, target=TARGET_LUFS):
+    return (target in (-14.0, TARGET_LUFS) and math.isfinite(lufs)
+            and math.isfinite(peak) and abs(lufs-target)<=TOLERANCE_LUFS
+            and peak<=MAX_PEAK_DB)
+
+def master_merged(path):
+    """Measure the original merged PCM, adjust only gain if needed, preserve sample timing."""
+    path = Path(path)
+    lufs, peak = measure(path)
+    if not math.isfinite(lufs) or not math.isfinite(peak):
+        raise ValueError("No measurable narration")
+    if not loudness_ok(lufs, peak):
+        gain = min(TARGET_LUFS-lufs, TARGET_PEAK_DB-peak)
+        with tempfile.TemporaryDirectory(dir=path.parent) as temp:
+            norm = Path(temp)/"normalized.wav"
+            subprocess.run(["ffmpeg","-v","error","-y","-i",str(path),"-af",
+                            f"volume={gain}dB","-c:a","pcm_s16le",str(norm)],check=True)
+            with wave.open(str(path),"rb") as src, wave.open(str(norm),"rb") as dst:
+                if src.getparams()[:4]!=dst.getparams()[:4]:
+                    raise ValueError("Mastering altered PCM timing or format")
+            lufs, peak = measure(norm)
+            if not loudness_ok(lufs, peak):
+                raise ValueError("Audio loudness or peak out of range")
+            norm.replace(path)
+    return {"integrated_lufs":lufs,"true_peak_db":peak,"target_lufs":TARGET_LUFS,
+            "voice_profile":PROFILE,"synthesis_speed":SPEED}
