@@ -1,12 +1,12 @@
 {
   "edition": "2026-12-29",
-  "stage": "aligned",
+  "stage": "external_render_ready",
   "repairs": {
     "5": 1
   },
   "initial_attempts": 1,
   "script_sha": "770da72bf03297db5dbaa0bbe83ca31b0efcbbc906ef2198b34880344651f397",
-  "updated_at": "2026-12-29T04:51:56.746848+00:00",
+  "updated_at": "2026-12-29T04:51:58.188239+00:00",
   "gpu_seeds": [
     1731676762,
     16837206
@@ -30,5 +30,7 @@
         "5": "d472d0b0adf789b214715d59dd047fd35bd1c9c85e6b70592bf122b05dc82b9c"
       }
     }
-  ]
+  ],
+  "detail": "Audio, media and caption timing ready for external video generation",
+  "render_handoff_sha256": "554edf5886a385f1306d3da716b016cfd752cec50c53067aeb8e9b0f9bfab43f"
 }
