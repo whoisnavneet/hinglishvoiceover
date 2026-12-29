@@ -1,0 +1,72 @@
+{
+  "edition": "2026-12-29",
+  "assets": [
+    {
+      "story": 1,
+      "file": "story_1.jpg",
+      "type": "photo",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Bridge-gadget-hand-iPhone-macro-1845364_1280.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bridge-gadget-hand-iPhone-macro-1845364_1280.jpg",
+      "author": "Jeremy Levin",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "label": "Archival smartphone photo • illustration only",
+      "credit": "Jeremy Levin / CC0",
+      "note": "2016 photo; not an affected device or current exploit, not evidence of attack; crop/grade only.",
+      "codec_name": "mjpeg",
+      "width": 1280,
+      "height": 853,
+      "duration": "0.040000",
+      "bytes": 207368,
+      "sha256": "79ef89b54bead47a563f296a50b7092486550aa5120190fa644823ff4cddcfaa"
+    },
+    {
+      "story": 2,
+      "type": "motion",
+      "reason": "Use a clearly labelled illustrative digital-identity interface, no real Aadhaar card/number or invented official app screen. Logo permission not established."
+    },
+    {
+      "story": 3,
+      "type": "motion",
+      "reason": "Use a labelled Gaganyaan orbital module schematic with conceptual vibration/environment test visual, not actual footage; current test imagery reuse not verified."
+    },
+    {
+      "story": 4,
+      "file": "story_4.jpg",
+      "type": "photo",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Network_core_(14072854771).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Network_core_(14072854771).jpg",
+      "author": "Patrick Finnegan",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "label": "Representative archive network rack • not Tejas equipment",
+      "credit": "Patrick Finnegan / CC BY 2.0",
+      "note": "2002 archival unrelated network rack. Do not represent as Tejas routers or BharatNet hardware; crop/grade and prominently label.",
+      "codec_name": "mjpeg",
+      "width": 1280,
+      "height": 960,
+      "duration": "0.040000",
+      "bytes": 567030,
+      "sha256": "4732ec01b9e7414db343b64a443fed4e593f6636da8a11478d992e650af6cfc8"
+    },
+    {
+      "story": 5,
+      "file": "story_5.jpg",
+      "type": "photo",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Datacenter_Server_Racks_(22370909788).jpg/1280px-Datacenter_Server_Racks_(22370909788).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_(22370909788).jpg",
+      "author": "Carl Lender",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "label": "Representative archival data centre • not LTN facility",
+      "credit": "Carl Lender / CC BY 2.0",
+      "note": "2015 archive; proposed LTN factory is not depicted. Crop/grade only.",
+      "codec_name": "mjpeg",
+      "width": 1280,
+      "height": 853,
+      "duration": "0.040000",
+      "bytes": 263464,
+      "sha256": "b7f02e593464f0f8ecaf56fa7132aac03a639b18726adfda736df9638c9a3e1a"
+    }
+  ]
+}
