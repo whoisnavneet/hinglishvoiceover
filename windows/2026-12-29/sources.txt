@@ -1,0 +1,17 @@
+TechWestNews Windows explainer — 29 Dec 2026
+Topic: Four Windows files and folders you should never manually delete.
+Sources independently checked against Microsoft documentation:
+System32 contains system DLLs and driver files; deleting required system files can prevent startup:
+https://learn.microsoft.com/windows/win32/winprog64/file-system-redirector
+https://learn.microsoft.com/windows-hardware/drivers/install/using-dirids
+https://support.microsoft.com/en-us/windows/experience/startup-boot/startup-repair
+WinSxS component store: manual deletion may prevent startup and updating:
+https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/clean-up-the-winsxs-folder
+Installer cache: required for updating/uninstalling MSI software; recovery may require restoration:
+https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/missing-windows-installer-cache
+Page file supports committed virtual memory and crash dumps; let Windows manage it:
+https://learn.microsoft.com/en-us/windows/client-management/introduction-page-file
+https://support.microsoft.com/en-us/windows/experience/fileexplorer/fix-file-explorer-if-it-wont-open-or-start
+Safe cleanup: review selected items via Disk Cleanup or Storage Sense:
+https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/free-up-drive-space-in-windows
+https://support.microsoft.com/en-gb/windows/experience/storage-filemanagement/manage-drive-space-with-storage-sense
