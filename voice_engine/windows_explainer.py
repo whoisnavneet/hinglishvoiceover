@@ -31,7 +31,7 @@ def script_groups(path, expected):
 def main():
     from voice_engine.reel import generate, merge
     day=os.environ["EDITION"]
-    if dt.date.fromisoformat(day).isoformat()!=day:
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}(?:-2)?",day) or dt.date.fromisoformat(day[:10]).isoformat()!=day[:10]:
         raise ValueError("Invalid edition")
     src=Path("windows")/day; target=Path(os.environ["RUNNER_TEMP"])/"windows-explainer-audio"
     expected=os.environ["SCRIPT_SHA"]
