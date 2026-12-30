@@ -1,0 +1,1109 @@
+{
+  "model": "faster-whisper/large-v3",
+  "language": "hi",
+  "segments": [
+    {
+      "segment": 0,
+      "expected": "डिजिटल अरेस्ट से लेकर डेटा सेंटर्स तक, इंडिया की पाँच टेक अपडेट्स, जो आपको जाननी चाहिए.",
+      "recognized": "डिजिटल अरेस्ट से लेकर डेटा सेंटर्स तक इंडिया की 5 टेक अपडेट्स जो आपको जानी चाहिए",
+      "words": [
+        {
+          "word": "डिजिटल",
+          "start": 0.0,
+          "end": 0.4,
+          "probability": 0.8626
+        },
+        {
+          "word": "अरेस्ट",
+          "start": 0.4,
+          "end": 0.8,
+          "probability": 0.9889
+        },
+        {
+          "word": "से",
+          "start": 0.8,
+          "end": 0.94,
+          "probability": 0.9925
+        },
+        {
+          "word": "लेकर",
+          "start": 0.94,
+          "end": 1.3,
+          "probability": 0.9976
+        },
+        {
+          "word": "डेटा",
+          "start": 1.3,
+          "end": 1.8,
+          "probability": 0.9882
+        },
+        {
+          "word": "सेंटर्स",
+          "start": 1.8,
+          "end": 2.26,
+          "probability": 0.9718
+        },
+        {
+          "word": "तक",
+          "start": 2.26,
+          "end": 2.48,
+          "probability": 0.9928
+        },
+        {
+          "word": "इंडिया",
+          "start": 2.48,
+          "end": 2.94,
+          "probability": 0.9924
+        },
+        {
+          "word": "की",
+          "start": 2.94,
+          "end": 3.06,
+          "probability": 0.9977
+        },
+        {
+          "word": "5",
+          "start": 3.06,
+          "end": 3.2,
+          "probability": 0.3345
+        },
+        {
+          "word": "टेक",
+          "start": 3.2,
+          "end": 3.72,
+          "probability": 0.9771
+        },
+        {
+          "word": "अपडेट्स",
+          "start": 3.72,
+          "end": 4.18,
+          "probability": 0.9862
+        },
+        {
+          "word": "जो",
+          "start": 4.18,
+          "end": 4.56,
+          "probability": 0.9008
+        },
+        {
+          "word": "आपको",
+          "start": 4.56,
+          "end": 4.78,
+          "probability": 0.9996
+        },
+        {
+          "word": "जानी",
+          "start": 4.78,
+          "end": 4.98,
+          "probability": 0.9964
+        },
+        {
+          "word": "चाहिए",
+          "start": 4.98,
+          "end": 5.28,
+          "probability": 0.9983
+        }
+      ],
+      "mean_logprob": [
+        -0.055211264599155596
+      ]
+    },
+    {
+      "segment": 1,
+      "expected": "डिजिटल अरेस्ट स्कैम्स रोकने के लिए सरकार ने ऑनलाइन प्लेटफॉर्म्स पर यूज़र वेरिफिकेशन और फेक प्रोफाइल्स के खिलाफ सख्त कदम सुझाए हैं. अभी ये प्रपोज़ल है.",
+      "recognized": "डिजिटल अरेस्ट स्कैम्स रोखने के लिए सरकार ने ओन्लाइन पैटफॉर्म्स पर यूजर वेरिफिकेशन और फेक प्रोफाइल्स के खिलाफ सक्त कदम सुझाए हैं। अभी ये प्रपोजल है।",
+      "words": [
+        {
+          "word": "डिजिटल",
+          "start": 5.56,
+          "end": 6.08,
+          "probability": 0.9263
+        },
+        {
+          "word": "अरेस्ट",
+          "start": 6.08,
+          "end": 6.58,
+          "probability": 0.9937
+        },
+        {
+          "word": "स्कैम्स",
+          "start": 6.58,
+          "end": 7.02,
+          "probability": 0.9558
+        },
+        {
+          "word": "रोखने",
+          "start": 7.02,
+          "end": 7.4,
+          "probability": 0.9874
+        },
+        {
+          "word": "के",
+          "start": 7.4,
+          "end": 7.6,
+          "probability": 0.9993
+        },
+        {
+          "word": "लिए",
+          "start": 7.6,
+          "end": 7.7,
+          "probability": 0.9997
+        },
+        {
+          "word": "सरकार",
+          "start": 7.7,
+          "end": 8.58,
+          "probability": 0.9877
+        },
+        {
+          "word": "ने",
+          "start": 8.58,
+          "end": 8.8,
+          "probability": 0.9977
+        },
+        {
+          "word": "ओन्लाइन",
+          "start": 8.8,
+          "end": 9.26,
+          "probability": 0.9
+        },
+        {
+          "word": "पैटफॉर्म्स",
+          "start": 9.26,
+          "end": 9.74,
+          "probability": 0.9527
+        },
+        {
+          "word": "पर",
+          "start": 9.74,
+          "end": 9.98,
+          "probability": 0.9997
+        },
+        {
+          "word": "यूजर",
+          "start": 9.98,
+          "end": 10.3,
+          "probability": 0.9797
+        },
+        {
+          "word": "वेरिफिकेशन",
+          "start": 10.3,
+          "end": 11.04,
+          "probability": 0.9947
+        },
+        {
+          "word": "और",
+          "start": 11.04,
+          "end": 11.38,
+          "probability": 0.9997
+        },
+        {
+          "word": "फेक",
+          "start": 11.38,
+          "end": 11.54,
+          "probability": 0.9806
+        },
+        {
+          "word": "प्रोफाइल्स",
+          "start": 11.54,
+          "end": 12.02,
+          "probability": 0.963
+        },
+        {
+          "word": "के",
+          "start": 12.02,
+          "end": 12.12,
+          "probability": 0.9991
+        },
+        {
+          "word": "खिलाफ",
+          "start": 12.12,
+          "end": 12.42,
+          "probability": 0.9961
+        },
+        {
+          "word": "सक्त",
+          "start": 12.42,
+          "end": 12.8,
+          "probability": 0.9641
+        },
+        {
+          "word": "कदम",
+          "start": 12.8,
+          "end": 12.96,
+          "probability": 0.9917
+        },
+        {
+          "word": "सुझाए",
+          "start": 12.96,
+          "end": 13.34,
+          "probability": 0.9793
+        },
+        {
+          "word": "हैं।",
+          "start": 13.34,
+          "end": 13.84,
+          "probability": 0.8288
+        },
+        {
+          "word": "अभी",
+          "start": 13.84,
+          "end": 14.18,
+          "probability": 0.9936
+        },
+        {
+          "word": "ये",
+          "start": 14.18,
+          "end": 14.42,
+          "probability": 0.9656
+        },
+        {
+          "word": "प्रपोजल",
+          "start": 14.42,
+          "end": 14.9,
+          "probability": 0.9469
+        },
+        {
+          "word": "है।",
+          "start": 14.9,
+          "end": 15.1,
+          "probability": 0.996
+        }
+      ],
+      "mean_logprob": [
+        -0.05968104611487078,
+        -0.05968104611487078
+      ]
+    },
+    {
+      "segment": 2,
+      "expected": "इंफो एज ने जीवनसाथी और ज़्वयम में सिक्योरिटी इंसिडेंट्स रिपोर्ट किए हैं. कंपनी अभी जाँच रही है कि कौनसी इन्फॉर्मेशन ऐक्सेस हुई. बैंकिंग डिटेल्स यहाँ स्टोर नहीं होती.",
+      "recognized": "InfoAge ने जीवनसाती और Zwayam में Security Incidents रिपोर्ट किये हैं कंपनी अभी जाच रही है कि कौन सी Information एकसिस हुई Banking Details यहां Store नहीं होती",
+      "words": [
+        {
+          "word": "InfoAge",
+          "start": 15.28,
+          "end": 15.84,
+          "probability": 0.9281
+        },
+        {
+          "word": "ने",
+          "start": 15.84,
+          "end": 16.02,
+          "probability": 0.998
+        },
+        {
+          "word": "जीवनसाती",
+          "start": 16.02,
+          "end": 16.86,
+          "probability": 0.909
+        },
+        {
+          "word": "और",
+          "start": 16.86,
+          "end": 17.12,
+          "probability": 0.9998
+        },
+        {
+          "word": "Zwayam",
+          "start": 17.12,
+          "end": 17.48,
+          "probability": 0.6711
+        },
+        {
+          "word": "में",
+          "start": 17.48,
+          "end": 17.74,
+          "probability": 0.9995
+        },
+        {
+          "word": "Security",
+          "start": 17.74,
+          "end": 17.98,
+          "probability": 0.4823
+        },
+        {
+          "word": "Incidents",
+          "start": 17.98,
+          "end": 18.6,
+          "probability": 0.9458
+        },
+        {
+          "word": "रिपोर्ट",
+          "start": 18.6,
+          "end": 19.08,
+          "probability": 0.9855
+        },
+        {
+          "word": "किये",
+          "start": 19.08,
+          "end": 19.28,
+          "probability": 0.9846
+        },
+        {
+          "word": "हैं",
+          "start": 19.28,
+          "end": 19.46,
+          "probability": 0.9826
+        },
+        {
+          "word": "कंपनी",
+          "start": 19.46,
+          "end": 20.3,
+          "probability": 0.778
+        },
+        {
+          "word": "अभी",
+          "start": 20.3,
+          "end": 20.46,
+          "probability": 0.9982
+        },
+        {
+          "word": "जाच",
+          "start": 20.46,
+          "end": 20.78,
+          "probability": 0.9551
+        },
+        {
+          "word": "रही",
+          "start": 20.78,
+          "end": 20.98,
+          "probability": 0.9986
+        },
+        {
+          "word": "है",
+          "start": 20.98,
+          "end": 21.12,
+          "probability": 0.9999
+        },
+        {
+          "word": "कि",
+          "start": 21.12,
+          "end": 21.38,
+          "probability": 0.9877
+        },
+        {
+          "word": "कौन",
+          "start": 21.38,
+          "end": 21.58,
+          "probability": 0.9687
+        },
+        {
+          "word": "सी",
+          "start": 21.58,
+          "end": 21.74,
+          "probability": 0.9017
+        },
+        {
+          "word": "Information",
+          "start": 21.74,
+          "end": 21.94,
+          "probability": 0.696
+        },
+        {
+          "word": "एकसिस",
+          "start": 21.94,
+          "end": 22.68,
+          "probability": 0.8249
+        },
+        {
+          "word": "हुई",
+          "start": 22.68,
+          "end": 22.82,
+          "probability": 0.9942
+        },
+        {
+          "word": "Banking",
+          "start": 22.82,
+          "end": 23.62,
+          "probability": 0.5676
+        },
+        {
+          "word": "Details",
+          "start": 23.62,
+          "end": 23.86,
+          "probability": 0.994
+        },
+        {
+          "word": "यहां",
+          "start": 23.86,
+          "end": 24.4,
+          "probability": 0.9892
+        },
+        {
+          "word": "Store",
+          "start": 24.4,
+          "end": 24.52,
+          "probability": 0.4592
+        },
+        {
+          "word": "नहीं",
+          "start": 24.52,
+          "end": 24.86,
+          "probability": 0.9998
+        },
+        {
+          "word": "होती",
+          "start": 24.86,
+          "end": 25.06,
+          "probability": 0.9993
+        }
+      ],
+      "mean_logprob": [
+        -0.10698652478445948,
+        -0.10698652478445948,
+        -0.10698652478445948
+      ]
+    },
+    {
+      "segment": 3,
+      "expected": "इक्रा का अनुमान है कि मार्च दो हज़ार उनतीस तक भारत की डेटा सेंटर कैपेसिटी दोगुने से भी ज़्यादा हो सकती है. हैदराबाद दूसरा सबसे बड़ा हब बन सकता है.",
+      "recognized": "इक्रा का अनुमान है कि मार्च 2029 तक भारत की डेटा सेंटर केपेसिटी दोगुने से भी जादा हो सकती है। हैदराबाद दूसरा सबसे बड़ा हब बन सकता है।",
+      "words": [
+        {
+          "word": "इक्रा",
+          "start": 25.48,
+          "end": 25.74,
+          "probability": 0.9499
+        },
+        {
+          "word": "का",
+          "start": 25.74,
+          "end": 25.96,
+          "probability": 0.9977
+        },
+        {
+          "word": "अनुमान",
+          "start": 25.96,
+          "end": 26.32,
+          "probability": 0.9982
+        },
+        {
+          "word": "है",
+          "start": 26.32,
+          "end": 26.5,
+          "probability": 0.9994
+        },
+        {
+          "word": "कि",
+          "start": 26.5,
+          "end": 26.94,
+          "probability": 0.9926
+        },
+        {
+          "word": "मार्च",
+          "start": 26.94,
+          "end": 27.18,
+          "probability": 0.9729
+        },
+        {
+          "word": "2029",
+          "start": 27.18,
+          "end": 27.8,
+          "probability": 0.7072
+        },
+        {
+          "word": "तक",
+          "start": 27.8,
+          "end": 28.38,
+          "probability": 0.9988
+        },
+        {
+          "word": "भारत",
+          "start": 28.38,
+          "end": 28.74,
+          "probability": 0.9981
+        },
+        {
+          "word": "की",
+          "start": 28.74,
+          "end": 28.9,
+          "probability": 0.999
+        },
+        {
+          "word": "डेटा",
+          "start": 28.9,
+          "end": 29.08,
+          "probability": 0.9626
+        },
+        {
+          "word": "सेंटर",
+          "start": 29.08,
+          "end": 29.44,
+          "probability": 0.9879
+        },
+        {
+          "word": "केपेसिटी",
+          "start": 29.44,
+          "end": 29.98,
+          "probability": 0.9328
+        },
+        {
+          "word": "दोगुने",
+          "start": 29.98,
+          "end": 30.34,
+          "probability": 0.9303
+        },
+        {
+          "word": "से",
+          "start": 30.34,
+          "end": 30.54,
+          "probability": 0.9988
+        },
+        {
+          "word": "भी",
+          "start": 30.54,
+          "end": 30.68,
+          "probability": 0.9781
+        },
+        {
+          "word": "जादा",
+          "start": 30.68,
+          "end": 30.9,
+          "probability": 0.8825
+        },
+        {
+          "word": "हो",
+          "start": 30.9,
+          "end": 31.06,
+          "probability": 0.9996
+        },
+        {
+          "word": "सकती",
+          "start": 31.06,
+          "end": 31.26,
+          "probability": 0.9995
+        },
+        {
+          "word": "है।",
+          "start": 31.26,
+          "end": 31.92,
+          "probability": 0.8266
+        },
+        {
+          "word": "हैदराबाद",
+          "start": 31.92,
+          "end": 32.4,
+          "probability": 0.8698
+        },
+        {
+          "word": "दूसरा",
+          "start": 32.4,
+          "end": 32.7,
+          "probability": 0.9967
+        },
+        {
+          "word": "सबसे",
+          "start": 32.7,
+          "end": 33.16,
+          "probability": 0.9976
+        },
+        {
+          "word": "बड़ा",
+          "start": 33.16,
+          "end": 33.4,
+          "probability": 0.9952
+        },
+        {
+          "word": "हब",
+          "start": 33.4,
+          "end": 33.54,
+          "probability": 0.8554
+        },
+        {
+          "word": "बन",
+          "start": 33.54,
+          "end": 33.72,
+          "probability": 0.997
+        },
+        {
+          "word": "सकता",
+          "start": 33.72,
+          "end": 34.0,
+          "probability": 0.9997
+        },
+        {
+          "word": "है।",
+          "start": 34.0,
+          "end": 34.22,
+          "probability": 0.9977
+        }
+      ],
+      "mean_logprob": [
+        -0.07432327242635137,
+        -0.07432327242635137
+      ]
+    },
+    {
+      "segment": 4,
+      "expected": "कोच्चि की रोबोटिक्स कंपनी आई रॉव ने इंडियन नेवी को अपने देश में बने अंडरवॉटर रोबोट्स की डिलीवरी पूरी कर दी है. ये ऑर्डर करीब सैंतालीस करोड़ का था.",
+      "recognized": "कोची की रोबोटिक्स कंपनी आई रॉव ने इंडियन नेवी को अपने देश में बने अंडर वाटर रोबोट्स की डिलिवरी पूरी कर दी है ये ओडर करीब 47 करोड का था",
+      "words": [
+        {
+          "word": "कोची",
+          "start": 34.4,
+          "end": 34.88,
+          "probability": 0.8935
+        },
+        {
+          "word": "की",
+          "start": 34.88,
+          "end": 35.06,
+          "probability": 0.9994
+        },
+        {
+          "word": "रोबोटिक्स",
+          "start": 35.06,
+          "end": 35.6,
+          "probability": 0.9764
+        },
+        {
+          "word": "कंपनी",
+          "start": 35.6,
+          "end": 36.02,
+          "probability": 0.9186
+        },
+        {
+          "word": "आई",
+          "start": 36.02,
+          "end": 36.16,
+          "probability": 0.9442
+        },
+        {
+          "word": "रॉव",
+          "start": 36.16,
+          "end": 36.46,
+          "probability": 0.9022
+        },
+        {
+          "word": "ने",
+          "start": 36.46,
+          "end": 36.66,
+          "probability": 0.9958
+        },
+        {
+          "word": "इंडियन",
+          "start": 36.66,
+          "end": 37.08,
+          "probability": 0.9968
+        },
+        {
+          "word": "नेवी",
+          "start": 37.08,
+          "end": 37.4,
+          "probability": 0.9987
+        },
+        {
+          "word": "को",
+          "start": 37.4,
+          "end": 37.62,
+          "probability": 0.9998
+        },
+        {
+          "word": "अपने",
+          "start": 37.62,
+          "end": 37.84,
+          "probability": 0.9995
+        },
+        {
+          "word": "देश",
+          "start": 37.84,
+          "end": 38.12,
+          "probability": 0.9997
+        },
+        {
+          "word": "में",
+          "start": 38.12,
+          "end": 38.32,
+          "probability": 0.9997
+        },
+        {
+          "word": "बने",
+          "start": 38.32,
+          "end": 38.5,
+          "probability": 0.9993
+        },
+        {
+          "word": "अंडर",
+          "start": 38.5,
+          "end": 38.98,
+          "probability": 0.9779
+        },
+        {
+          "word": "वाटर",
+          "start": 38.98,
+          "end": 39.32,
+          "probability": 0.8657
+        },
+        {
+          "word": "रोबोट्स",
+          "start": 39.32,
+          "end": 39.74,
+          "probability": 0.9611
+        },
+        {
+          "word": "की",
+          "start": 39.74,
+          "end": 39.88,
+          "probability": 0.9996
+        },
+        {
+          "word": "डिलिवरी",
+          "start": 39.88,
+          "end": 40.24,
+          "probability": 0.9901
+        },
+        {
+          "word": "पूरी",
+          "start": 40.24,
+          "end": 40.48,
+          "probability": 0.9982
+        },
+        {
+          "word": "कर",
+          "start": 40.48,
+          "end": 40.68,
+          "probability": 0.9996
+        },
+        {
+          "word": "दी",
+          "start": 40.68,
+          "end": 40.86,
+          "probability": 0.9868
+        },
+        {
+          "word": "है",
+          "start": 40.86,
+          "end": 41.0,
+          "probability": 0.9994
+        },
+        {
+          "word": "ये",
+          "start": 41.0,
+          "end": 41.66,
+          "probability": 0.8516
+        },
+        {
+          "word": "ओडर",
+          "start": 41.66,
+          "end": 41.96,
+          "probability": 0.9126
+        },
+        {
+          "word": "करीब",
+          "start": 41.96,
+          "end": 42.26,
+          "probability": 0.9714
+        },
+        {
+          "word": "47",
+          "start": 42.26,
+          "end": 42.4,
+          "probability": 0.9929
+        },
+        {
+          "word": "करोड",
+          "start": 42.4,
+          "end": 43.12,
+          "probability": 0.9984
+        },
+        {
+          "word": "का",
+          "start": 43.12,
+          "end": 43.24,
+          "probability": 0.9536
+        },
+        {
+          "word": "था",
+          "start": 43.24,
+          "end": 43.42,
+          "probability": 0.9997
+        }
+      ],
+      "mean_logprob": [
+        -0.05702918468892169,
+        -0.05702918468892169
+      ]
+    },
+    {
+      "segment": 5,
+      "expected": "आंध्र प्रदेश ने अपना डिजिटल गवर्नेंस प्लेटफॉर्म स्टार्टअप्स के लिए खोला है, ताकि फ्यूचर क्वांटम कंप्यूटर्स से डेटा बचाने वाली सिक्योरिटी टेक्नोलॉजी टेस्ट की जा सके.",
+      "recognized": "आंद्रप्रदेश ने अपना Digital Governance Platform Startups के लिए खोला है ताकि Future Quantum Computers से डेटा बचाने वाली Security Technology टेस्ट की जा सकता है",
+      "words": [
+        {
+          "word": "आंद्रप्रदेश",
+          "start": 43.64,
+          "end": 44.32,
+          "probability": 0.9087
+        },
+        {
+          "word": "ने",
+          "start": 44.32,
+          "end": 44.52,
+          "probability": 0.9929
+        },
+        {
+          "word": "अपना",
+          "start": 44.52,
+          "end": 44.74,
+          "probability": 0.9996
+        },
+        {
+          "word": "Digital",
+          "start": 44.74,
+          "end": 45.06,
+          "probability": 0.4017
+        },
+        {
+          "word": "Governance",
+          "start": 45.06,
+          "end": 45.72,
+          "probability": 0.9965
+        },
+        {
+          "word": "Platform",
+          "start": 45.72,
+          "end": 45.96,
+          "probability": 0.9959
+        },
+        {
+          "word": "Startups",
+          "start": 45.96,
+          "end": 46.6,
+          "probability": 0.8216
+        },
+        {
+          "word": "के",
+          "start": 46.6,
+          "end": 46.76,
+          "probability": 0.9995
+        },
+        {
+          "word": "लिए",
+          "start": 46.76,
+          "end": 46.88,
+          "probability": 0.9961
+        },
+        {
+          "word": "खोला",
+          "start": 46.88,
+          "end": 47.12,
+          "probability": 0.9913
+        },
+        {
+          "word": "है",
+          "start": 47.12,
+          "end": 47.3,
+          "probability": 0.9999
+        },
+        {
+          "word": "ताकि",
+          "start": 47.3,
+          "end": 47.88,
+          "probability": 0.8745
+        },
+        {
+          "word": "Future",
+          "start": 47.88,
+          "end": 48.2,
+          "probability": 0.947
+        },
+        {
+          "word": "Quantum",
+          "start": 48.2,
+          "end": 48.58,
+          "probability": 0.9944
+        },
+        {
+          "word": "Computers",
+          "start": 48.58,
+          "end": 49.22,
+          "probability": 0.753
+        },
+        {
+          "word": "से",
+          "start": 49.22,
+          "end": 49.4,
+          "probability": 0.9984
+        },
+        {
+          "word": "डेटा",
+          "start": 49.4,
+          "end": 49.62,
+          "probability": 0.9093
+        },
+        {
+          "word": "बचाने",
+          "start": 49.62,
+          "end": 50.04,
+          "probability": 0.9995
+        },
+        {
+          "word": "वाली",
+          "start": 50.04,
+          "end": 50.24,
+          "probability": 0.9991
+        },
+        {
+          "word": "Security",
+          "start": 50.24,
+          "end": 50.52,
+          "probability": 0.9337
+        },
+        {
+          "word": "Technology",
+          "start": 50.52,
+          "end": 51.06,
+          "probability": 0.9415
+        },
+        {
+          "word": "टेस्ट",
+          "start": 51.06,
+          "end": 51.72,
+          "probability": 0.9593
+        },
+        {
+          "word": "की",
+          "start": 51.72,
+          "end": 51.84,
+          "probability": 0.9958
+        },
+        {
+          "word": "जा",
+          "start": 51.84,
+          "end": 51.98,
+          "probability": 0.9987
+        },
+        {
+          "word": "सकता",
+          "start": 51.98,
+          "end": 52.16,
+          "probability": 0.8339
+        },
+        {
+          "word": "है",
+          "start": 52.16,
+          "end": 52.22,
+          "probability": 0.9962
+        }
+      ],
+      "mean_logprob": [
+        -0.08392255233995842,
+        -0.08392255233995842
+      ]
+    },
+    {
+      "segment": 6,
+      "expected": "इनमें से कौनसी अपडेट सबसे इंटरेस्टिंग लगी? कमेंट करें और टेकवेस्टन्यूज़ को फॉलो करें.",
+      "recognized": "इन में से कौन सी अपडेट सबसे इंट्रेस्टिंग लगी? कमेंट करें और TechWiz News को फॉलो करें",
+      "words": [
+        {
+          "word": "इन",
+          "start": 52.24,
+          "end": 52.54,
+          "probability": 0.9795
+        },
+        {
+          "word": "में",
+          "start": 52.54,
+          "end": 52.68,
+          "probability": 0.9109
+        },
+        {
+          "word": "से",
+          "start": 52.68,
+          "end": 52.8,
+          "probability": 0.9631
+        },
+        {
+          "word": "कौन",
+          "start": 52.8,
+          "end": 53.0,
+          "probability": 0.9942
+        },
+        {
+          "word": "सी",
+          "start": 53.0,
+          "end": 53.16,
+          "probability": 0.9854
+        },
+        {
+          "word": "अपडेट",
+          "start": 53.16,
+          "end": 53.54,
+          "probability": 0.9575
+        },
+        {
+          "word": "सबसे",
+          "start": 53.54,
+          "end": 53.82,
+          "probability": 0.9884
+        },
+        {
+          "word": "इंट्रेस्टिंग",
+          "start": 53.82,
+          "end": 54.34,
+          "probability": 0.9565
+        },
+        {
+          "word": "लगी?",
+          "start": 54.34,
+          "end": 54.54,
+          "probability": 0.9996
+        },
+        {
+          "word": "कमेंट",
+          "start": 54.98,
+          "end": 55.46,
+          "probability": 0.9957
+        },
+        {
+          "word": "करें",
+          "start": 55.46,
+          "end": 55.72,
+          "probability": 0.9913
+        },
+        {
+          "word": "और",
+          "start": 55.72,
+          "end": 56.06,
+          "probability": 0.9971
+        },
+        {
+          "word": "TechWiz",
+          "start": 56.06,
+          "end": 56.34,
+          "probability": 0.5525
+        },
+        {
+          "word": "News",
+          "start": 56.34,
+          "end": 56.5,
+          "probability": 0.955
+        },
+        {
+          "word": "को",
+          "start": 56.5,
+          "end": 56.72,
+          "probability": 0.9996
+        },
+        {
+          "word": "फॉलो",
+          "start": 56.72,
+          "end": 56.94,
+          "probability": 0.9563
+        },
+        {
+          "word": "करें",
+          "start": 56.94,
+          "end": 57.22,
+          "probability": 0.9959
+        }
+      ],
+      "mean_logprob": [
+        -0.07228946467725242
+      ]
+    }
+  ],
+  "note": "Independent ASR diagnostic, not approved timing data"
+}
