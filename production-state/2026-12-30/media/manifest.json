@@ -1,0 +1,47 @@
+{
+  "edition": "2026-12-30",
+  "min_width": 720,
+  "assets": [
+    {
+      "story": 1,
+      "file": "story_1.jpg",
+      "type": "photo",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Bridge-gadget-hand-iPhone-macro-1845364_1280.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bridge-gadget-hand-iPhone-macro-1845364_1280.jpg",
+      "author": "Jeremy Levin",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "label": "Archival smartphone photo • illustration only",
+      "credit": "Jeremy Levin / CC0",
+      "note": "Representative phone, not depiction of any real scam, call, victim or platform."
+    },
+    {
+      "story": 2,
+      "type": "motion",
+      "reason": "Use labelled conceptual locked data panels and ongoing assessment indicator, no fake Info Edge UI, breached data, or actual victim."
+    },
+    {
+      "story": 3,
+      "file": "story_3.jpg",
+      "type": "photo",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Datacenter_Server_Racks_(22370909788).jpg/1280px-Datacenter_Server_Racks_(22370909788).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_(22370909788).jpg",
+      "author": "Carl Lender",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "label": "Representative archive data centre • illustration only",
+      "credit": "Carl Lender / CC BY 2.0",
+      "note": "2015 archive, not the projected facilities. Forecast title always labelled, not actual capacity."
+    },
+    {
+      "story": 4,
+      "type": "motion",
+      "reason": "Illustrative underwater setting and abstract robotics industry icon, no actual product imagery, design, operational detail or fabricated naval footage."
+    },
+    {
+      "story": 5,
+      "type": "motion",
+      "reason": "Original labelled quantum-safe security conceptual motion; no simulated government AWARE app interface; no verified official reusable photo."
+    }
+  ]
+}
