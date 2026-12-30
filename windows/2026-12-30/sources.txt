@@ -1,0 +1,7 @@
+Microsoft Support — Configure Startup applications in Windows
+https://support.microsoft.com/en-us/windows/experience/startup-boot/configure-startup-applications-in-windows
+
+Microsoft Support — Tips to improve PC performance in Windows
+https://support.microsoft.com/en-us/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows?linkId=603180021
+
+Verified on 2026-12-30: Task Manager keyboard shortcut and Startup apps tab, Startup impact (CPU/disk startup measurement), Enable/Disable, Settings > Apps > Startup. Disabling startup launch is not uninstalling. Safety advice: keep required security, driver and work apps enabled; no guaranteed speedup. Script drafted in TechWestNews Claude project, checked against official Microsoft sources.
