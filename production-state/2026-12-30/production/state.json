@@ -1,10 +1,10 @@
 {
   "edition": "2026-12-30",
-  "stage": "speech_checked",
+  "stage": "aligned",
   "repairs": {},
   "initial_attempts": 1,
   "script_sha": "8a067df4913cf3b27c0dc72fa944f57e8b0d65ee0dfd61b1a5d33ec7a2a07dce",
-  "updated_at": "2026-12-30T03:19:20.235951+00:00",
+  "updated_at": "2026-12-30T03:19:57.373665+00:00",
   "gpu_seeds": [
     1995772116
   ],
