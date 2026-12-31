@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       job_id:
-        description: 'Studio session ID (main); lab-cpu, lab-vox-oct10-plan, lab-vox-oct10, lab-vox-oct10-full, lab-indic-oct10, lab-key, lab-vox-stage-KEYID-BLOB, lab-export-BLOB, lab-compare-BLOB, lab-hq-KEYID-BLOB-PUB, lab-prod-preflight-SCRIPT, lab-chatterbox-PUB, lab-swan-PUB, lab-swan-plan-PUB, lab-fresh-pair-PUB, lab-vox-ending-PUB, lab-kitten-pair-PUB on voice-model-lab'
+        description: 'Studio session ID (main); lab-cpu, lab-vox-oct10-plan, lab-vox-oct10, lab-vox-oct10-full, lab-indic-oct10, lab-key, lab-vox-stage-KEYID-BLOB, lab-export-BLOB, lab-compare-BLOB, lab-hq-KEYID-BLOB-PUB, lab-prod-preflight-SCRIPT, lab-chatterbox-PUB, lab-swan-PUB, lab-swan-plan-PUB, lab-fresh-pair-PUB, lab-vox-ending-PUB, lab-kitten-pair-PUB, lab-svara-pair-PUB on voice-model-lab'
         required: true
         type: string
   push:
@@ -64,6 +64,7 @@ jobs:
             lab-export-*) [[ "$LAB_MODE" =~ ^lab-export-[0-9a-f]{40}$ ]] ;;
             lab-compare-*) [[ "$LAB_MODE" =~ ^lab-compare-[0-9a-f]{40}$ ]] ;;
             lab-prod-preflight-*) [[ "$LAB_MODE" =~ ^lab-prod-preflight-[0-9a-f]{40}$ ]] ;;
+            lab-svara-pair-*) [[ "$LAB_MODE" =~ ^lab-svara-pair-[0-9a-f]{40}$ ]] ;;
             lab-kitten-pair-*) [[ "$LAB_MODE" =~ ^lab-kitten-pair-[0-9a-f]{40}$ ]] ;;
             lab-vox-ending-*) [[ "$LAB_MODE" =~ ^lab-vox-ending-[0-9a-f]{40}$ ]] ;;
             lab-fresh-pair-*) [[ "$LAB_MODE" =~ ^lab-fresh-pair-[0-9a-f]{40}$ ]] ;;
@@ -80,7 +81,7 @@ jobs:
       - name: Validate incremental cache and audio quality gates
         run: |
           python3 -m voice_engine.lab_measure "$RUNNER_TEMP/voice-lab-metrics/tests.time" -- python3 -m unittest discover -s tests -p test_voice_lab_cache.py
-          python3 -m py_compile voice_engine/lab_kitten_pair.py voice_engine/lab_vox_ending.py voice_engine/lab_fresh_pair.py voice_engine/lab_swan.py voice_engine/lab_chatterbox.py voice_engine/lab_benchmark.py voice_engine/lab_runner_report.py voice_engine/lab_stage.py
+          python3 -m py_compile voice_engine/lab_svara_pair.py voice_engine/lab_kitten_pair.py voice_engine/lab_vox_ending.py voice_engine/lab_fresh_pair.py voice_engine/lab_swan.py voice_engine/lab_chatterbox.py voice_engine/lab_benchmark.py voice_engine/lab_runner_report.py voice_engine/lab_stage.py
       - if: env.LAB_MODE != 'lab-cpu'
         uses: actions/setup-python@v5
         with:
@@ -129,6 +130,10 @@ jobs:
           if [[ "$LAB_MODE" =~ ^lab-prod-preflight-([0-9a-f]{40})$ ]]; then
             command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
             .lab-venv/bin/python -m voice_engine.voxcpm2_preflight --script-blob "${BASH_REMATCH[1]}" --metrics "$RUNNER_TEMP/voice-lab-metrics/production-preflight.json"
+            exit 0
+          fi
+          if [[ "$LAB_MODE" =~ ^lab-svara-pair-([0-9a-f]{40})$ ]]; then
+            python3 -m voice_engine.lab_measure "$RUNNER_TEMP/voice-lab-metrics/svara-pair.time" -- .lab-venv/bin/python -m voice_engine.lab_svara_pair --public-key-blob "${BASH_REMATCH[1]}" --metrics "$RUNNER_TEMP/voice-lab-metrics/benchmark-svara-pair.json" --sealed-output "$RUNNER_TEMP/voice-lab-export/compare-result.sealed"
             exit 0
           fi
           if [[ "$LAB_MODE" =~ ^lab-kitten-pair-([0-9a-f]{40})$ ]]; then
@@ -210,7 +215,7 @@ jobs:
           path: ${{ runner.temp }}/voice-lab-export/oct10-result.sealed
           retention-days: 1
           if-no-files-found: error
-      - if: success() && (startsWith(env.LAB_MODE, 'lab-compare-') || startsWith(env.LAB_MODE, 'lab-hq-') || startsWith(env.LAB_MODE, 'lab-chatterbox-') || startsWith(env.LAB_MODE, 'lab-fresh-pair-') || startsWith(env.LAB_MODE, 'lab-vox-ending-') || startsWith(env.LAB_MODE, 'lab-kitten-pair-') || (startsWith(env.LAB_MODE, 'lab-swan-') && !startsWith(env.LAB_MODE, 'lab-swan-plan-')))
+      - if: success() && (startsWith(env.LAB_MODE, 'lab-compare-') || startsWith(env.LAB_MODE, 'lab-hq-') || startsWith(env.LAB_MODE, 'lab-chatterbox-') || startsWith(env.LAB_MODE, 'lab-fresh-pair-') || startsWith(env.LAB_MODE, 'lab-vox-ending-') || startsWith(env.LAB_MODE, 'lab-kitten-pair-') || startsWith(env.LAB_MODE, 'lab-svara-pair-') || (startsWith(env.LAB_MODE, 'lab-swan-') && !startsWith(env.LAB_MODE, 'lab-swan-plan-')))
         uses: actions/upload-artifact@v4
         with:
           name: voice-lab-sealed-comparison-${{ github.run_id }}
