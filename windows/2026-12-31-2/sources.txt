@@ -1,0 +1,7 @@
+Official Microsoft Support — Fix Wi-Fi connection issues in Windows (verified 2026-12-31). Windows 11 Get Help Network and Internet troubleshooter, another device on the same network can help isolate fault, no Internet indicator, network connection checks and reconnect, and router restart temporarily disconnects everyone. The temporary mobile data-off isolation and network-owner/ISP escalation are low-risk practical diagnostic guidance; only restart a home router with owner authorization.
+https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows
+
+Official Microsoft Support — Connect to a Wi-Fi network in Windows (verified 2026-12-31). Windows 11 Quick Settings network menu and Wi-Fi connection selection.
+https://support.microsoft.com/en-us/windows/experience/connectivity-networking/connect-to-a-wi-fi-network-in-windows
+
+Visuals: Claude consulted the official Microsoft references and did not establish reuse rights; use accurate original labeled UI mock illustrations only, without third-party icon/screenshot reuse. No music or third-party copyrighted assets. Retest phone with a freshly loaded page; on-screen reminder to turn mobile data back on after test. Do not suggest a network reset, firewall/VPN disabling, or elevated commands.
