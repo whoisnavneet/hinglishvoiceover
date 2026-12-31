@@ -1,13 +1,14 @@
 {
   "edition": "2026-12-31",
-  "stage": "initial_audio",
+  "stage": "audio_ready",
   "repairs": {},
   "initial_attempts": 1,
   "script_sha": "0d546648cceda17020a6d1212d1ba8a4af1f34f4fc087c0efa420f71d950c7d5",
-  "updated_at": "2026-12-31T03:10:10.209726+00:00",
+  "updated_at": "2026-12-31T03:13:04.110426+00:00",
   "gpu_seeds": [
     1471093753
   ],
   "gpu_mode": "automatic",
-  "gpu_seed": 1471093753
+  "gpu_seed": 1471093753,
+  "audio_sha": "49c263e1ae037495706a6007542bf2530e2e7c312ddd9c3eace314beb3788e8f"
 }
