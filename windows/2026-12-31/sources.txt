@@ -1,0 +1,8 @@
+Microsoft Support — Tips to improve PC performance in Windows; checked 2026-12-31: Task Manager shortcut and resource usage, Settings > System > Storage, low space can reduce performance, close unused apps safely.
+https://support.microsoft.com/en-us/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows
+Microsoft Support — System configuration tools in Windows; Task Manager monitors disk activity.
+https://support.microsoft.com/en-us/windows/experience/system-configuration-tools-in-windows
+Microsoft Support — Use a screen reader to navigate Windows support tools; Processes tab identifies resource-heavy processes and disk consumption.
+https://support.microsoft.com/en-us/accessibility/windows/use-a-screen-reader-to-navigate-windows-support-tools
+Microsoft Q&A — community explanation of Disk column sorting and 100% activity distinct from occupied space (not an official article):
+https://learn.microsoft.com/en-us/answers/questions/4207758/my-system-properties-shows-100-disk-usage
