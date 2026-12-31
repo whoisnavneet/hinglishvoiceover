@@ -1,0 +1,31 @@
+{
+  "edition": "2026-12-31",
+  "min_width": 720,
+  "assets": [
+    {
+      "story": 1,
+      "type": "motion",
+      "reason": "Original illustrative diagram showing official document drafting and local-hosted model inside a labelled secure government network; no real government systems or sensitive document imagery implied."
+    },
+    {
+      "story": 2,
+      "type": "motion",
+      "reason": "Original labelled financial-stability report and bank resilience/cyber risk diagram with RBI attribution; no fabricated actual breach or bank interface."
+    },
+    {
+      "story": 3,
+      "type": "motion",
+      "reason": "Original labelled representative circuit board assembly and export order figure (₹51.97 crore); not actual company product or production footage."
+    },
+    {
+      "story": 4,
+      "type": "motion",
+      "reason": "Original data graphic showing Tata Power opportunity pipeline 3.8 GW+ and the announced categories: distribution 430 MW, transmission-linked 1,236 MW, green energy 2,150 MW; opportunity not operational capacity."
+    },
+    {
+      "story": 5,
+      "type": "motion",
+      "reason": "Original labelled conceptual illustration with real company names showing proposed JV ended and independent subsidiary route for phone/TV display manufacturing; not actual Dixon factory or product footage."
+    }
+  ]
+}
