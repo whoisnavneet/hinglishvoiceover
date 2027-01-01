@@ -1,0 +1,1268 @@
+{
+  "segments": [
+    {
+      "segment": 0,
+      "passed": true,
+      "min_confidence": 0.2182405083149206,
+      "mean_confidence": 0.7784947784629801,
+      "baseline_min": 0.2182405083149206,
+      "words": [
+        {
+          "word": "ज़ोहो",
+          "start": 0.0804,
+          "end": 0.2411,
+          "confidence": 0.2621,
+          "roman": "zoho"
+        },
+        {
+          "word": "यूज़",
+          "start": 0.3416,
+          "end": 0.4823,
+          "confidence": 0.2182,
+          "roman": "yuuz"
+        },
+        {
+          "word": "करते",
+          "start": 0.5425,
+          "end": 0.8038,
+          "confidence": 0.9803,
+          "roman": "karate"
+        },
+        {
+          "word": "हैं?",
+          "start": 0.8439,
+          "end": 1.0047,
+          "confidence": 0.9086,
+          "roman": "haim"
+        },
+        {
+          "word": "फेक",
+          "start": 1.3463,
+          "end": 1.507,
+          "confidence": 0.8545,
+          "roman": "phek"
+        },
+        {
+          "word": "सपोर्ट",
+          "start": 1.5673,
+          "end": 1.9089,
+          "confidence": 0.9504,
+          "roman": "saportta"
+        },
+        {
+          "word": "ईमेल्स",
+          "start": 1.9692,
+          "end": 2.2103,
+          "confidence": 0.5777,
+          "roman": "iimelsa"
+        },
+        {
+          "word": "से",
+          "start": 2.2505,
+          "end": 2.3108,
+          "confidence": 0.9954,
+          "roman": "se"
+        },
+        {
+          "word": "सतर्क",
+          "start": 2.3912,
+          "end": 2.7328,
+          "confidence": 0.9347,
+          "roman": "satarka"
+        },
+        {
+          "word": "रहिए.",
+          "start": 2.7328,
+          "end": 2.9739,
+          "confidence": 0.9951,
+          "roman": "rahie"
+        },
+        {
+          "word": "पाँच",
+          "start": 3.2954,
+          "end": 3.5164,
+          "confidence": 0.8735,
+          "roman": "paamc"
+        },
+        {
+          "word": "अपडेट्स.",
+          "start": 3.6169,
+          "end": 4.0992,
+          "confidence": 0.7914,
+          "roman": "apaddettsa"
+        }
+      ]
+    },
+    {
+      "segment": 1,
+      "passed": true,
+      "min_confidence": 0.5314478203945328,
+      "mean_confidence": 0.8839085903958305,
+      "baseline_min": 0.5314478203945328,
+      "words": [
+        {
+          "word": "ज़ोहो",
+          "start": 4.3602,
+          "end": 4.6007,
+          "confidence": 0.5314,
+          "roman": "zoho"
+        },
+        {
+          "word": "के",
+          "start": 4.6808,
+          "end": 4.781,
+          "confidence": 0.9938,
+          "roman": "ke"
+        },
+        {
+          "word": "दो",
+          "start": 4.9814,
+          "end": 5.0616,
+          "confidence": 0.9874,
+          "roman": "do"
+        },
+        {
+          "word": "एम्प्लॉइज़",
+          "start": 5.2019,
+          "end": 5.5626,
+          "confidence": 0.6671,
+          "roman": "emploiz"
+        },
+        {
+          "word": "सोशल",
+          "start": 5.5827,
+          "end": 5.8833,
+          "confidence": 0.8335,
+          "roman": "soshal"
+        },
+        {
+          "word": "इंजीनियरिंग",
+          "start": 5.9234,
+          "end": 6.3643,
+          "confidence": 0.6971,
+          "roman": "imjiiniyarimg"
+        },
+        {
+          "word": "अटैक",
+          "start": 6.4044,
+          "end": 6.6449,
+          "confidence": 0.7329,
+          "roman": "attaik"
+        },
+        {
+          "word": "का",
+          "start": 6.6849,
+          "end": 6.7651,
+          "confidence": 0.9797,
+          "roman": "kaa"
+        },
+        {
+          "word": "शिकार",
+          "start": 6.7852,
+          "end": 7.0657,
+          "confidence": 0.976,
+          "roman": "shikaar"
+        },
+        {
+          "word": "हुए.",
+          "start": 7.1058,
+          "end": 7.2661,
+          "confidence": 0.9563,
+          "roman": "hue"
+        },
+        {
+          "word": "कस्टमर्स",
+          "start": 7.7471,
+          "end": 8.2281,
+          "confidence": 0.8182,
+          "roman": "kasttamarsa"
+        },
+        {
+          "word": "के",
+          "start": 8.2281,
+          "end": 8.2882,
+          "confidence": 0.9942,
+          "roman": "ke"
+        },
+        {
+          "word": "कॉन्टैक्ट",
+          "start": 8.3684,
+          "end": 8.7893,
+          "confidence": 0.8195,
+          "roman": "konttaiktta"
+        },
+        {
+          "word": "और",
+          "start": 8.8093,
+          "end": 8.9095,
+          "confidence": 0.9976,
+          "roman": "aur"
+        },
+        {
+          "word": "बिलिंग",
+          "start": 8.9496,
+          "end": 9.1701,
+          "confidence": 0.9916,
+          "roman": "bilimg"
+        },
+        {
+          "word": "रिकॉर्ड्स",
+          "start": 9.2101,
+          "end": 9.5508,
+          "confidence": 0.9485,
+          "roman": "rikorddsa"
+        },
+        {
+          "word": "एक्सपोज़",
+          "start": 9.5909,
+          "end": 9.8915,
+          "confidence": 0.713,
+          "roman": "eksapoz"
+        },
+        {
+          "word": "हो",
+          "start": 9.9517,
+          "end": 9.9918,
+          "confidence": 0.9985,
+          "roman": "ho"
+        },
+        {
+          "word": "सकते",
+          "start": 10.0519,
+          "end": 10.3124,
+          "confidence": 0.9764,
+          "roman": "sakate"
+        },
+        {
+          "word": "हैं,",
+          "start": 10.3525,
+          "end": 10.4727,
+          "confidence": 0.9821,
+          "roman": "haim"
+        },
+        {
+          "word": "लेकिन",
+          "start": 10.6732,
+          "end": 10.8936,
+          "confidence": 0.9987,
+          "roman": "lekin"
+        },
+        {
+          "word": "कंपनी",
+          "start": 10.9537,
+          "end": 11.2744,
+          "confidence": 0.9855,
+          "roman": "kampanii"
+        },
+        {
+          "word": "के",
+          "start": 11.2944,
+          "end": 11.3546,
+          "confidence": 0.9964,
+          "roman": "ke"
+        },
+        {
+          "word": "मुताबिक",
+          "start": 11.4147,
+          "end": 11.8155,
+          "confidence": 0.9225,
+          "roman": "mutaabik"
+        },
+        {
+          "word": "ऐप",
+          "start": 11.9758,
+          "end": 12.0961,
+          "confidence": 0.7577,
+          "roman": "aip"
+        },
+        {
+          "word": "डेटा",
+          "start": 12.1161,
+          "end": 12.4368,
+          "confidence": 0.8394,
+          "roman": "ddettaa"
+        },
+        {
+          "word": "और",
+          "start": 12.5169,
+          "end": 12.6172,
+          "confidence": 0.9981,
+          "roman": "aur"
+        },
+        {
+          "word": "लॉगिन",
+          "start": 12.6572,
+          "end": 12.9178,
+          "confidence": 0.9438,
+          "roman": "login"
+        },
+        {
+          "word": "क्रेडेंशियल्स",
+          "start": 12.9579,
+          "end": 13.4589,
+          "confidence": 0.6379,
+          "roman": "kreddemshiyalsa"
+        },
+        {
+          "word": "सेफ",
+          "start": 13.4789,
+          "end": 13.6593,
+          "confidence": 0.9339,
+          "roman": "seph"
+        },
+        {
+          "word": "हैं.",
+          "start": 13.6994,
+          "end": 13.8196,
+          "confidence": 0.7926,
+          "roman": "haim"
+        }
+      ]
+    },
+    {
+      "segment": 2,
+      "passed": true,
+      "min_confidence": 0.5774908904360407,
+      "mean_confidence": 0.8982686513943463,
+      "baseline_min": 0.010908400574408006,
+      "words": [
+        {
+          "word": "माइक्रोसॉफ्ट",
+          "start": 14.1403,
+          "end": 14.8014,
+          "confidence": 0.9314,
+          "roman": "maaikrosophtta"
+        },
+        {
+          "word": "का",
+          "start": 14.8014,
+          "end": 14.9417,
+          "confidence": 0.9945,
+          "roman": "kaa"
+        },
+        {
+          "word": "वॉलंटरी",
+          "start": 15.0619,
+          "end": 15.5428,
+          "confidence": 0.9194,
+          "roman": "volamttarii"
+        },
+        {
+          "word": "एग्ज़िट",
+          "start": 15.6029,
+          "end": 15.9034,
+          "confidence": 0.5909,
+          "roman": "egzitt"
+        },
+        {
+          "word": "प्रोग्राम",
+          "start": 15.9435,
+          "end": 16.2841,
+          "confidence": 0.9215,
+          "roman": "prograam"
+        },
+        {
+          "word": "इंडिया",
+          "start": 16.4043,
+          "end": 16.6848,
+          "confidence": 0.9447,
+          "roman": "imddiyaa"
+        },
+        {
+          "word": "समेत",
+          "start": 16.7249,
+          "end": 17.0054,
+          "confidence": 0.6141,
+          "roman": "samet"
+        },
+        {
+          "word": "चार",
+          "start": 17.1256,
+          "end": 17.346,
+          "confidence": 0.9387,
+          "roman": "caar"
+        },
+        {
+          "word": "कंट्रीज़",
+          "start": 17.4061,
+          "end": 17.7868,
+          "confidence": 0.8569,
+          "roman": "kamttriiz"
+        },
+        {
+          "word": "में",
+          "start": 17.8269,
+          "end": 17.9471,
+          "confidence": 0.995,
+          "roman": "mem"
+        },
+        {
+          "word": "एलिजिबल",
+          "start": 18.1074,
+          "end": 18.5081,
+          "confidence": 0.9315,
+          "roman": "elijibal"
+        },
+        {
+          "word": "एम्प्लॉइज़",
+          "start": 18.5682,
+          "end": 18.9489,
+          "confidence": 0.7849,
+          "roman": "emploiz"
+        },
+        {
+          "word": "के",
+          "start": 18.9889,
+          "end": 19.049,
+          "confidence": 0.9954,
+          "roman": "ke"
+        },
+        {
+          "word": "लिए",
+          "start": 19.0891,
+          "end": 19.2294,
+          "confidence": 0.9987,
+          "roman": "lie"
+        },
+        {
+          "word": "था.",
+          "start": 19.2694,
+          "end": 19.4297,
+          "confidence": 0.9976,
+          "roman": "thaa"
+        },
+        {
+          "word": "एक्सेप्टेड",
+          "start": 19.8505,
+          "end": 20.3514,
+          "confidence": 0.9692,
+          "roman": "eksepttedd"
+        },
+        {
+          "word": "डिपार्चर्स",
+          "start": 20.3714,
+          "end": 20.9324,
+          "confidence": 0.895,
+          "roman": "ddipaarcarsa"
+        },
+        {
+          "word": "की",
+          "start": 20.9324,
+          "end": 21.0526,
+          "confidence": 0.9899,
+          "roman": "kii"
+        },
+        {
+          "word": "डेट",
+          "start": 21.0727,
+          "end": 21.2931,
+          "confidence": 0.9719,
+          "roman": "ddett"
+        },
+        {
+          "word": "इकत्तीस",
+          "start": 21.3732,
+          "end": 21.794,
+          "confidence": 0.5774908904360407,
+          "aligner": "native_hindi_ctc",
+          "roman": "ikattiis"
+        },
+        {
+          "word": "दिसंबर",
+          "start": 21.8541,
+          "end": 22.2548,
+          "confidence": 0.9948,
+          "roman": "disambar"
+        },
+        {
+          "word": "थी.",
+          "start": 22.3149,
+          "end": 22.4552,
+          "confidence": 0.983,
+          "roman": "thii"
+        },
+        {
+          "word": "फाइनल",
+          "start": 22.8559,
+          "end": 23.1764,
+          "confidence": 0.9552,
+          "roman": "phaainal"
+        },
+        {
+          "word": "एम्प्लॉई",
+          "start": 23.2366,
+          "end": 23.5772,
+          "confidence": 0.7783,
+          "roman": "emploii"
+        },
+        {
+          "word": "काउंट",
+          "start": 23.5972,
+          "end": 23.8777,
+          "confidence": 0.9026,
+          "roman": "kaaumtt"
+        },
+        {
+          "word": "अभी",
+          "start": 23.9378,
+          "end": 24.1181,
+          "confidence": 0.9111,
+          "roman": "abhii"
+        },
+        {
+          "word": "कन्फर्म",
+          "start": 24.1382,
+          "end": 24.4988,
+          "confidence": 0.7353,
+          "roman": "kanpharma"
+        },
+        {
+          "word": "नहीं",
+          "start": 24.5189,
+          "end": 24.7392,
+          "confidence": 0.9976,
+          "roman": "nahiim"
+        },
+        {
+          "word": "है.",
+          "start": 24.7593,
+          "end": 24.8595,
+          "confidence": 0.9732,
+          "roman": "hai"
+        }
+      ]
+    },
+    {
+      "segment": 3,
+      "passed": true,
+      "min_confidence": 0.5340460141499838,
+      "mean_confidence": 0.8539761048060257,
+      "baseline_min": 0.5340460141499838,
+      "words": [
+        {
+          "word": "क्वेस",
+          "start": 25.2201,
+          "end": 25.3805,
+          "confidence": 0.7408,
+          "roman": "kves"
+        },
+        {
+          "word": "की",
+          "start": 25.4407,
+          "end": 25.5409,
+          "confidence": 0.9349,
+          "roman": "kii"
+        },
+        {
+          "word": "रिपोर्ट",
+          "start": 25.5409,
+          "end": 25.8617,
+          "confidence": 0.929,
+          "roman": "riportta"
+        },
+        {
+          "word": "के",
+          "start": 25.8617,
+          "end": 25.9018,
+          "confidence": 0.9908,
+          "roman": "ke"
+        },
+        {
+          "word": "मुताबिक",
+          "start": 25.9619,
+          "end": 26.3228,
+          "confidence": 0.9524,
+          "roman": "mutaabik"
+        },
+        {
+          "word": "इंडिया",
+          "start": 26.423,
+          "end": 26.7037,
+          "confidence": 0.9751,
+          "roman": "imddiyaa"
+        },
+        {
+          "word": "की",
+          "start": 26.7237,
+          "end": 26.8239,
+          "confidence": 0.9806,
+          "roman": "kii"
+        },
+        {
+          "word": "टेक",
+          "start": 26.844,
+          "end": 27.0244,
+          "confidence": 0.9879,
+          "roman": "ttek"
+        },
+        {
+          "word": "वर्कफोर्स",
+          "start": 27.0645,
+          "end": 27.5056,
+          "confidence": 0.7554,
+          "roman": "varkaphorsa"
+        },
+        {
+          "word": "तिरसठ",
+          "start": 27.6459,
+          "end": 28.0067,
+          "confidence": 0.5667,
+          "roman": "tirasatth"
+        },
+        {
+          "word": "लाख",
+          "start": 28.0067,
+          "end": 28.1671,
+          "confidence": 0.6036,
+          "roman": "laakh"
+        },
+        {
+          "word": "तक",
+          "start": 28.1872,
+          "end": 28.3075,
+          "confidence": 0.9192,
+          "roman": "tak"
+        },
+        {
+          "word": "पहुँची,",
+          "start": 28.3476,
+          "end": 28.6683,
+          "confidence": 0.8505,
+          "roman": "pahumcii"
+        },
+        {
+          "word": "लेकिन",
+          "start": 28.8086,
+          "end": 29.0292,
+          "confidence": 0.9806,
+          "roman": "lekin"
+        },
+        {
+          "word": "नेट",
+          "start": 29.0893,
+          "end": 29.2697,
+          "confidence": 0.9197,
+          "roman": "nett"
+        },
+        {
+          "word": "हायरिंग",
+          "start": 29.2898,
+          "end": 29.5705,
+          "confidence": 0.7034,
+          "roman": "haayarimg"
+        },
+        {
+          "word": "घटी.",
+          "start": 29.5905,
+          "end": 29.8712,
+          "confidence": 0.801,
+          "roman": "ghattii"
+        },
+        {
+          "word": "एआई,",
+          "start": 30.3724,
+          "end": 30.6931,
+          "confidence": 0.7097,
+          "roman": "eaaii"
+        },
+        {
+          "word": "क्लाउड",
+          "start": 30.8535,
+          "end": 31.1943,
+          "confidence": 0.9648,
+          "roman": "klaaudd"
+        },
+        {
+          "word": "और",
+          "start": 31.2945,
+          "end": 31.4148,
+          "confidence": 0.9959,
+          "roman": "aur"
+        },
+        {
+          "word": "साइबरसिक्योरिटी",
+          "start": 31.4549,
+          "end": 32.1566,
+          "confidence": 0.7722,
+          "roman": "saaibarasikyorittii"
+        },
+        {
+          "word": "स्किल्स",
+          "start": 32.1766,
+          "end": 32.4573,
+          "confidence": 0.9446,
+          "roman": "skilsa"
+        },
+        {
+          "word": "पर",
+          "start": 32.4773,
+          "end": 32.5976,
+          "confidence": 0.9951,
+          "roman": "par"
+        },
+        {
+          "word": "फोकस",
+          "start": 32.6979,
+          "end": 32.9585,
+          "confidence": 0.9339,
+          "roman": "phokas"
+        },
+        {
+          "word": "बढ़",
+          "start": 32.9986,
+          "end": 33.159,
+          "confidence": 0.8132,
+          "roman": "baddh"
+        },
+        {
+          "word": "रहा",
+          "start": 33.179,
+          "end": 33.3795,
+          "confidence": 0.8022,
+          "roman": "rahaa"
+        },
+        {
+          "word": "है.",
+          "start": 33.3795,
+          "end": 33.4396,
+          "confidence": 0.534,
+          "roman": "hai"
+        }
+      ]
+    },
+    {
+      "segment": 4,
+      "passed": true,
+      "min_confidence": 0.24893083477703234,
+      "mean_confidence": 0.696531948243725,
+      "baseline_min": 0.00022746206256366955,
+      "words": [
+        {
+          "word": "दिल्ली",
+          "start": 33.7003,
+          "end": 33.8807,
+          "confidence": 0.8352518848010472,
+          "aligner": "native_hindi_ctc",
+          "roman": "dillii"
+        },
+        {
+          "word": "में",
+          "start": 33.9409,
+          "end": 34.0211,
+          "confidence": 0.9772192537784576,
+          "aligner": "native_hindi_ctc",
+          "roman": "mem"
+        },
+        {
+          "word": "लेज़र",
+          "start": 34.1013,
+          "end": 34.4021,
+          "confidence": 0.7575401618980185,
+          "aligner": "native_hindi_ctc",
+          "roman": "lezar"
+        },
+        {
+          "word": "और",
+          "start": 34.5024,
+          "end": 34.6026,
+          "confidence": 0.9448986947536469,
+          "aligner": "native_hindi_ctc",
+          "roman": "aur"
+        },
+        {
+          "word": "तीन",
+          "start": 34.7229,
+          "end": 34.8433,
+          "confidence": 0.7054173350334167,
+          "aligner": "native_hindi_ctc",
+          "roman": "tiin"
+        },
+        {
+          "word": "सौ",
+          "start": 34.9435,
+          "end": 34.9836,
+          "confidence": 0.4964431040571071,
+          "aligner": "native_hindi_ctc",
+          "roman": "so"
+        },
+        {
+          "word": "साठ",
+          "start": 35.1039,
+          "end": 35.2443,
+          "confidence": 0.746895609452622,
+          "aligner": "native_hindi_ctc",
+          "roman": "saatth"
+        },
+        {
+          "word": "डिग्री",
+          "start": 35.3045,
+          "end": 35.505,
+          "confidence": 0.5969093794283253,
+          "aligner": "native_hindi_ctc",
+          "roman": "ddigrii"
+        },
+        {
+          "word": "कैमरा",
+          "start": 35.6052,
+          "end": 35.8459,
+          "confidence": 0.701772968683924,
+          "aligner": "native_hindi_ctc",
+          "roman": "kaimaraa"
+        },
+        {
+          "word": "वाली",
+          "start": 35.886,
+          "end": 36.0464,
+          "confidence": 0.9217505604028702,
+          "aligner": "native_hindi_ctc",
+          "roman": "vaalii"
+        },
+        {
+          "word": "गाड़ी",
+          "start": 36.1467,
+          "end": 36.3271,
+          "confidence": 0.39580398957650686,
+          "aligner": "native_hindi_ctc",
+          "roman": "gaaddii"
+        },
+        {
+          "word": "से",
+          "start": 36.4274,
+          "end": 36.4876,
+          "confidence": 0.97835573554039,
+          "aligner": "native_hindi_ctc",
+          "roman": "se"
+        },
+        {
+          "word": "अठारह",
+          "start": 36.5878,
+          "end": 36.8886,
+          "confidence": 0.6433182666854312,
+          "aligner": "native_hindi_ctc",
+          "roman": "atthaarah"
+        },
+        {
+          "word": "सौ",
+          "start": 36.9688,
+          "end": 37.029,
+          "confidence": 0.41912452643737197,
+          "aligner": "native_hindi_ctc",
+          "roman": "so"
+        },
+        {
+          "word": "किलोमीटर",
+          "start": 37.1292,
+          "end": 37.4701,
+          "confidence": 0.7711478562818633,
+          "aligner": "native_hindi_ctc",
+          "roman": "kilomiittar"
+        },
+        {
+          "word": "सड़कों",
+          "start": 37.5704,
+          "end": 37.791,
+          "confidence": 0.5037903832449047,
+          "aligner": "native_hindi_ctc",
+          "roman": "saddakom"
+        },
+        {
+          "word": "का",
+          "start": 37.8511,
+          "end": 37.8912,
+          "confidence": 0.522719694301486,
+          "aligner": "native_hindi_ctc",
+          "roman": "kaa"
+        },
+        {
+          "word": "सर्वे",
+          "start": 37.9915,
+          "end": 38.172,
+          "confidence": 0.5243713088333607,
+          "aligner": "native_hindi_ctc",
+          "roman": "sarve"
+        },
+        {
+          "word": "हुआ.",
+          "start": 38.2121,
+          "end": 38.3524,
+          "confidence": 0.9692085742950439,
+          "aligner": "native_hindi_ctc",
+          "roman": "huaa"
+        },
+        {
+          "word": "इससे",
+          "start": 38.8939,
+          "end": 39.0944,
+          "confidence": 0.6521307453513145,
+          "aligner": "native_hindi_ctc",
+          "roman": "isase"
+        },
+        {
+          "word": "रोड",
+          "start": 39.1545,
+          "end": 39.315,
+          "confidence": 0.24893083477703234,
+          "aligner": "native_hindi_ctc",
+          "roman": "rodd"
+        },
+        {
+          "word": "कंडीशंस",
+          "start": 39.3952,
+          "end": 39.7561,
+          "confidence": 0.46194878744609014,
+          "aligner": "native_hindi_ctc",
+          "roman": "kamddiishams"
+        },
+        {
+          "word": "असेस",
+          "start": 39.8163,
+          "end": 40.0569,
+          "confidence": 0.7110082202416379,
+          "aligner": "native_hindi_ctc",
+          "roman": "ases"
+        },
+        {
+          "word": "करने",
+          "start": 40.1171,
+          "end": 40.3176,
+          "confidence": 0.8380277752876282,
+          "aligner": "native_hindi_ctc",
+          "roman": "karane"
+        },
+        {
+          "word": "में",
+          "start": 40.3777,
+          "end": 40.458,
+          "confidence": 0.9860329180955887,
+          "aligner": "native_hindi_ctc",
+          "roman": "mem"
+        },
+        {
+          "word": "मदद",
+          "start": 40.5181,
+          "end": 40.7387,
+          "confidence": 0.6587895741249667,
+          "aligner": "native_hindi_ctc",
+          "roman": "madad"
+        },
+        {
+          "word": "मिलेगी.",
+          "start": 40.7988,
+          "end": 41.0796,
+          "confidence": 0.8375544597705206,
+          "aligner": "native_hindi_ctc",
+          "roman": "milegii"
+        }
+      ]
+    },
+    {
+      "segment": 5,
+      "passed": true,
+      "min_confidence": 0.027,
+      "mean_confidence": 0.8480664266650356,
+      "baseline_min": 0.006355831865221262,
+      "words": [
+        {
+          "word": "टेलीकॉम",
+          "start": 41.2801,
+          "end": 41.621,
+          "confidence": 0.7177,
+          "roman": "tteliikom"
+        },
+        {
+          "word": "डिपार्टमेंट",
+          "start": 41.641,
+          "end": 42.1223,
+          "confidence": 0.9342,
+          "roman": "ddipaarttamemtt"
+        },
+        {
+          "word": "के",
+          "start": 42.1223,
+          "end": 42.1824,
+          "confidence": 0.7571,
+          "roman": "ke"
+        },
+        {
+          "word": "मुताबिक",
+          "start": 42.2426,
+          "end": 42.5834,
+          "confidence": 0.995,
+          "roman": "mutaabik"
+        },
+        {
+          "word": "सितंबर",
+          "start": 42.6235,
+          "end": 43.0045,
+          "confidence": 0.913,
+          "roman": "sitambar"
+        },
+        {
+          "word": "तक",
+          "start": 43.0647,
+          "end": 43.205,
+          "confidence": 0.9899,
+          "roman": "tak"
+        },
+        {
+          "word": "इंडिया",
+          "start": 43.3253,
+          "end": 43.6061,
+          "confidence": 0.9607,
+          "roman": "imddiyaa"
+        },
+        {
+          "word": "में",
+          "start": 43.6462,
+          "end": 43.7464,
+          "confidence": 0.9921,
+          "roman": "mem"
+        },
+        {
+          "word": "इंटरनेट",
+          "start": 43.8266,
+          "end": 44.2076,
+          "confidence": 0.9643,
+          "roman": "imttaranett"
+        },
+        {
+          "word": "कनेक्शंस",
+          "start": 44.2477,
+          "end": 44.769,
+          "confidence": 0.8652,
+          "roman": "kanekshams"
+        },
+        {
+          "word": "एक",
+          "start": 45.1099,
+          "end": 45.2302,
+          "confidence": 0.932190865278244,
+          "aligner": "native_hindi_ctc",
+          "roman": "ek"
+        },
+        {
+          "word": "सौ",
+          "start": 45.2904,
+          "end": 45.3305,
+          "confidence": 0.4963033746826113,
+          "aligner": "native_hindi_ctc",
+          "roman": "sau"
+        },
+        {
+          "word": "तेरह",
+          "start": 45.4508,
+          "end": 45.6914,
+          "confidence": 0.027,
+          "roman": "terah"
+        },
+        {
+          "word": "करोड़",
+          "start": 45.6914,
+          "end": 45.9521,
+          "confidence": 0.7917,
+          "roman": "karodd"
+        },
+        {
+          "word": "से",
+          "start": 45.9922,
+          "end": 46.0523,
+          "confidence": 0.9906,
+          "roman": "se"
+        },
+        {
+          "word": "ज्यादा",
+          "start": 46.0924,
+          "end": 46.3932,
+          "confidence": 0.9946,
+          "roman": "jyaadaa"
+        },
+        {
+          "word": "हो",
+          "start": 46.4133,
+          "end": 46.4734,
+          "confidence": 0.9986,
+          "roman": "ho"
+        },
+        {
+          "word": "गए.",
+          "start": 46.5536,
+          "end": 46.6739,
+          "confidence": 0.8506,
+          "roman": "gae"
+        },
+        {
+          "word": "ये",
+          "start": 47.1151,
+          "end": 47.1752,
+          "confidence": 0.9207,
+          "roman": "ye"
+        },
+        {
+          "word": "कनेक्शंस",
+          "start": 47.2354,
+          "end": 47.6966,
+          "confidence": 0.8321,
+          "roman": "kanekshams"
+        },
+        {
+          "word": "हैं,",
+          "start": 47.7367,
+          "end": 47.857,
+          "confidence": 0.752,
+          "roman": "haim"
+        },
+        {
+          "word": "यूनिक",
+          "start": 48.0374,
+          "end": 48.258,
+          "confidence": 0.9519,
+          "roman": "yuunik"
+        },
+        {
+          "word": "यूज़र्स",
+          "start": 48.2981,
+          "end": 48.639,
+          "confidence": 0.7813,
+          "roman": "yuuzarsa"
+        },
+        {
+          "word": "नहीं.",
+          "start": 48.639,
+          "end": 48.8595,
+          "confidence": 0.9448,
+          "roman": "nahiim"
+        }
+      ]
+    },
+    {
+      "segment": 6,
+      "passed": true,
+      "min_confidence": 0.47138726331629893,
+      "mean_confidence": 0.8421426814706389,
+      "baseline_min": 0.47138726331629893,
+      "words": [
+        {
+          "word": "नए",
+          "start": 49.2005,
+          "end": 49.361,
+          "confidence": 0.7889,
+          "roman": "nae"
+        },
+        {
+          "word": "साल",
+          "start": 49.4412,
+          "end": 49.6418,
+          "confidence": 0.9505,
+          "roman": "saal"
+        },
+        {
+          "word": "की",
+          "start": 49.702,
+          "end": 49.8424,
+          "confidence": 0.8949,
+          "roman": "kii"
+        },
+        {
+          "word": "शुभकामनाएँ!",
+          "start": 49.9026,
+          "end": 50.6247,
+          "confidence": 0.7737,
+          "roman": "shubhakaamanaaem"
+        },
+        {
+          "word": "आपको",
+          "start": 51.0861,
+          "end": 51.3469,
+          "confidence": 0.8916,
+          "roman": "aapako"
+        },
+        {
+          "word": "कौनसी",
+          "start": 51.4873,
+          "end": 51.8684,
+          "confidence": 0.8347,
+          "roman": "kaunasii"
+        },
+        {
+          "word": "अपडेट",
+          "start": 51.8885,
+          "end": 52.2496,
+          "confidence": 0.8335,
+          "roman": "apaddett"
+        },
+        {
+          "word": "सबसे",
+          "start": 52.2897,
+          "end": 52.5103,
+          "confidence": 0.9122,
+          "roman": "sabase"
+        },
+        {
+          "word": "यूज़फुल",
+          "start": 52.5906,
+          "end": 52.9516,
+          "confidence": 0.5897,
+          "roman": "yuuzaphul"
+        },
+        {
+          "word": "लगी?",
+          "start": 52.9717,
+          "end": 53.2325,
+          "confidence": 0.9523,
+          "roman": "lagii"
+        },
+        {
+          "word": "कमेंट",
+          "start": 53.4531,
+          "end": 53.7941,
+          "confidence": 0.9532,
+          "roman": "kamemtt"
+        },
+        {
+          "word": "करें",
+          "start": 53.8343,
+          "end": 54.0549,
+          "confidence": 0.8295,
+          "roman": "karem"
+        },
+        {
+          "word": "और",
+          "start": 54.1953,
+          "end": 54.2956,
+          "confidence": 0.9901,
+          "roman": "aur"
+        },
+        {
+          "word": "टेकवेस्टन्यूज़",
+          "start": 54.3558,
+          "end": 54.9576,
+          "confidence": 0.4714,
+          "roman": "ttekavesttanyuuz"
+        },
+        {
+          "word": "को",
+          "start": 55.0178,
+          "end": 55.078,
+          "confidence": 0.9863,
+          "roman": "ko"
+        },
+        {
+          "word": "फॉलो",
+          "start": 55.1983,
+          "end": 55.439,
+          "confidence": 0.8535,
+          "roman": "pholo"
+        },
+        {
+          "word": "करें.",
+          "start": 55.5193,
+          "end": 55.7199,
+          "confidence": 0.8105,
+          "roman": "karem"
+        }
+      ]
+    }
+  ],
+  "failed_segments": [],
+  "alignment_version": "hindi-ctc-v1"
+}
