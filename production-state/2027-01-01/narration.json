@@ -450,8 +450,8 @@
     },
     {
       "title": "Delhi Laser Road Mapping",
-      "text": "Delhi mein laser aur three-sixty degree camera wali gaadi se atharah sau kilometer sadkon ka survey hua. Isse road conditions assess karne mein madad milegi.",
-      "spoken": "दिल्ली में लेज़र और थ्री-सिक्स्टी डिग्री कैमरा वाली गाड़ी से अठारह सौ किलोमीटर सड़कों का सर्वे हुआ. इससे रोड कंडीशंस असेस करने में मदद मिलेगी.",
+      "text": "Delhi mein laser aur teen sau saath degree camera wali gaadi se atharah sau kilometer sadkon ka survey hua. Isse road conditions assess karne mein madad milegi.",
+      "spoken": "दिल्ली में लेज़र और तीन सौ साठ डिग्री कैमरा वाली गाड़ी से अठारह सौ किलोमीटर सड़कों का सर्वे हुआ. इससे रोड कंडीशंस असेस करने में मदद मिलेगी.",
       "scene": "road_mapping",
       "stat": "1,800 KM SURVEYED",
       "mapping": [
@@ -472,8 +472,16 @@
           "और"
         ],
         [
-          "three-sixty",
-          "थ्री-सिक्स्टी"
+          "teen",
+          "तीन"
+        ],
+        [
+          "sau",
+          "सौ"
+        ],
+        [
+          "saath",
+          "साठ"
         ],
         [
           "degree",
