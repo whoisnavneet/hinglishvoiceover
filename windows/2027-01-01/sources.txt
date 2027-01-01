@@ -1,0 +1,5 @@
+Microsoft Support: Tips to improve PC performance in Windows
+https://support.microsoft.com/en-us/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows
+
+Microsoft Learn: Results for Memory Footprint assessment — definition of available memory
+https://learn.microsoft.com/en-us/windows-hardware/test/assessments/results-for-the-memory-footprint-assessment
