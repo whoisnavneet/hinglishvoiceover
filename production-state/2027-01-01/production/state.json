@@ -1,10 +1,10 @@
 {
   "edition": "2027-01-01",
-  "stage": "cpu_alignment_recovery",
+  "stage": "speech_checked",
   "repairs": {},
   "initial_attempts": 1,
   "last_error": "ValueError: narration: write only Hindi words in Devanagari, including numbers and dates",
-  "updated_at": "2027-01-01T03:11:53.441012+00:00",
+  "updated_at": "2027-01-01T03:13:49.155969+00:00",
   "last_alert": "f437ded1c1067833401682276181142f1157b24e61420b3ad0909e94658e4a44",
   "script_sha": "a7599b3c8abdcac85a09bd14f4fe8ef9aaca2bdb3095313c9ef25f8ac8e85acb",
   "gpu_seeds": [
