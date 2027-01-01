@@ -1,0 +1,9 @@
+{
+  "edition": "2027-01-01",
+  "audio_sha256": "993a48ec16b3f74667f5b1fde2a627cadd76a5c3e0b9b426cb49566427834c2f",
+  "script_sha256": "a7599b3c8abdcac85a09bd14f4fe8ef9aaca2bdb3095313c9ef25f8ac8e85acb",
+  "timings_sha256": "c028637e1ea3609b30b635e6329def889eb159db44c6ce8a6459024b2ed25e66",
+  "alignment_method": "MMS_FA_CTC+HINDI_CTC",
+  "render_owner": "external",
+  "status": "ready"
+}
