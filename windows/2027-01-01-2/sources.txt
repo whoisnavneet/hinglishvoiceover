@@ -1,0 +1,5 @@
+Microsoft Support: Keyboard shortcuts in Windows — Delete vs Shift + Delete
+https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows
+
+Microsoft Support: Windows File Recovery — stop writes, separate source/destination drives, no guarantee
+https://support.microsoft.com/en-gb/windows/experience/backup-recovery/windows-file-recovery
