@@ -1,0 +1,31 @@
+{
+  "edition": "2027-01-01",
+  "min_width": 720,
+  "assets": [
+    {
+      "story": 1,
+      "type": "motion",
+      "reason": "Original labelled security notice diagram: employee work accounts, affected customer contact/billing records, unaffected app data/login credentials. Avoid simulated actual login or breach screenshots."
+    },
+    {
+      "story": 2,
+      "type": "motion",
+      "reason": "Original clearly labelled Microsoft voluntary exit timeline, four eligible countries; no assumed departure count or real employee imagery."
+    },
+    {
+      "story": 3,
+      "type": "motion",
+      "reason": "Original data chart 63 lakh workforce, net hiring slower, skill icons for AI/cloud/cybersecurity. Attribute Quess report."
+    },
+    {
+      "story": 4,
+      "type": "motion",
+      "reason": "Illustrative laser-equipped survey vehicle and road mapping visualization, label as illustration; show 1,800 km surveyed, no actual government footage implied."
+    },
+    {
+      "story": 5,
+      "type": "motion",
+      "reason": "Original India internet connection graphic with 113.35 crore statistic from DoT September 2026, clarify connections rather than unique users."
+    }
+  ]
+}
