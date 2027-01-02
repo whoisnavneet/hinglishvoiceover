@@ -1,0 +1,31 @@
+{
+  "edition": "2027-01-02",
+  "min_width": 720,
+  "assets": [
+    {
+      "story": 1,
+      "type": "motion",
+      "reason": "Original clearly labelled Aadhaar app email-update concept, ₹75 → ₹0 for email updates in the app until 31 Dec 2027. No actual Aadhaar card data or UI impersonation."
+    },
+    {
+      "story": 2,
+      "type": "motion",
+      "reason": "Original illustrative smartphone silhouette paired with labelled Assam semiconductor assembly/testing/packaging line; distinguish planned new brand from an already launched product."
+    },
+    {
+      "story": 3,
+      "type": "motion",
+      "reason": "Original UPI payments data visual, ₹32.37 lakh crore and record monthly volume; separate timeline for extended third-party app market-share cap compliance deadline. No fake bank transaction screenshot."
+    },
+    {
+      "story": 4,
+      "type": "motion",
+      "reason": "Original illustrative AI model/security architecture threat assessment diagram with defensive controls. Attribute warning to minister; no simulation of an actual breach."
+    },
+    {
+      "story": 5,
+      "type": "motion",
+      "reason": "Original illustrative X-ray polarimetry satellite observation and astronomical source visualization labelled illustration, third proposal cycle, Indian and international researchers."
+    }
+  ]
+}
