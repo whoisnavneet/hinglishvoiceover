@@ -1,0 +1,2 @@
+https://support.microsoft.com/en-us/windows/security/encryption/find-your-bitlocker-recovery-key
+https://support.microsoft.com/en-us/windows/security/encryption/back-up-your-bitlocker-recovery-key
