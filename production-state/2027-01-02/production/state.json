@@ -1,10 +1,10 @@
 {
   "edition": "2027-01-02",
-  "stage": "cpu_alignment_recovery",
+  "stage": "speech_checked",
   "repairs": {},
   "initial_attempts": 1,
   "script_sha": "6dd2c24a5b8bd5a0bfef660fcce2a7b84cff0a80b637dd5ff39f8d42de90fbcc",
-  "updated_at": "2027-01-02T03:40:23.040686+00:00",
+  "updated_at": "2027-01-02T03:43:23.326034+00:00",
   "gpu_seeds": [
     160406142
   ],

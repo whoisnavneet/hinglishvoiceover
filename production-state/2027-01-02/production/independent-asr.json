@@ -1,0 +1,1093 @@
+{
+  "model": "faster-whisper/large-v3",
+  "language": "hi",
+  "segments": [
+    {
+      "segment": 0,
+      "expected": "आधार में ईमेल अपडेट कराना है? इस साल भी पैसे बचेंगे।",
+      "recognized": "आधार में email update कराना है, इस साल भी पैसे बचेंगे",
+      "words": [
+        {
+          "word": "आधार",
+          "start": 0.0,
+          "end": 0.42,
+          "probability": 0.9901
+        },
+        {
+          "word": "में",
+          "start": 0.42,
+          "end": 0.6,
+          "probability": 0.9988
+        },
+        {
+          "word": "email",
+          "start": 0.6,
+          "end": 0.76,
+          "probability": 0.6693
+        },
+        {
+          "word": "update",
+          "start": 0.76,
+          "end": 1.1,
+          "probability": 0.8711
+        },
+        {
+          "word": "कराना",
+          "start": 1.1,
+          "end": 1.56,
+          "probability": 0.9991
+        },
+        {
+          "word": "है,",
+          "start": 1.56,
+          "end": 1.72,
+          "probability": 0.9998
+        },
+        {
+          "word": "इस",
+          "start": 1.78,
+          "end": 2.0,
+          "probability": 0.9995
+        },
+        {
+          "word": "साल",
+          "start": 2.0,
+          "end": 2.24,
+          "probability": 0.9984
+        },
+        {
+          "word": "भी",
+          "start": 2.24,
+          "end": 2.34,
+          "probability": 0.9992
+        },
+        {
+          "word": "पैसे",
+          "start": 2.34,
+          "end": 2.56,
+          "probability": 0.9991
+        },
+        {
+          "word": "बचेंगे",
+          "start": 2.56,
+          "end": 3.0,
+          "probability": 0.9982
+        }
+      ],
+      "mean_logprob": [
+        -0.03625208901034461
+      ]
+    },
+    {
+      "segment": 1,
+      "expected": "यूआईडीएआई ने आधार ऐप से ईमेल अपडेट की पचहत्तर रुपये वाली फी दिसंबर के आखिरी दिन तक माफ रखी है। ये छूट सिर्फ ऐप से ईमेल अपडेट पर है।",
+      "recognized": "UIDI ने आधार एप से email update की 75 रुपे वाली fee दिसमबर के आखरी दिन तक माफ रखी है ये छूट सिर्फ app से email update पर है",
+      "words": [
+        {
+          "word": "UIDI",
+          "start": 3.32,
+          "end": 3.9,
+          "probability": 0.938
+        },
+        {
+          "word": "ने",
+          "start": 3.9,
+          "end": 4.12,
+          "probability": 0.999
+        },
+        {
+          "word": "आधार",
+          "start": 4.12,
+          "end": 4.5,
+          "probability": 0.9555
+        },
+        {
+          "word": "एप",
+          "start": 4.5,
+          "end": 4.7,
+          "probability": 0.863
+        },
+        {
+          "word": "से",
+          "start": 4.7,
+          "end": 4.88,
+          "probability": 0.9934
+        },
+        {
+          "word": "email",
+          "start": 4.88,
+          "end": 5.08,
+          "probability": 0.5757
+        },
+        {
+          "word": "update",
+          "start": 5.08,
+          "end": 5.38,
+          "probability": 0.9376
+        },
+        {
+          "word": "की",
+          "start": 5.38,
+          "end": 5.62,
+          "probability": 0.9994
+        },
+        {
+          "word": "75",
+          "start": 5.62,
+          "end": 5.74,
+          "probability": 0.9434
+        },
+        {
+          "word": "रुपे",
+          "start": 5.74,
+          "end": 6.14,
+          "probability": 0.9563
+        },
+        {
+          "word": "वाली",
+          "start": 6.14,
+          "end": 6.42,
+          "probability": 0.9983
+        },
+        {
+          "word": "fee",
+          "start": 6.42,
+          "end": 6.56,
+          "probability": 0.912
+        },
+        {
+          "word": "दिसमबर",
+          "start": 6.56,
+          "end": 6.96,
+          "probability": 0.9154
+        },
+        {
+          "word": "के",
+          "start": 6.96,
+          "end": 7.14,
+          "probability": 0.9985
+        },
+        {
+          "word": "आखरी",
+          "start": 7.14,
+          "end": 7.44,
+          "probability": 0.994
+        },
+        {
+          "word": "दिन",
+          "start": 7.44,
+          "end": 7.64,
+          "probability": 0.9995
+        },
+        {
+          "word": "तक",
+          "start": 7.64,
+          "end": 7.82,
+          "probability": 0.9994
+        },
+        {
+          "word": "माफ",
+          "start": 7.82,
+          "end": 8.08,
+          "probability": 0.9906
+        },
+        {
+          "word": "रखी",
+          "start": 8.08,
+          "end": 8.26,
+          "probability": 0.9636
+        },
+        {
+          "word": "है",
+          "start": 8.26,
+          "end": 8.46,
+          "probability": 0.9998
+        },
+        {
+          "word": "ये",
+          "start": 8.46,
+          "end": 9.04,
+          "probability": 0.7976
+        },
+        {
+          "word": "छूट",
+          "start": 9.04,
+          "end": 9.32,
+          "probability": 0.9792
+        },
+        {
+          "word": "सिर्फ",
+          "start": 9.32,
+          "end": 9.56,
+          "probability": 0.9963
+        },
+        {
+          "word": "app",
+          "start": 9.56,
+          "end": 9.72,
+          "probability": 0.5904
+        },
+        {
+          "word": "से",
+          "start": 9.72,
+          "end": 9.98,
+          "probability": 0.9989
+        },
+        {
+          "word": "email",
+          "start": 9.98,
+          "end": 10.2,
+          "probability": 0.9999
+        },
+        {
+          "word": "update",
+          "start": 10.2,
+          "end": 10.52,
+          "probability": 0.9997
+        },
+        {
+          "word": "पर",
+          "start": 10.52,
+          "end": 10.76,
+          "probability": 0.9997
+        },
+        {
+          "word": "है",
+          "start": 10.76,
+          "end": 10.92,
+          "probability": 0.9998
+        }
+      ],
+      "mean_logprob": [
+        -0.06411003179848195,
+        -0.06411003179848195
+      ]
+    },
+    {
+      "segment": 2,
+      "expected": "आईटी मिनिस्टर के मुताबिक इस साल इंडिया का अपना मोबाइल ब्रांड आएगा। असम में टाटा का चिप पैकेजिंग प्लांट पहले छह महीनों में खुलने की उम्मीद है।",
+      "recognized": "IT मिनिस्टर के मताबिक इस साल इंडिया का अपना मोबाइल ब्रेंड आएगा असम में टाटा का चिप पैकेजिंग प्लांट पहले 6 महीनों में खुलने की उम्मीद है",
+      "words": [
+        {
+          "word": "IT",
+          "start": 11.28,
+          "end": 11.48,
+          "probability": 0.903
+        },
+        {
+          "word": "मिनिस्टर",
+          "start": 11.48,
+          "end": 11.88,
+          "probability": 0.9039
+        },
+        {
+          "word": "के",
+          "start": 11.88,
+          "end": 12.1,
+          "probability": 0.9982
+        },
+        {
+          "word": "मताबिक",
+          "start": 12.1,
+          "end": 12.52,
+          "probability": 0.9629
+        },
+        {
+          "word": "इस",
+          "start": 12.52,
+          "end": 12.8,
+          "probability": 0.9663
+        },
+        {
+          "word": "साल",
+          "start": 12.8,
+          "end": 13.02,
+          "probability": 0.9987
+        },
+        {
+          "word": "इंडिया",
+          "start": 13.02,
+          "end": 13.28,
+          "probability": 0.9985
+        },
+        {
+          "word": "का",
+          "start": 13.28,
+          "end": 13.5,
+          "probability": 0.9998
+        },
+        {
+          "word": "अपना",
+          "start": 13.5,
+          "end": 13.82,
+          "probability": 0.9998
+        },
+        {
+          "word": "मोबाइल",
+          "start": 13.82,
+          "end": 14.3,
+          "probability": 0.8953
+        },
+        {
+          "word": "ब्रेंड",
+          "start": 14.3,
+          "end": 14.68,
+          "probability": 0.9724
+        },
+        {
+          "word": "आएगा",
+          "start": 14.68,
+          "end": 14.96,
+          "probability": 0.9961
+        },
+        {
+          "word": "असम",
+          "start": 14.96,
+          "end": 15.84,
+          "probability": 0.9082
+        },
+        {
+          "word": "में",
+          "start": 15.84,
+          "end": 16.04,
+          "probability": 0.8532
+        },
+        {
+          "word": "टाटा",
+          "start": 16.04,
+          "end": 16.26,
+          "probability": 0.9828
+        },
+        {
+          "word": "का",
+          "start": 16.26,
+          "end": 16.46,
+          "probability": 0.9998
+        },
+        {
+          "word": "चिप",
+          "start": 16.46,
+          "end": 16.66,
+          "probability": 0.9938
+        },
+        {
+          "word": "पैकेजिंग",
+          "start": 16.66,
+          "end": 17.14,
+          "probability": 0.9961
+        },
+        {
+          "word": "प्लांट",
+          "start": 17.14,
+          "end": 17.4,
+          "probability": 0.9635
+        },
+        {
+          "word": "पहले",
+          "start": 17.4,
+          "end": 17.98,
+          "probability": 0.9913
+        },
+        {
+          "word": "6",
+          "start": 17.98,
+          "end": 18.14,
+          "probability": 0.4938
+        },
+        {
+          "word": "महीनों",
+          "start": 18.14,
+          "end": 18.68,
+          "probability": 0.948
+        },
+        {
+          "word": "में",
+          "start": 18.68,
+          "end": 18.76,
+          "probability": 0.9998
+        },
+        {
+          "word": "खुलने",
+          "start": 18.76,
+          "end": 19.06,
+          "probability": 0.9984
+        },
+        {
+          "word": "की",
+          "start": 19.06,
+          "end": 19.22,
+          "probability": 0.996
+        },
+        {
+          "word": "उम्मीद",
+          "start": 19.22,
+          "end": 19.56,
+          "probability": 0.9805
+        },
+        {
+          "word": "है",
+          "start": 19.56,
+          "end": 19.66,
+          "probability": 0.9997
+        }
+      ],
+      "mean_logprob": [
+        -0.05787185839259289,
+        -0.05787185839259289
+      ]
+    },
+    {
+      "segment": 3,
+      "expected": "दिसंबर में यूपीआई ने नया रिकॉर्ड बनाया। पेमेंट्स की वैल्यू बत्तीस लाख करोड़ से ज्यादा रही। ऐप मार्केट शेयर लिमिट की डेडलाइन भी एक साल आगे बढ़ी है।",
+      "recognized": "दिसंबर में UPI ने नया रिकॉर्ड बनाया पेमेंट्स की वैल्यू 32 लाग करोड से ज्यादा रही एप मार्केट शेयर लिमिट की डेडलाइन भी एक साल आगे बढ़ी है",
+      "words": [
+        {
+          "word": "दिसंबर",
+          "start": 19.88,
+          "end": 20.44,
+          "probability": 0.927
+        },
+        {
+          "word": "में",
+          "start": 20.44,
+          "end": 20.64,
+          "probability": 0.999
+        },
+        {
+          "word": "UPI",
+          "start": 20.64,
+          "end": 21.02,
+          "probability": 0.8934
+        },
+        {
+          "word": "ने",
+          "start": 21.02,
+          "end": 21.16,
+          "probability": 0.9988
+        },
+        {
+          "word": "नया",
+          "start": 21.16,
+          "end": 21.4,
+          "probability": 0.9856
+        },
+        {
+          "word": "रिकॉर्ड",
+          "start": 21.4,
+          "end": 21.7,
+          "probability": 0.9259
+        },
+        {
+          "word": "बनाया",
+          "start": 21.7,
+          "end": 22.0,
+          "probability": 0.9993
+        },
+        {
+          "word": "पेमेंट्स",
+          "start": 22.0,
+          "end": 22.88,
+          "probability": 0.9372
+        },
+        {
+          "word": "की",
+          "start": 22.88,
+          "end": 23.0,
+          "probability": 0.9991
+        },
+        {
+          "word": "वैल्यू",
+          "start": 23.0,
+          "end": 23.28,
+          "probability": 0.9842
+        },
+        {
+          "word": "32",
+          "start": 23.28,
+          "end": 23.48,
+          "probability": 0.9751
+        },
+        {
+          "word": "लाग",
+          "start": 23.48,
+          "end": 23.78,
+          "probability": 0.9072
+        },
+        {
+          "word": "करोड",
+          "start": 23.78,
+          "end": 24.08,
+          "probability": 0.9929
+        },
+        {
+          "word": "से",
+          "start": 24.08,
+          "end": 24.2,
+          "probability": 0.9955
+        },
+        {
+          "word": "ज्यादा",
+          "start": 24.2,
+          "end": 24.44,
+          "probability": 0.924
+        },
+        {
+          "word": "रही",
+          "start": 24.44,
+          "end": 24.7,
+          "probability": 0.9997
+        },
+        {
+          "word": "एप",
+          "start": 24.7,
+          "end": 25.34,
+          "probability": 0.8961
+        },
+        {
+          "word": "मार्केट",
+          "start": 25.34,
+          "end": 25.76,
+          "probability": 0.9842
+        },
+        {
+          "word": "शेयर",
+          "start": 25.76,
+          "end": 26.0,
+          "probability": 0.9764
+        },
+        {
+          "word": "लिमिट",
+          "start": 26.0,
+          "end": 26.26,
+          "probability": 0.9967
+        },
+        {
+          "word": "की",
+          "start": 26.26,
+          "end": 26.38,
+          "probability": 0.9992
+        },
+        {
+          "word": "डेडलाइन",
+          "start": 26.38,
+          "end": 26.76,
+          "probability": 0.9858
+        },
+        {
+          "word": "भी",
+          "start": 26.76,
+          "end": 26.92,
+          "probability": 0.9996
+        },
+        {
+          "word": "एक",
+          "start": 26.92,
+          "end": 27.08,
+          "probability": 0.9856
+        },
+        {
+          "word": "साल",
+          "start": 27.08,
+          "end": 27.26,
+          "probability": 0.9988
+        },
+        {
+          "word": "आगे",
+          "start": 27.26,
+          "end": 27.44,
+          "probability": 0.9896
+        },
+        {
+          "word": "बढ़ी",
+          "start": 27.44,
+          "end": 27.7,
+          "probability": 0.9824
+        },
+        {
+          "word": "है",
+          "start": 27.7,
+          "end": 27.86,
+          "probability": 0.9998
+        }
+      ],
+      "mean_logprob": [
+        -0.0605308452532405,
+        -0.0605308452532405,
+        -0.0605308452532405
+      ]
+    },
+    {
+      "segment": 4,
+      "expected": "अश्विनी वैष्णव ने चेतावनी दी कि पावरफुल एआई मॉडल्स पुराने सिक्योरिटी सिस्टम्स की कमियां ढूंढ सकते हैं। कंपनीज़ को अपनी सिक्योरिटी आर्किटेक्चर दोबारा सोचनी पड़ सकती है।",
+      "recognized": "अश्विनी वैश्णव ने चितावनी दी कि powerful AI models पुराने security systems की कमिया ढूंढ सकते हैं। कमपनीज को अपनी security architecture दुबारा सोचनी पड़ सकती है।",
+      "words": [
+        {
+          "word": "अश्विनी",
+          "start": 28.16,
+          "end": 28.5,
+          "probability": 0.9272
+        },
+        {
+          "word": "वैश्णव",
+          "start": 28.5,
+          "end": 28.88,
+          "probability": 0.9453
+        },
+        {
+          "word": "ने",
+          "start": 28.88,
+          "end": 29.02,
+          "probability": 0.9886
+        },
+        {
+          "word": "चितावनी",
+          "start": 29.02,
+          "end": 29.42,
+          "probability": 0.9845
+        },
+        {
+          "word": "दी",
+          "start": 29.42,
+          "end": 29.58,
+          "probability": 0.9965
+        },
+        {
+          "word": "कि",
+          "start": 29.58,
+          "end": 29.72,
+          "probability": 0.9654
+        },
+        {
+          "word": "powerful",
+          "start": 29.72,
+          "end": 29.92,
+          "probability": 0.4481
+        },
+        {
+          "word": "AI",
+          "start": 29.92,
+          "end": 30.3,
+          "probability": 0.9956
+        },
+        {
+          "word": "models",
+          "start": 30.3,
+          "end": 30.64,
+          "probability": 0.9793
+        },
+        {
+          "word": "पुराने",
+          "start": 30.64,
+          "end": 31.12,
+          "probability": 0.9986
+        },
+        {
+          "word": "security",
+          "start": 31.12,
+          "end": 31.44,
+          "probability": 0.9973
+        },
+        {
+          "word": "systems",
+          "start": 31.44,
+          "end": 31.92,
+          "probability": 0.9897
+        },
+        {
+          "word": "की",
+          "start": 31.92,
+          "end": 32.36,
+          "probability": 0.999
+        },
+        {
+          "word": "कमिया",
+          "start": 32.36,
+          "end": 32.6,
+          "probability": 0.9817
+        },
+        {
+          "word": "ढूंढ",
+          "start": 32.6,
+          "end": 32.86,
+          "probability": 0.9027
+        },
+        {
+          "word": "सकते",
+          "start": 32.86,
+          "end": 33.08,
+          "probability": 0.9988
+        },
+        {
+          "word": "हैं।",
+          "start": 33.08,
+          "end": 33.48,
+          "probability": 0.8779
+        },
+        {
+          "word": "कमपनीज",
+          "start": 33.48,
+          "end": 33.98,
+          "probability": 0.8435
+        },
+        {
+          "word": "को",
+          "start": 33.98,
+          "end": 34.16,
+          "probability": 0.9736
+        },
+        {
+          "word": "अपनी",
+          "start": 34.16,
+          "end": 34.26,
+          "probability": 0.9977
+        },
+        {
+          "word": "security",
+          "start": 34.26,
+          "end": 34.64,
+          "probability": 0.9981
+        },
+        {
+          "word": "architecture",
+          "start": 34.64,
+          "end": 35.16,
+          "probability": 0.9717
+        },
+        {
+          "word": "दुबारा",
+          "start": 35.16,
+          "end": 35.74,
+          "probability": 0.9729
+        },
+        {
+          "word": "सोचनी",
+          "start": 35.74,
+          "end": 36.14,
+          "probability": 0.992
+        },
+        {
+          "word": "पड़",
+          "start": 36.14,
+          "end": 36.3,
+          "probability": 0.958
+        },
+        {
+          "word": "सकती",
+          "start": 36.3,
+          "end": 36.5,
+          "probability": 0.9991
+        },
+        {
+          "word": "है।",
+          "start": 36.5,
+          "end": 36.74,
+          "probability": 0.9632
+        }
+      ],
+      "mean_logprob": [
+        -0.08570253467559814,
+        -0.08570253467559814
+      ]
+    },
+    {
+      "segment": 5,
+      "expected": "इसरो ने एक्सपोसैट मिशन के ऑब्जर्वेशन टाइम के लिए नए रिसर्च प्रपोज़ल्स मंगाए हैं। इंडियन और इंटरनेशनल साइंटिस्ट्स अंतरिक्ष के सोर्सेज़ पर रिसर्च के लिए अप्लाई कर सकते हैं।",
+      "recognized": "स्वरोनेक्स पोसेट मिशन के उब्जरवेशन टाइम के लिए नए रिसर्च प्रपोजल्स मंगाए हैं इंडियन और इंटरनेशनल साइंटिस्ट अंतरिक्ष के सोर्सेस पर रिसर्च के लिए अपलाई कर सकते हैं",
+      "words": [
+        {
+          "word": "स्वरोनेक्स",
+          "start": 36.92,
+          "end": 37.58,
+          "probability": 0.8363
+        },
+        {
+          "word": "पोसेट",
+          "start": 37.58,
+          "end": 37.82,
+          "probability": 0.902
+        },
+        {
+          "word": "मिशन",
+          "start": 37.82,
+          "end": 38.1,
+          "probability": 0.9864
+        },
+        {
+          "word": "के",
+          "start": 38.1,
+          "end": 38.28,
+          "probability": 0.9996
+        },
+        {
+          "word": "उब्जरवेशन",
+          "start": 38.28,
+          "end": 38.82,
+          "probability": 0.8225
+        },
+        {
+          "word": "टाइम",
+          "start": 38.82,
+          "end": 39.04,
+          "probability": 0.9917
+        },
+        {
+          "word": "के",
+          "start": 39.04,
+          "end": 39.22,
+          "probability": 0.9996
+        },
+        {
+          "word": "लिए",
+          "start": 39.22,
+          "end": 39.38,
+          "probability": 0.9997
+        },
+        {
+          "word": "नए",
+          "start": 39.38,
+          "end": 39.96,
+          "probability": 0.9767
+        },
+        {
+          "word": "रिसर्च",
+          "start": 39.96,
+          "end": 40.34,
+          "probability": 0.9742
+        },
+        {
+          "word": "प्रपोजल्स",
+          "start": 40.34,
+          "end": 40.74,
+          "probability": 0.9564
+        },
+        {
+          "word": "मंगाए",
+          "start": 40.74,
+          "end": 41.0,
+          "probability": 0.9605
+        },
+        {
+          "word": "हैं",
+          "start": 41.0,
+          "end": 41.22,
+          "probability": 0.9838
+        },
+        {
+          "word": "इंडियन",
+          "start": 41.22,
+          "end": 41.52,
+          "probability": 0.9652
+        },
+        {
+          "word": "और",
+          "start": 41.52,
+          "end": 41.74,
+          "probability": 0.9996
+        },
+        {
+          "word": "इंटरनेशनल",
+          "start": 41.74,
+          "end": 42.14,
+          "probability": 0.9962
+        },
+        {
+          "word": "साइंटिस्ट",
+          "start": 42.14,
+          "end": 42.58,
+          "probability": 0.9695
+        },
+        {
+          "word": "अंतरिक्ष",
+          "start": 42.58,
+          "end": 42.96,
+          "probability": 0.9847
+        },
+        {
+          "word": "के",
+          "start": 42.96,
+          "end": 43.18,
+          "probability": 0.9968
+        },
+        {
+          "word": "सोर्सेस",
+          "start": 43.18,
+          "end": 43.84,
+          "probability": 0.875
+        },
+        {
+          "word": "पर",
+          "start": 43.84,
+          "end": 44.04,
+          "probability": 0.9964
+        },
+        {
+          "word": "रिसर्च",
+          "start": 44.04,
+          "end": 44.3,
+          "probability": 0.9991
+        },
+        {
+          "word": "के",
+          "start": 44.3,
+          "end": 44.46,
+          "probability": 0.9998
+        },
+        {
+          "word": "लिए",
+          "start": 44.46,
+          "end": 44.58,
+          "probability": 0.9997
+        },
+        {
+          "word": "अपलाई",
+          "start": 44.58,
+          "end": 44.94,
+          "probability": 0.9197
+        },
+        {
+          "word": "कर",
+          "start": 44.94,
+          "end": 45.04,
+          "probability": 0.9998
+        },
+        {
+          "word": "सकते",
+          "start": 45.04,
+          "end": 45.32,
+          "probability": 0.9996
+        },
+        {
+          "word": "हैं",
+          "start": 45.32,
+          "end": 45.52,
+          "probability": 0.9998
+        }
+      ],
+      "mean_logprob": [
+        -0.07438779299457868,
+        -0.07438779299457868
+      ]
+    },
+    {
+      "segment": 6,
+      "expected": "कौनसी अपडेट सबसे यूज़फुल लगी? कमेंट करें और डेली टेक के लिए टेकवेस्टन्यूज़ को फॉलो करें।",
+      "recognized": "कौन सी अपडेट सबसे यूजफुल लगी? कमेंट करें और डेली टेक के लिए TechWest News को फॉलो करें",
+      "words": [
+        {
+          "word": "कौन",
+          "start": 45.68,
+          "end": 45.92,
+          "probability": 0.9767
+        },
+        {
+          "word": "सी",
+          "start": 45.92,
+          "end": 46.08,
+          "probability": 0.9535
+        },
+        {
+          "word": "अपडेट",
+          "start": 46.08,
+          "end": 46.44,
+          "probability": 0.9186
+        },
+        {
+          "word": "सबसे",
+          "start": 46.44,
+          "end": 47.02,
+          "probability": 0.9829
+        },
+        {
+          "word": "यूजफुल",
+          "start": 47.02,
+          "end": 47.42,
+          "probability": 0.9188
+        },
+        {
+          "word": "लगी?",
+          "start": 47.42,
+          "end": 47.62,
+          "probability": 0.9974
+        },
+        {
+          "word": "कमेंट",
+          "start": 48.18,
+          "end": 48.7,
+          "probability": 0.9947
+        },
+        {
+          "word": "करें",
+          "start": 48.7,
+          "end": 48.96,
+          "probability": 0.9851
+        },
+        {
+          "word": "और",
+          "start": 48.96,
+          "end": 49.24,
+          "probability": 0.9969
+        },
+        {
+          "word": "डेली",
+          "start": 49.24,
+          "end": 49.56,
+          "probability": 0.9798
+        },
+        {
+          "word": "टेक",
+          "start": 49.56,
+          "end": 49.74,
+          "probability": 0.9948
+        },
+        {
+          "word": "के",
+          "start": 49.74,
+          "end": 49.9,
+          "probability": 0.9984
+        },
+        {
+          "word": "लिए",
+          "start": 49.9,
+          "end": 50.04,
+          "probability": 0.9996
+        },
+        {
+          "word": "TechWest",
+          "start": 50.04,
+          "end": 50.82,
+          "probability": 0.3925
+        },
+        {
+          "word": "News",
+          "start": 50.82,
+          "end": 50.98,
+          "probability": 0.9924
+        },
+        {
+          "word": "को",
+          "start": 50.98,
+          "end": 51.24,
+          "probability": 0.9997
+        },
+        {
+          "word": "फॉलो",
+          "start": 51.24,
+          "end": 51.54,
+          "probability": 0.9718
+        },
+        {
+          "word": "करें",
+          "start": 51.54,
+          "end": 51.8,
+          "probability": 0.9959
+        }
+      ],
+      "mean_logprob": [
+        -0.09632588638348526,
+        -0.09632588638348526,
+        -0.09632588638348526
+      ]
+    }
+  ],
+  "note": "Independent ASR diagnostic, not approved timing data"
+}
