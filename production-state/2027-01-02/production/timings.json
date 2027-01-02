@@ -1,0 +1,2825 @@
+{
+  "method": "MMS_FA_CTC",
+  "alignment_version": "hindi-ctc-v1",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.32,
+      "words": [
+        {
+          "text": "Aadhaar",
+          "start": 0.0805,
+          "end": 0.4427
+        },
+        {
+          "text": "mein",
+          "start": 0.503,
+          "end": 0.6036
+        },
+        {
+          "text": "email",
+          "start": 0.7042,
+          "end": 0.9256
+        },
+        {
+          "text": "update",
+          "start": 1.0061,
+          "end": 1.2878
+        },
+        {
+          "text": "karana",
+          "start": 1.328,
+          "end": 1.6499
+        },
+        {
+          "text": "hai?",
+          "start": 1.6701,
+          "end": 1.7707
+        },
+        {
+          "text": "Is",
+          "start": 1.9518,
+          "end": 2.0322
+        },
+        {
+          "text": "saal",
+          "start": 2.0725,
+          "end": 2.2536
+        },
+        {
+          "text": "bhi",
+          "start": 2.2737,
+          "end": 2.3944
+        },
+        {
+          "text": "paise",
+          "start": 2.4145,
+          "end": 2.6359
+        },
+        {
+          "text": "bachenge.",
+          "start": 2.6761,
+          "end": 3.0584
+        }
+      ],
+      "voice_words": [
+        {
+          "word": "आधार",
+          "start": 0.0805,
+          "end": 0.4427,
+          "confidence": 0.8999
+        },
+        {
+          "word": "में",
+          "start": 0.503,
+          "end": 0.6036,
+          "confidence": 0.9933
+        },
+        {
+          "word": "ईमेल",
+          "start": 0.7042,
+          "end": 0.9256,
+          "confidence": 0.9744
+        },
+        {
+          "word": "अपडेट",
+          "start": 1.0061,
+          "end": 1.2878,
+          "confidence": 0.898
+        },
+        {
+          "word": "कराना",
+          "start": 1.328,
+          "end": 1.6499,
+          "confidence": 0.9962
+        },
+        {
+          "word": "है?",
+          "start": 1.6701,
+          "end": 1.7707,
+          "confidence": 0.9957
+        },
+        {
+          "word": "इस",
+          "start": 1.9518,
+          "end": 2.0322,
+          "confidence": 0.9467
+        },
+        {
+          "word": "साल",
+          "start": 2.0725,
+          "end": 2.2536,
+          "confidence": 0.9963
+        },
+        {
+          "word": "भी",
+          "start": 2.2737,
+          "end": 2.3944,
+          "confidence": 0.874
+        },
+        {
+          "word": "पैसे",
+          "start": 2.4145,
+          "end": 2.6359,
+          "confidence": 0.9305
+        },
+        {
+          "word": "बचेंगे।",
+          "start": 2.6761,
+          "end": 3.0584,
+          "confidence": 0.9949
+        }
+      ],
+      "captions": [
+        [
+          {
+            "text": "Aadhaar",
+            "start": 0.0805,
+            "end": 0.4427
+          },
+          {
+            "text": "mein",
+            "start": 0.503,
+            "end": 0.6036
+          },
+          {
+            "text": "email",
+            "start": 0.7042,
+            "end": 0.9256
+          },
+          {
+            "text": "update",
+            "start": 1.0061,
+            "end": 1.2878
+          },
+          {
+            "text": "karana",
+            "start": 1.328,
+            "end": 1.6499
+          }
+        ],
+        [
+          {
+            "text": "hai?",
+            "start": 1.6701,
+            "end": 1.7707
+          },
+          {
+            "text": "Is",
+            "start": 1.9518,
+            "end": 2.0322
+          },
+          {
+            "text": "saal",
+            "start": 2.0725,
+            "end": 2.2536
+          },
+          {
+            "text": "bhi",
+            "start": 2.2737,
+            "end": 2.3944
+          },
+          {
+            "text": "paise",
+            "start": 2.4145,
+            "end": 2.6359
+          }
+        ],
+        [
+          {
+            "text": "bachenge.",
+            "start": 2.6761,
+            "end": 3.0584
+          }
+        ]
+      ]
+    },
+    {
+      "start": 3.32,
+      "end": 11.28,
+      "words": [
+        {
+          "text": "UIDAI",
+          "start": 3.4403,
+          "end": 4.0218
+        },
+        {
+          "text": "ne",
+          "start": 4.0418,
+          "end": 4.102
+        },
+        {
+          "text": "Aadhaar",
+          "start": 4.2022,
+          "end": 4.503
+        },
+        {
+          "text": "app",
+          "start": 4.6032,
+          "end": 4.7235
+        },
+        {
+          "text": "se",
+          "start": 4.7837,
+          "end": 4.8639
+        },
+        {
+          "text": "email",
+          "start": 5.0243,
+          "end": 5.2448
+        },
+        {
+          "text": "update",
+          "start": 5.305,
+          "end": 5.5456
+        },
+        {
+          "text": "ki",
+          "start": 5.5656,
+          "end": 5.6659
+        },
+        {
+          "text": "pachahttar",
+          "start": 5.6859,
+          "end": 6.0469
+        },
+        {
+          "text": "rupaye",
+          "start": 6.0669,
+          "end": 6.2273
+        },
+        {
+          "text": "wali",
+          "start": 6.2875,
+          "end": 6.508
+        },
+        {
+          "text": "fee",
+          "start": 6.5281,
+          "end": 6.6484
+        },
+        {
+          "text": "December",
+          "start": 6.6885,
+          "end": 7.0293
+        },
+        {
+          "text": "ke",
+          "start": 7.0694,
+          "end": 7.1496
+        },
+        {
+          "text": "aakhiri",
+          "start": 7.2499,
+          "end": 7.5506
+        },
+        {
+          "text": "din",
+          "start": 7.5707,
+          "end": 7.6709
+        },
+        {
+          "text": "tak",
+          "start": 7.711,
+          "end": 7.8514
+        },
+        {
+          "text": "maaf",
+          "start": 7.9115,
+          "end": 8.112
+        },
+        {
+          "text": "rakhi",
+          "start": 8.1321,
+          "end": 8.3727
+        },
+        {
+          "text": "hai.",
+          "start": 8.4128,
+          "end": 8.513
+        },
+        {
+          "text": "Ye",
+          "start": 8.9742,
+          "end": 9.0344
+        },
+        {
+          "text": "chhoot",
+          "start": 9.1146,
+          "end": 9.3752
+        },
+        {
+          "text": "sirf",
+          "start": 9.4153,
+          "end": 9.6359
+        },
+        {
+          "text": "app",
+          "start": 9.696,
+          "end": 9.8163
+        },
+        {
+          "text": "se",
+          "start": 9.8965,
+          "end": 9.9767
+        },
+        {
+          "text": "email",
+          "start": 10.1371,
+          "end": 10.3777
+        },
+        {
+          "text": "update",
+          "start": 10.4178,
+          "end": 10.6785
+        },
+        {
+          "text": "par",
+          "start": 10.7186,
+          "end": 10.8188
+        },
+        {
+          "text": "hai.",
+          "start": 10.879,
+          "end": 10.9792
+        }
+      ],
+      "voice_words": [
+        {
+          "word": "यूआईडीएआई",
+          "start": 3.4403,
+          "end": 4.0218,
+          "confidence": 0.6833
+        },
+        {
+          "word": "ने",
+          "start": 4.0418,
+          "end": 4.102,
+          "confidence": 0.8671
+        },
+        {
+          "word": "आधार",
+          "start": 4.2022,
+          "end": 4.503,
+          "confidence": 0.95
+        },
+        {
+          "word": "ऐप",
+          "start": 4.6032,
+          "end": 4.7235,
+          "confidence": 0.9776
+        },
+        {
+          "word": "से",
+          "start": 4.7837,
+          "end": 4.8639,
+          "confidence": 0.9951
+        },
+        {
+          "word": "ईमेल",
+          "start": 5.0243,
+          "end": 5.2448,
+          "confidence": 0.9532
+        },
+        {
+          "word": "अपडेट",
+          "start": 5.305,
+          "end": 5.5456,
+          "confidence": 0.6752
+        },
+        {
+          "word": "की",
+          "start": 5.5656,
+          "end": 5.6659,
+          "confidence": 0.9932
+        },
+        {
+          "word": "पचहत्तर",
+          "start": 5.6859,
+          "end": 6.0469,
+          "confidence": 0.8139
+        },
+        {
+          "word": "रुपये",
+          "start": 6.0669,
+          "end": 6.2273,
+          "confidence": 0.3597
+        },
+        {
+          "word": "वाली",
+          "start": 6.2875,
+          "end": 6.508,
+          "confidence": 0.9494
+        },
+        {
+          "word": "फी",
+          "start": 6.5281,
+          "end": 6.6484,
+          "confidence": 0.9862
+        },
+        {
+          "word": "दिसंबर",
+          "start": 6.6885,
+          "end": 7.0293,
+          "confidence": 0.9554
+        },
+        {
+          "word": "के",
+          "start": 7.0694,
+          "end": 7.1496,
+          "confidence": 0.8243
+        },
+        {
+          "word": "आखिरी",
+          "start": 7.2499,
+          "end": 7.5506,
+          "confidence": 0.903
+        },
+        {
+          "word": "दिन",
+          "start": 7.5707,
+          "end": 7.6709,
+          "confidence": 0.9974
+        },
+        {
+          "word": "तक",
+          "start": 7.711,
+          "end": 7.8514,
+          "confidence": 0.9444
+        },
+        {
+          "word": "माफ",
+          "start": 7.9115,
+          "end": 8.112,
+          "confidence": 0.9136
+        },
+        {
+          "word": "रखी",
+          "start": 8.1321,
+          "end": 8.3727,
+          "confidence": 0.8732
+        },
+        {
+          "word": "है।",
+          "start": 8.4128,
+          "end": 8.513,
+          "confidence": 0.9974
+        },
+        {
+          "word": "ये",
+          "start": 8.9742,
+          "end": 9.0344,
+          "confidence": 0.5825
+        },
+        {
+          "word": "छूट",
+          "start": 9.1146,
+          "end": 9.3752,
+          "confidence": 0.9248
+        },
+        {
+          "word": "सिर्फ",
+          "start": 9.4153,
+          "end": 9.6359,
+          "confidence": 0.9105
+        },
+        {
+          "word": "ऐप",
+          "start": 9.696,
+          "end": 9.8163,
+          "confidence": 0.9817
+        },
+        {
+          "word": "से",
+          "start": 9.8965,
+          "end": 9.9767,
+          "confidence": 0.9958
+        },
+        {
+          "word": "ईमेल",
+          "start": 10.1371,
+          "end": 10.3777,
+          "confidence": 0.8921
+        },
+        {
+          "word": "अपडेट",
+          "start": 10.4178,
+          "end": 10.6785,
+          "confidence": 0.674
+        },
+        {
+          "word": "पर",
+          "start": 10.7186,
+          "end": 10.8188,
+          "confidence": 0.9966
+        },
+        {
+          "word": "है।",
+          "start": 10.879,
+          "end": 10.9792,
+          "confidence": 0.9915
+        }
+      ],
+      "captions": [
+        [
+          {
+            "text": "UIDAI",
+            "start": 3.4403,
+            "end": 4.0218
+          },
+          {
+            "text": "ne",
+            "start": 4.0418,
+            "end": 4.102
+          },
+          {
+            "text": "Aadhaar",
+            "start": 4.2022,
+            "end": 4.503
+          },
+          {
+            "text": "app",
+            "start": 4.6032,
+            "end": 4.7235
+          },
+          {
+            "text": "se",
+            "start": 4.7837,
+            "end": 4.8639
+          }
+        ],
+        [
+          {
+            "text": "email",
+            "start": 5.0243,
+            "end": 5.2448
+          },
+          {
+            "text": "update",
+            "start": 5.305,
+            "end": 5.5456
+          },
+          {
+            "text": "ki",
+            "start": 5.5656,
+            "end": 5.6659
+          },
+          {
+            "text": "pachahttar",
+            "start": 5.6859,
+            "end": 6.0469
+          },
+          {
+            "text": "rupaye",
+            "start": 6.0669,
+            "end": 6.2273
+          }
+        ],
+        [
+          {
+            "text": "wali",
+            "start": 6.2875,
+            "end": 6.508
+          },
+          {
+            "text": "fee",
+            "start": 6.5281,
+            "end": 6.6484
+          },
+          {
+            "text": "December",
+            "start": 6.6885,
+            "end": 7.0293
+          },
+          {
+            "text": "ke",
+            "start": 7.0694,
+            "end": 7.1496
+          },
+          {
+            "text": "aakhiri",
+            "start": 7.2499,
+            "end": 7.5506
+          }
+        ],
+        [
+          {
+            "text": "din",
+            "start": 7.5707,
+            "end": 7.6709
+          },
+          {
+            "text": "tak",
+            "start": 7.711,
+            "end": 7.8514
+          },
+          {
+            "text": "maaf",
+            "start": 7.9115,
+            "end": 8.112
+          },
+          {
+            "text": "rakhi",
+            "start": 8.1321,
+            "end": 8.3727
+          },
+          {
+            "text": "hai.",
+            "start": 8.4128,
+            "end": 8.513
+          }
+        ],
+        [
+          {
+            "text": "Ye",
+            "start": 8.9742,
+            "end": 9.0344
+          },
+          {
+            "text": "chhoot",
+            "start": 9.1146,
+            "end": 9.3752
+          },
+          {
+            "text": "sirf",
+            "start": 9.4153,
+            "end": 9.6359
+          },
+          {
+            "text": "app",
+            "start": 9.696,
+            "end": 9.8163
+          },
+          {
+            "text": "se",
+            "start": 9.8965,
+            "end": 9.9767
+          }
+        ],
+        [
+          {
+            "text": "email",
+            "start": 10.1371,
+            "end": 10.3777
+          },
+          {
+            "text": "update",
+            "start": 10.4178,
+            "end": 10.6785
+          },
+          {
+            "text": "par",
+            "start": 10.7186,
+            "end": 10.8188
+          },
+          {
+            "text": "hai.",
+            "start": 10.879,
+            "end": 10.9792
+          }
+        ]
+      ]
+    },
+    {
+      "start": 11.28,
+      "end": 19.88,
+      "words": [
+        {
+          "text": "IT",
+          "start": 11.4003,
+          "end": 11.6609
+        },
+        {
+          "text": "minister",
+          "start": 11.6809,
+          "end": 12.0217
+        },
+        {
+          "text": "ke",
+          "start": 12.0418,
+          "end": 12.1019
+        },
+        {
+          "text": "mutabik",
+          "start": 12.1621,
+          "end": 12.5429
+        },
+        {
+          "text": "is",
+          "start": 12.7234,
+          "end": 12.8236
+        },
+        {
+          "text": "saal",
+          "start": 12.8637,
+          "end": 13.0241
+        },
+        {
+          "text": "India",
+          "start": 13.1042,
+          "end": 13.3849
+        },
+        {
+          "text": "ka",
+          "start": 13.425,
+          "end": 13.5252
+        },
+        {
+          "text": "apna",
+          "start": 13.5854,
+          "end": 13.8861
+        },
+        {
+          "text": "mobile",
+          "start": 14.0264,
+          "end": 14.3672
+        },
+        {
+          "text": "brand",
+          "start": 14.4474,
+          "end": 14.728
+        },
+        {
+          "text": "aayega.",
+          "start": 14.7681,
+          "end": 15.0488
+        },
+        {
+          "text": "Assam",
+          "start": 15.7303,
+          "end": 15.9308
+        },
+        {
+          "text": "mein",
+          "start": 15.9709,
+          "end": 16.0511
+        },
+        {
+          "text": "Tata",
+          "start": 16.0511,
+          "end": 16.3718
+        },
+        {
+          "text": "ka",
+          "start": 16.3919,
+          "end": 16.5122
+        },
+        {
+          "text": "chip",
+          "start": 16.5723,
+          "end": 16.7126
+        },
+        {
+          "text": "packaging",
+          "start": 16.7728,
+          "end": 17.1737
+        },
+        {
+          "text": "plant",
+          "start": 17.2138,
+          "end": 17.4945
+        },
+        {
+          "text": "pehle",
+          "start": 17.8753,
+          "end": 18.0758
+        },
+        {
+          "text": "chhe",
+          "start": 18.156,
+          "end": 18.3164
+        },
+        {
+          "text": "mahino",
+          "start": 18.3765,
+          "end": 18.6772
+        },
+        {
+          "text": "mein",
+          "start": 18.7173,
+          "end": 18.8175
+        },
+        {
+          "text": "khulne",
+          "start": 18.8376,
+          "end": 19.1182
+        },
+        {
+          "text": "ki",
+          "start": 19.1583,
+          "end": 19.2786
+        },
+        {
+          "text": "ummeed",
+          "start": 19.2986,
+          "end": 19.5593
+        },
+        {
+          "text": "hai.",
+          "start": 19.6194,
+          "end": 19.7196
+        }
+      ],
+      "voice_words": [
+        {
+          "word": "आईटी",
+          "start": 11.4003,
+          "end": 11.6609,
+          "confidence": 0.7022
+        },
+        {
+          "word": "मिनिस्टर",
+          "start": 11.6809,
+          "end": 12.0217,
+          "confidence": 0.9183
+        },
+        {
+          "word": "के",
+          "start": 12.0418,
+          "end": 12.1019,
+          "confidence": 0.9691
+        },
+        {
+          "word": "मुताबिक",
+          "start": 12.1621,
+          "end": 12.5429,
+          "confidence": 0.9726
+        },
+        {
+          "word": "इस",
+          "start": 12.7234,
+          "end": 12.8236,
+          "confidence": 0.9406
+        },
+        {
+          "word": "साल",
+          "start": 12.8637,
+          "end": 13.0241,
+          "confidence": 0.9941
+        },
+        {
+          "word": "इंडिया",
+          "start": 13.1042,
+          "end": 13.3849,
+          "confidence": 0.946
+        },
+        {
+          "word": "का",
+          "start": 13.425,
+          "end": 13.5252,
+          "confidence": 0.9929
+        },
+        {
+          "word": "अपना",
+          "start": 13.5854,
+          "end": 13.8861,
+          "confidence": 0.9943
+        },
+        {
+          "word": "मोबाइल",
+          "start": 14.0264,
+          "end": 14.3672,
+          "confidence": 0.9152
+        },
+        {
+          "word": "ब्रांड",
+          "start": 14.4474,
+          "end": 14.728,
+          "confidence": 0.6203
+        },
+        {
+          "word": "आएगा।",
+          "start": 14.7681,
+          "end": 15.0488,
+          "confidence": 0.9816
+        },
+        {
+          "word": "असम",
+          "start": 15.7303,
+          "end": 15.9308,
+          "confidence": 0.7714
+        },
+        {
+          "word": "में",
+          "start": 15.9709,
+          "end": 16.0511,
+          "confidence": 0.8164
+        },
+        {
+          "word": "टाटा",
+          "start": 16.0511,
+          "end": 16.3718,
+          "confidence": 0.8947
+        },
+        {
+          "word": "का",
+          "start": 16.3919,
+          "end": 16.5122,
+          "confidence": 0.9302
+        },
+        {
+          "word": "चिप",
+          "start": 16.5723,
+          "end": 16.7126,
+          "confidence": 0.9929
+        },
+        {
+          "word": "पैकेजिंग",
+          "start": 16.7728,
+          "end": 17.1737,
+          "confidence": 0.8343
+        },
+        {
+          "word": "प्लांट",
+          "start": 17.2138,
+          "end": 17.4945,
+          "confidence": 0.7103
+        },
+        {
+          "word": "पहले",
+          "start": 17.8753,
+          "end": 18.0758,
+          "confidence": 0.872
+        },
+        {
+          "word": "छह",
+          "start": 18.156,
+          "end": 18.3164,
+          "confidence": 0.5143
+        },
+        {
+          "word": "महीनों",
+          "start": 18.3765,
+          "end": 18.6772,
+          "confidence": 0.9458
+        },
+        {
+          "word": "में",
+          "start": 18.7173,
+          "end": 18.8175,
+          "confidence": 0.9893
+        },
+        {
+          "word": "खुलने",
+          "start": 18.8376,
+          "end": 19.1182,
+          "confidence": 0.9882
+        },
+        {
+          "word": "की",
+          "start": 19.1583,
+          "end": 19.2786,
+          "confidence": 0.9706
+        },
+        {
+          "word": "उम्मीद",
+          "start": 19.2986,
+          "end": 19.5593,
+          "confidence": 0.9757
+        },
+        {
+          "word": "है।",
+          "start": 19.6194,
+          "end": 19.7196,
+          "confidence": 0.8757
+        }
+      ],
+      "captions": [
+        [
+          {
+            "text": "IT",
+            "start": 11.4003,
+            "end": 11.6609
+          },
+          {
+            "text": "minister",
+            "start": 11.6809,
+            "end": 12.0217
+          },
+          {
+            "text": "ke",
+            "start": 12.0418,
+            "end": 12.1019
+          },
+          {
+            "text": "mutabik",
+            "start": 12.1621,
+            "end": 12.5429
+          },
+          {
+            "text": "is",
+            "start": 12.7234,
+            "end": 12.8236
+          }
+        ],
+        [
+          {
+            "text": "saal",
+            "start": 12.8637,
+            "end": 13.0241
+          },
+          {
+            "text": "India",
+            "start": 13.1042,
+            "end": 13.3849
+          },
+          {
+            "text": "ka",
+            "start": 13.425,
+            "end": 13.5252
+          },
+          {
+            "text": "apna",
+            "start": 13.5854,
+            "end": 13.8861
+          },
+          {
+            "text": "mobile",
+            "start": 14.0264,
+            "end": 14.3672
+          }
+        ],
+        [
+          {
+            "text": "brand",
+            "start": 14.4474,
+            "end": 14.728
+          },
+          {
+            "text": "aayega.",
+            "start": 14.7681,
+            "end": 15.0488
+          },
+          {
+            "text": "Assam",
+            "start": 15.7303,
+            "end": 15.9308
+          },
+          {
+            "text": "mein",
+            "start": 15.9709,
+            "end": 16.0511
+          },
+          {
+            "text": "Tata",
+            "start": 16.0511,
+            "end": 16.3718
+          }
+        ],
+        [
+          {
+            "text": "ka",
+            "start": 16.3919,
+            "end": 16.5122
+          },
+          {
+            "text": "chip",
+            "start": 16.5723,
+            "end": 16.7126
+          },
+          {
+            "text": "packaging",
+            "start": 16.7728,
+            "end": 17.1737
+          },
+          {
+            "text": "plant",
+            "start": 17.2138,
+            "end": 17.4945
+          },
+          {
+            "text": "pehle",
+            "start": 17.8753,
+            "end": 18.0758
+          }
+        ],
+        [
+          {
+            "text": "chhe",
+            "start": 18.156,
+            "end": 18.3164
+          },
+          {
+            "text": "mahino",
+            "start": 18.3765,
+            "end": 18.6772
+          },
+          {
+            "text": "mein",
+            "start": 18.7173,
+            "end": 18.8175
+          },
+          {
+            "text": "khulne",
+            "start": 18.8376,
+            "end": 19.1182
+          },
+          {
+            "text": "ki",
+            "start": 19.1583,
+            "end": 19.2786
+          }
+        ],
+        [
+          {
+            "text": "ummeed",
+            "start": 19.2986,
+            "end": 19.5593
+          },
+          {
+            "text": "hai.",
+            "start": 19.6194,
+            "end": 19.7196
+          }
+        ]
+      ]
+    },
+    {
+      "start": 19.88,
+      "end": 28.16,
+      "words": [
+        {
+          "text": "December",
+          "start": 20.1206,
+          "end": 20.5215
+        },
+        {
+          "text": "mein",
+          "start": 20.5616,
+          "end": 20.6619
+        },
+        {
+          "text": "UPI",
+          "start": 20.722,
+          "end": 21.103
+        },
+        {
+          "text": "ne",
+          "start": 21.123,
+          "end": 21.1831
+        },
+        {
+          "text": "naya",
+          "start": 21.2232,
+          "end": 21.4237
+        },
+        {
+          "text": "record",
+          "start": 21.4638,
+          "end": 21.7646
+        },
+        {
+          "text": "banaya.",
+          "start": 21.7646,
+          "end": 22.1054
+        },
+        {
+          "text": "Payments",
+          "start": 22.5665,
+          "end": 22.9274
+        },
+        {
+          "text": "ki",
+          "start": 22.9474,
+          "end": 23.0276
+        },
+        {
+          "text": "value",
+          "start": 23.0477,
+          "end": 23.3083
+        },
+        {
+          "text": "battis",
+          "start": 23.3283,
+          "end": 23.6491
+        },
+        {
+          "text": "lakh",
+          "start": 23.6892,
+          "end": 23.8496
+        },
+        {
+          "text": "crore",
+          "start": 23.8696,
+          "end": 24.1102
+        },
+        {
+          "text": "se",
+          "start": 24.1503,
+          "end": 24.2105
+        },
+        {
+          "text": "zyada",
+          "start": 24.2907,
+          "end": 24.5513
+        },
+        {
+          "text": "rahi.",
+          "start": 24.5513,
+          "end": 24.7919
+        },
+        {
+          "text": "App",
+          "start": 25.2931,
+          "end": 25.4134
+        },
+        {
+          "text": "market",
+          "start": 25.4936,
+          "end": 25.8143
+        },
+        {
+          "text": "share",
+          "start": 25.8344,
+          "end": 26.0349
+        },
+        {
+          "text": "limit",
+          "start": 26.075,
+          "end": 26.3155
+        },
+        {
+          "text": "ki",
+          "start": 26.3356,
+          "end": 26.4358
+        },
+        {
+          "text": "deadline",
+          "start": 26.4358,
+          "end": 26.7967
+        },
+        {
+          "text": "bhi",
+          "start": 26.8368,
+          "end": 26.9571
+        },
+        {
+          "text": "ek",
+          "start": 27.0172,
+          "end": 27.1175
+        },
+        {
+          "text": "saal",
+          "start": 27.1576,
+          "end": 27.338
+        },
+        {
+          "text": "aage",
+          "start": 27.3581,
+          "end": 27.4984
+        },
+        {
+          "text": "badhi",
+          "start": 27.5585,
+          "end": 27.7991
+        },
+        {
+          "text": "hai.",
+          "start": 27.7991,
+          "end": 27.9194
+        }
+      ],
+      "voice_words": [
+        {
+          "word": "दिसंबर",
+          "start": 20.1206,
+          "end": 20.5215,
+          "confidence": 0.9977
+        },
+        {
+          "word": "में",
+          "start": 20.5616,
+          "end": 20.6619,
+          "confidence": 0.989
+        },
+        {
+          "word": "यूपीआई",
+          "start": 20.722,
+          "end": 21.103,
+          "confidence": 0.8202
+        },
+        {
+          "word": "ने",
+          "start": 21.123,
+          "end": 21.1831,
+          "confidence": 0.9713
+        },
+        {
+          "word": "नया",
+          "start": 21.2232,
+          "end": 21.4237,
+          "confidence": 0.9428
+        },
+        {
+          "word": "रिकॉर्ड",
+          "start": 21.4638,
+          "end": 21.7646,
+          "confidence": 0.9119
+        },
+        {
+          "word": "बनाया।",
+          "start": 21.7646,
+          "end": 22.1054,
+          "confidence": 0.9145
+        },
+        {
+          "word": "पेमेंट्स",
+          "start": 22.5665,
+          "end": 22.9274,
+          "confidence": 0.5989
+        },
+        {
+          "word": "की",
+          "start": 22.9474,
+          "end": 23.0276,
+          "confidence": 0.963
+        },
+        {
+          "word": "वैल्यू",
+          "start": 23.0477,
+          "end": 23.3083,
+          "confidence": 0.634
+        },
+        {
+          "word": "बत्तीस",
+          "start": 23.3283,
+          "end": 23.6491,
+          "confidence": 0.4762
+        },
+        {
+          "word": "लाख",
+          "start": 23.6892,
+          "end": 23.8496,
+          "confidence": 0.5861
+        },
+        {
+          "word": "करोड़",
+          "start": 23.8696,
+          "end": 24.1102,
+          "confidence": 0.9516
+        },
+        {
+          "word": "से",
+          "start": 24.1503,
+          "end": 24.2105,
+          "confidence": 0.9925
+        },
+        {
+          "word": "ज्यादा",
+          "start": 24.2907,
+          "end": 24.5513,
+          "confidence": 0.9524
+        },
+        {
+          "word": "रही।",
+          "start": 24.5513,
+          "end": 24.7919,
+          "confidence": 0.9519
+        },
+        {
+          "word": "ऐप",
+          "start": 25.2931,
+          "end": 25.4134,
+          "confidence": 0.8824
+        },
+        {
+          "word": "मार्केट",
+          "start": 25.4936,
+          "end": 25.8143,
+          "confidence": 0.9923
+        },
+        {
+          "word": "शेयर",
+          "start": 25.8344,
+          "end": 26.0349,
+          "confidence": 0.4603
+        },
+        {
+          "word": "लिमिट",
+          "start": 26.075,
+          "end": 26.3155,
+          "confidence": 0.9585
+        },
+        {
+          "word": "की",
+          "start": 26.3356,
+          "end": 26.4358,
+          "confidence": 0.9775
+        },
+        {
+          "word": "डेडलाइन",
+          "start": 26.4358,
+          "end": 26.7967,
+          "confidence": 0.9234
+        },
+        {
+          "word": "भी",
+          "start": 26.8368,
+          "end": 26.9571,
+          "confidence": 0.9923
+        },
+        {
+          "word": "एक",
+          "start": 27.0172,
+          "end": 27.1175,
+          "confidence": 0.9848
+        },
+        {
+          "word": "साल",
+          "start": 27.1576,
+          "end": 27.338,
+          "confidence": 0.9588
+        },
+        {
+          "word": "आगे",
+          "start": 27.3581,
+          "end": 27.4984,
+          "confidence": 0.9924
+        },
+        {
+          "word": "बढ़ी",
+          "start": 27.5585,
+          "end": 27.7991,
+          "confidence": 0.9329
+        },
+        {
+          "word": "है।",
+          "start": 27.7991,
+          "end": 27.9194,
+          "confidence": 0.9496
+        }
+      ],
+      "captions": [
+        [
+          {
+            "text": "December",
+            "start": 20.1206,
+            "end": 20.5215
+          },
+          {
+            "text": "mein",
+            "start": 20.5616,
+            "end": 20.6619
+          },
+          {
+            "text": "UPI",
+            "start": 20.722,
+            "end": 21.103
+          },
+          {
+            "text": "ne",
+            "start": 21.123,
+            "end": 21.1831
+          },
+          {
+            "text": "naya",
+            "start": 21.2232,
+            "end": 21.4237
+          }
+        ],
+        [
+          {
+            "text": "record",
+            "start": 21.4638,
+            "end": 21.7646
+          },
+          {
+            "text": "banaya.",
+            "start": 21.7646,
+            "end": 22.1054
+          },
+          {
+            "text": "Payments",
+            "start": 22.5665,
+            "end": 22.9274
+          },
+          {
+            "text": "ki",
+            "start": 22.9474,
+            "end": 23.0276
+          },
+          {
+            "text": "value",
+            "start": 23.0477,
+            "end": 23.3083
+          }
+        ],
+        [
+          {
+            "text": "battis",
+            "start": 23.3283,
+            "end": 23.6491
+          },
+          {
+            "text": "lakh",
+            "start": 23.6892,
+            "end": 23.8496
+          },
+          {
+            "text": "crore",
+            "start": 23.8696,
+            "end": 24.1102
+          },
+          {
+            "text": "se",
+            "start": 24.1503,
+            "end": 24.2105
+          },
+          {
+            "text": "zyada",
+            "start": 24.2907,
+            "end": 24.5513
+          }
+        ],
+        [
+          {
+            "text": "rahi.",
+            "start": 24.5513,
+            "end": 24.7919
+          },
+          {
+            "text": "App",
+            "start": 25.2931,
+            "end": 25.4134
+          },
+          {
+            "text": "market",
+            "start": 25.4936,
+            "end": 25.8143
+          },
+          {
+            "text": "share",
+            "start": 25.8344,
+            "end": 26.0349
+          },
+          {
+            "text": "limit",
+            "start": 26.075,
+            "end": 26.3155
+          }
+        ],
+        [
+          {
+            "text": "ki",
+            "start": 26.3356,
+            "end": 26.4358
+          },
+          {
+            "text": "deadline",
+            "start": 26.4358,
+            "end": 26.7967
+          },
+          {
+            "text": "bhi",
+            "start": 26.8368,
+            "end": 26.9571
+          },
+          {
+            "text": "ek",
+            "start": 27.0172,
+            "end": 27.1175
+          },
+          {
+            "text": "saal",
+            "start": 27.1576,
+            "end": 27.338
+          }
+        ],
+        [
+          {
+            "text": "aage",
+            "start": 27.3581,
+            "end": 27.4984
+          },
+          {
+            "text": "badhi",
+            "start": 27.5585,
+            "end": 27.7991
+          },
+          {
+            "text": "hai.",
+            "start": 27.7991,
+            "end": 27.9194
+          }
+        ]
+      ]
+    },
+    {
+      "start": 28.16,
+      "end": 36.92,
+      "words": [
+        {
+          "text": "Ashwini",
+          "start": 28.2201,
+          "end": 28.601
+        },
+        {
+          "text": "Vaishnaw",
+          "start": 28.601,
+          "end": 28.9418
+        },
+        {
+          "text": "ne",
+          "start": 28.9618,
+          "end": 29.022
+        },
+        {
+          "text": "chetavani",
+          "start": 29.0821,
+          "end": 29.5031
+        },
+        {
+          "text": "di",
+          "start": 29.5031,
+          "end": 29.6233
+        },
+        {
+          "text": "ki",
+          "start": 29.6434,
+          "end": 29.7236
+        },
+        {
+          "text": "powerful",
+          "start": 29.7837,
+          "end": 30.2047
+        },
+        {
+          "text": "AI",
+          "start": 30.2648,
+          "end": 30.5054
+        },
+        {
+          "text": "models",
+          "start": 30.5254,
+          "end": 30.8662
+        },
+        {
+          "text": "purane",
+          "start": 30.8862,
+          "end": 31.207
+        },
+        {
+          "text": "security",
+          "start": 31.2671,
+          "end": 31.8484
+        },
+        {
+          "text": "systems",
+          "start": 31.8885,
+          "end": 32.2894
+        },
+        {
+          "text": "ki",
+          "start": 32.2894,
+          "end": 32.3897
+        },
+        {
+          "text": "kamiyan",
+          "start": 32.4097,
+          "end": 32.6903
+        },
+        {
+          "text": "dhoondh",
+          "start": 32.6903,
+          "end": 32.9309
+        },
+        {
+          "text": "sakte",
+          "start": 32.9309,
+          "end": 33.1915
+        },
+        {
+          "text": "hain.",
+          "start": 33.2316,
+          "end": 33.3519
+        },
+        {
+          "text": "Companies",
+          "start": 33.6525,
+          "end": 34.0535
+        },
+        {
+          "text": "ko",
+          "start": 34.0935,
+          "end": 34.1537
+        },
+        {
+          "text": "apni",
+          "start": 34.1938,
+          "end": 34.3942
+        },
+        {
+          "text": "security",
+          "start": 34.3942,
+          "end": 34.8954
+        },
+        {
+          "text": "architecture",
+          "start": 34.9355,
+          "end": 35.4567
+        },
+        {
+          "text": "dobara",
+          "start": 35.5368,
+          "end": 35.8776
+        },
+        {
+          "text": "sochni",
+          "start": 35.8977,
+          "end": 36.1984
+        },
+        {
+          "text": "pad",
+          "start": 36.1984,
+          "end": 36.3186
+        },
+        {
+          "text": "sakti",
+          "start": 36.3587,
+          "end": 36.6394
+        },
+        {
+          "text": "hai.",
+          "start": 36.6594,
+          "end": 36.7396
+        }
+      ],
+      "voice_words": [
+        {
+          "word": "अश्विनी",
+          "start": 28.2201,
+          "end": 28.601,
+          "confidence": 0.9152
+        },
+        {
+          "word": "वैष्णव",
+          "start": 28.601,
+          "end": 28.9418,
+          "confidence": 0.6257
+        },
+        {
+          "word": "ने",
+          "start": 28.9618,
+          "end": 29.022,
+          "confidence": 0.844
+        },
+        {
+          "word": "चेतावनी",
+          "start": 29.0821,
+          "end": 29.5031,
+          "confidence": 0.7771
+        },
+        {
+          "word": "दी",
+          "start": 29.5031,
+          "end": 29.6233,
+          "confidence": 0.9912
+        },
+        {
+          "word": "कि",
+          "start": 29.6434,
+          "end": 29.7236,
+          "confidence": 0.9939
+        },
+        {
+          "word": "पावरफुल",
+          "start": 29.7837,
+          "end": 30.2047,
+          "confidence": 0.9065
+        },
+        {
+          "word": "एआई",
+          "start": 30.2648,
+          "end": 30.5054,
+          "confidence": 0.7812
+        },
+        {
+          "word": "मॉडल्स",
+          "start": 30.5254,
+          "end": 30.8662,
+          "confidence": 0.9448
+        },
+        {
+          "word": "पुराने",
+          "start": 30.8862,
+          "end": 31.207,
+          "confidence": 0.9961
+        },
+        {
+          "word": "सिक्योरिटी",
+          "start": 31.2671,
+          "end": 31.8484,
+          "confidence": 0.9786
+        },
+        {
+          "word": "सिस्टम्स",
+          "start": 31.8885,
+          "end": 32.2894,
+          "confidence": 0.9871
+        },
+        {
+          "word": "की",
+          "start": 32.2894,
+          "end": 32.3897,
+          "confidence": 0.9925
+        },
+        {
+          "word": "कमियां",
+          "start": 32.4097,
+          "end": 32.6903,
+          "confidence": 0.9041
+        },
+        {
+          "word": "ढूंढ",
+          "start": 32.6903,
+          "end": 32.9309,
+          "confidence": 0.8125
+        },
+        {
+          "word": "सकते",
+          "start": 32.9309,
+          "end": 33.1915,
+          "confidence": 0.9838
+        },
+        {
+          "word": "हैं।",
+          "start": 33.2316,
+          "end": 33.3519,
+          "confidence": 0.7625
+        },
+        {
+          "word": "कंपनीज़",
+          "start": 33.6525,
+          "end": 34.0535,
+          "confidence": 0.8692
+        },
+        {
+          "word": "को",
+          "start": 34.0935,
+          "end": 34.1537,
+          "confidence": 0.9958
+        },
+        {
+          "word": "अपनी",
+          "start": 34.1938,
+          "end": 34.3942,
+          "confidence": 0.9653
+        },
+        {
+          "word": "सिक्योरिटी",
+          "start": 34.3942,
+          "end": 34.8954,
+          "confidence": 0.9726
+        },
+        {
+          "word": "आर्किटेक्चर",
+          "start": 34.9355,
+          "end": 35.4567,
+          "confidence": 0.8793
+        },
+        {
+          "word": "दोबारा",
+          "start": 35.5368,
+          "end": 35.8776,
+          "confidence": 0.8285
+        },
+        {
+          "word": "सोचनी",
+          "start": 35.8977,
+          "end": 36.1984,
+          "confidence": 0.8983
+        },
+        {
+          "word": "पड़",
+          "start": 36.1984,
+          "end": 36.3186,
+          "confidence": 0.9309
+        },
+        {
+          "word": "सकती",
+          "start": 36.3587,
+          "end": 36.6394,
+          "confidence": 0.9955
+        },
+        {
+          "word": "है।",
+          "start": 36.6594,
+          "end": 36.7396,
+          "confidence": 0.9948
+        }
+      ],
+      "captions": [
+        [
+          {
+            "text": "Ashwini",
+            "start": 28.2201,
+            "end": 28.601
+          },
+          {
+            "text": "Vaishnaw",
+            "start": 28.601,
+            "end": 28.9418
+          },
+          {
+            "text": "ne",
+            "start": 28.9618,
+            "end": 29.022
+          },
+          {
+            "text": "chetavani",
+            "start": 29.0821,
+            "end": 29.5031
+          },
+          {
+            "text": "di",
+            "start": 29.5031,
+            "end": 29.6233
+          }
+        ],
+        [
+          {
+            "text": "ki",
+            "start": 29.6434,
+            "end": 29.7236
+          },
+          {
+            "text": "powerful",
+            "start": 29.7837,
+            "end": 30.2047
+          },
+          {
+            "text": "AI",
+            "start": 30.2648,
+            "end": 30.5054
+          },
+          {
+            "text": "models",
+            "start": 30.5254,
+            "end": 30.8662
+          },
+          {
+            "text": "purane",
+            "start": 30.8862,
+            "end": 31.207
+          }
+        ],
+        [
+          {
+            "text": "security",
+            "start": 31.2671,
+            "end": 31.8484
+          },
+          {
+            "text": "systems",
+            "start": 31.8885,
+            "end": 32.2894
+          },
+          {
+            "text": "ki",
+            "start": 32.2894,
+            "end": 32.3897
+          },
+          {
+            "text": "kamiyan",
+            "start": 32.4097,
+            "end": 32.6903
+          },
+          {
+            "text": "dhoondh",
+            "start": 32.6903,
+            "end": 32.9309
+          }
+        ],
+        [
+          {
+            "text": "sakte",
+            "start": 32.9309,
+            "end": 33.1915
+          },
+          {
+            "text": "hain.",
+            "start": 33.2316,
+            "end": 33.3519
+          },
+          {
+            "text": "Companies",
+            "start": 33.6525,
+            "end": 34.0535
+          },
+          {
+            "text": "ko",
+            "start": 34.0935,
+            "end": 34.1537
+          },
+          {
+            "text": "apni",
+            "start": 34.1938,
+            "end": 34.3942
+          }
+        ],
+        [
+          {
+            "text": "security",
+            "start": 34.3942,
+            "end": 34.8954
+          },
+          {
+            "text": "architecture",
+            "start": 34.9355,
+            "end": 35.4567
+          },
+          {
+            "text": "dobara",
+            "start": 35.5368,
+            "end": 35.8776
+          },
+          {
+            "text": "sochni",
+            "start": 35.8977,
+            "end": 36.1984
+          },
+          {
+            "text": "pad",
+            "start": 36.1984,
+            "end": 36.3186
+          }
+        ],
+        [
+          {
+            "text": "sakti",
+            "start": 36.3587,
+            "end": 36.6394
+          },
+          {
+            "text": "hai.",
+            "start": 36.6594,
+            "end": 36.7396
+          }
+        ]
+      ]
+    },
+    {
+      "start": 36.92,
+      "end": 45.68,
+      "words": [
+        {
+          "text": "ISRO",
+          "start": 37.0603,
+          "end": 37.341
+        },
+        {
+          "text": "ne",
+          "start": 37.3811,
+          "end": 37.4211
+        },
+        {
+          "text": "XPoSat",
+          "start": 37.4813,
+          "end": 37.9022
+        },
+        {
+          "text": "mission",
+          "start": 37.9423,
+          "end": 38.1628
+        },
+        {
+          "text": "ke",
+          "start": 38.223,
+          "end": 38.2831
+        },
+        {
+          "text": "observation",
+          "start": 38.3833,
+          "end": 38.8644
+        },
+        {
+          "text": "time",
+          "start": 38.9045,
+          "end": 39.125
+        },
+        {
+          "text": "ke",
+          "start": 39.1651,
+          "end": 39.2453
+        },
+        {
+          "text": "liye",
+          "start": 39.2654,
+          "end": 39.4057
+        },
+        {
+          "text": "naye",
+          "start": 39.8868,
+          "end": 40.0271
+        },
+        {
+          "text": "research",
+          "start": 40.1073,
+          "end": 40.3879
+        },
+        {
+          "text": "proposals",
+          "start": 40.3879,
+          "end": 40.7888
+        },
+        {
+          "text": "mangaye",
+          "start": 40.8089,
+          "end": 41.0695
+        },
+        {
+          "text": "hain.",
+          "start": 41.1096,
+          "end": 41.2098
+        },
+        {
+          "text": "Indian",
+          "start": 41.3501,
+          "end": 41.6107
+        },
+        {
+          "text": "aur",
+          "start": 41.6508,
+          "end": 41.751
+        },
+        {
+          "text": "international",
+          "start": 41.7911,
+          "end": 42.2522
+        },
+        {
+          "text": "scientists",
+          "start": 42.2722,
+          "end": 42.6531
+        },
+        {
+          "text": "antariksh",
+          "start": 42.6731,
+          "end": 43.054
+        },
+        {
+          "text": "ke",
+          "start": 43.0741,
+          "end": 43.1342
+        },
+        {
+          "text": "sources",
+          "start": 43.5551,
+          "end": 43.916
+        },
+        {
+          "text": "par",
+          "start": 43.9561,
+          "end": 44.0563
+        },
+        {
+          "text": "research",
+          "start": 44.0763,
+          "end": 44.377
+        },
+        {
+          "text": "ke",
+          "start": 44.3971,
+          "end": 44.4572
+        },
+        {
+          "text": "liye",
+          "start": 44.4773,
+          "end": 44.6176
+        },
+        {
+          "text": "apply",
+          "start": 44.6978,
+          "end": 44.9984
+        },
+        {
+          "text": "kar",
+          "start": 45.0185,
+          "end": 45.0987
+        },
+        {
+          "text": "sakte",
+          "start": 45.1388,
+          "end": 45.3994
+        },
+        {
+          "text": "hain.",
+          "start": 45.4395,
+          "end": 45.5597
+        }
+      ],
+      "voice_words": [
+        {
+          "word": "इसरो",
+          "start": 37.0603,
+          "end": 37.341,
+          "confidence": 0.6421
+        },
+        {
+          "word": "ने",
+          "start": 37.3811,
+          "end": 37.4211,
+          "confidence": 0.9193
+        },
+        {
+          "word": "एक्सपोसैट",
+          "start": 37.4813,
+          "end": 37.9022,
+          "confidence": 0.7637
+        },
+        {
+          "word": "मिशन",
+          "start": 37.9423,
+          "end": 38.1628,
+          "confidence": 0.9851
+        },
+        {
+          "word": "के",
+          "start": 38.223,
+          "end": 38.2831,
+          "confidence": 0.9964
+        },
+        {
+          "word": "ऑब्जर्वेशन",
+          "start": 38.3833,
+          "end": 38.8644,
+          "confidence": 0.9465
+        },
+        {
+          "word": "टाइम",
+          "start": 38.9045,
+          "end": 39.125,
+          "confidence": 0.9907
+        },
+        {
+          "word": "के",
+          "start": 39.1651,
+          "end": 39.2453,
+          "confidence": 0.9871
+        },
+        {
+          "word": "लिए",
+          "start": 39.2654,
+          "end": 39.4057,
+          "confidence": 0.997
+        },
+        {
+          "word": "नए",
+          "start": 39.8868,
+          "end": 40.0271,
+          "confidence": 0.7253
+        },
+        {
+          "word": "रिसर्च",
+          "start": 40.1073,
+          "end": 40.3879,
+          "confidence": 0.8946
+        },
+        {
+          "word": "प्रपोज़ल्स",
+          "start": 40.3879,
+          "end": 40.7888,
+          "confidence": 0.7002
+        },
+        {
+          "word": "मंगाए",
+          "start": 40.8089,
+          "end": 41.0695,
+          "confidence": 0.8791
+        },
+        {
+          "word": "हैं।",
+          "start": 41.1096,
+          "end": 41.2098,
+          "confidence": 0.9945
+        },
+        {
+          "word": "इंडियन",
+          "start": 41.3501,
+          "end": 41.6107,
+          "confidence": 0.9384
+        },
+        {
+          "word": "और",
+          "start": 41.6508,
+          "end": 41.751,
+          "confidence": 0.9508
+        },
+        {
+          "word": "इंटरनेशनल",
+          "start": 41.7911,
+          "end": 42.2522,
+          "confidence": 0.8638
+        },
+        {
+          "word": "साइंटिस्ट्स",
+          "start": 42.2722,
+          "end": 42.6531,
+          "confidence": 0.6095
+        },
+        {
+          "word": "अंतरिक्ष",
+          "start": 42.6731,
+          "end": 43.054,
+          "confidence": 0.8389
+        },
+        {
+          "word": "के",
+          "start": 43.0741,
+          "end": 43.1342,
+          "confidence": 0.9918
+        },
+        {
+          "word": "सोर्सेज़",
+          "start": 43.5551,
+          "end": 43.916,
+          "confidence": 0.7739
+        },
+        {
+          "word": "पर",
+          "start": 43.9561,
+          "end": 44.0563,
+          "confidence": 0.9818
+        },
+        {
+          "word": "रिसर्च",
+          "start": 44.0763,
+          "end": 44.377,
+          "confidence": 0.8876
+        },
+        {
+          "word": "के",
+          "start": 44.3971,
+          "end": 44.4572,
+          "confidence": 0.9954
+        },
+        {
+          "word": "लिए",
+          "start": 44.4773,
+          "end": 44.6176,
+          "confidence": 0.96
+        },
+        {
+          "word": "अप्लाई",
+          "start": 44.6978,
+          "end": 44.9984,
+          "confidence": 0.8641
+        },
+        {
+          "word": "कर",
+          "start": 45.0185,
+          "end": 45.0987,
+          "confidence": 0.9978
+        },
+        {
+          "word": "सकते",
+          "start": 45.1388,
+          "end": 45.3994,
+          "confidence": 0.9979
+        },
+        {
+          "word": "हैं।",
+          "start": 45.4395,
+          "end": 45.5597,
+          "confidence": 0.9952
+        }
+      ],
+      "captions": [
+        [
+          {
+            "text": "ISRO",
+            "start": 37.0603,
+            "end": 37.341
+          },
+          {
+            "text": "ne",
+            "start": 37.3811,
+            "end": 37.4211
+          },
+          {
+            "text": "XPoSat",
+            "start": 37.4813,
+            "end": 37.9022
+          },
+          {
+            "text": "mission",
+            "start": 37.9423,
+            "end": 38.1628
+          },
+          {
+            "text": "ke",
+            "start": 38.223,
+            "end": 38.2831
+          }
+        ],
+        [
+          {
+            "text": "observation",
+            "start": 38.3833,
+            "end": 38.8644
+          },
+          {
+            "text": "time",
+            "start": 38.9045,
+            "end": 39.125
+          },
+          {
+            "text": "ke",
+            "start": 39.1651,
+            "end": 39.2453
+          },
+          {
+            "text": "liye",
+            "start": 39.2654,
+            "end": 39.4057
+          },
+          {
+            "text": "naye",
+            "start": 39.8868,
+            "end": 40.0271
+          }
+        ],
+        [
+          {
+            "text": "research",
+            "start": 40.1073,
+            "end": 40.3879
+          },
+          {
+            "text": "proposals",
+            "start": 40.3879,
+            "end": 40.7888
+          },
+          {
+            "text": "mangaye",
+            "start": 40.8089,
+            "end": 41.0695
+          },
+          {
+            "text": "hain.",
+            "start": 41.1096,
+            "end": 41.2098
+          },
+          {
+            "text": "Indian",
+            "start": 41.3501,
+            "end": 41.6107
+          }
+        ],
+        [
+          {
+            "text": "aur",
+            "start": 41.6508,
+            "end": 41.751
+          },
+          {
+            "text": "international",
+            "start": 41.7911,
+            "end": 42.2522
+          },
+          {
+            "text": "scientists",
+            "start": 42.2722,
+            "end": 42.6531
+          },
+          {
+            "text": "antariksh",
+            "start": 42.6731,
+            "end": 43.054
+          },
+          {
+            "text": "ke",
+            "start": 43.0741,
+            "end": 43.1342
+          }
+        ],
+        [
+          {
+            "text": "sources",
+            "start": 43.5551,
+            "end": 43.916
+          },
+          {
+            "text": "par",
+            "start": 43.9561,
+            "end": 44.0563
+          },
+          {
+            "text": "research",
+            "start": 44.0763,
+            "end": 44.377
+          },
+          {
+            "text": "ke",
+            "start": 44.3971,
+            "end": 44.4572
+          },
+          {
+            "text": "liye",
+            "start": 44.4773,
+            "end": 44.6176
+          }
+        ],
+        [
+          {
+            "text": "apply",
+            "start": 44.6978,
+            "end": 44.9984
+          },
+          {
+            "text": "kar",
+            "start": 45.0185,
+            "end": 45.0987
+          },
+          {
+            "text": "sakte",
+            "start": 45.1388,
+            "end": 45.3994
+          },
+          {
+            "text": "hain.",
+            "start": 45.4395,
+            "end": 45.5597
+          }
+        ]
+      ]
+    },
+    {
+      "start": 45.68,
+      "end": 51.92,
+      "words": [
+        {
+          "text": "Kaunsi",
+          "start": 45.7201,
+          "end": 46.1014
+        },
+        {
+          "text": "update",
+          "start": 46.1214,
+          "end": 46.4625
+        },
+        {
+          "text": "sabse",
+          "start": 46.8237,
+          "end": 47.0644
+        },
+        {
+          "text": "useful",
+          "start": 47.1246,
+          "end": 47.4457
+        },
+        {
+          "text": "lagi?",
+          "start": 47.4858,
+          "end": 47.7266
+        },
+        {
+          "text": "Comment",
+          "start": 48.4489,
+          "end": 48.7498
+        },
+        {
+          "text": "karein",
+          "start": 48.79,
+          "end": 48.9906
+        },
+        {
+          "text": "aur",
+          "start": 49.2113,
+          "end": 49.3116
+        },
+        {
+          "text": "daily",
+          "start": 49.3518,
+          "end": 49.6327
+        },
+        {
+          "text": "tech",
+          "start": 49.6327,
+          "end": 49.7932
+        },
+        {
+          "text": "ke",
+          "start": 49.8734,
+          "end": 49.9336
+        },
+        {
+          "text": "liye",
+          "start": 49.9738,
+          "end": 50.1343
+        },
+        {
+          "text": "TechWestNews",
+          "start": 50.5356,
+          "end": 51.1174
+        },
+        {
+          "text": "ko",
+          "start": 51.1576,
+          "end": 51.2177
+        },
+        {
+          "text": "follow",
+          "start": 51.3783,
+          "end": 51.599
+        },
+        {
+          "text": "karein.",
+          "start": 51.6592,
+          "end": 51.8598
+        }
+      ],
+      "voice_words": [
+        {
+          "word": "कौनसी",
+          "start": 45.7201,
+          "end": 46.1014,
+          "confidence": 0.8555
+        },
+        {
+          "word": "अपडेट",
+          "start": 46.1214,
+          "end": 46.4625,
+          "confidence": 0.7713
+        },
+        {
+          "word": "सबसे",
+          "start": 46.8237,
+          "end": 47.0644,
+          "confidence": 0.9637
+        },
+        {
+          "word": "यूज़फुल",
+          "start": 47.1246,
+          "end": 47.4457,
+          "confidence": 0.7172
+        },
+        {
+          "word": "लगी?",
+          "start": 47.4858,
+          "end": 47.7266,
+          "confidence": 0.9747
+        },
+        {
+          "word": "कमेंट",
+          "start": 48.4489,
+          "end": 48.7498,
+          "confidence": 0.9671
+        },
+        {
+          "word": "करें",
+          "start": 48.79,
+          "end": 48.9906,
+          "confidence": 0.8459
+        },
+        {
+          "word": "और",
+          "start": 49.2113,
+          "end": 49.3116,
+          "confidence": 0.9524
+        },
+        {
+          "word": "डेली",
+          "start": 49.3518,
+          "end": 49.6327,
+          "confidence": 0.9403
+        },
+        {
+          "word": "टेक",
+          "start": 49.6327,
+          "end": 49.7932,
+          "confidence": 0.9768
+        },
+        {
+          "word": "के",
+          "start": 49.8734,
+          "end": 49.9336,
+          "confidence": 0.9922
+        },
+        {
+          "word": "लिए",
+          "start": 49.9738,
+          "end": 50.1343,
+          "confidence": 0.9023
+        },
+        {
+          "word": "टेकवेस्टन्यूज़",
+          "start": 50.5356,
+          "end": 51.1174,
+          "confidence": 0.5725
+        },
+        {
+          "word": "को",
+          "start": 51.1576,
+          "end": 51.2177,
+          "confidence": 0.989
+        },
+        {
+          "word": "फॉलो",
+          "start": 51.3783,
+          "end": 51.599,
+          "confidence": 0.9621
+        },
+        {
+          "word": "करें।",
+          "start": 51.6592,
+          "end": 51.8598,
+          "confidence": 0.8056
+        }
+      ],
+      "captions": [
+        [
+          {
+            "text": "Kaunsi",
+            "start": 45.7201,
+            "end": 46.1014
+          },
+          {
+            "text": "update",
+            "start": 46.1214,
+            "end": 46.4625
+          },
+          {
+            "text": "sabse",
+            "start": 46.8237,
+            "end": 47.0644
+          },
+          {
+            "text": "useful",
+            "start": 47.1246,
+            "end": 47.4457
+          },
+          {
+            "text": "lagi?",
+            "start": 47.4858,
+            "end": 47.7266
+          }
+        ],
+        [
+          {
+            "text": "Comment",
+            "start": 48.4489,
+            "end": 48.7498
+          },
+          {
+            "text": "karein",
+            "start": 48.79,
+            "end": 48.9906
+          },
+          {
+            "text": "aur",
+            "start": 49.2113,
+            "end": 49.3116
+          },
+          {
+            "text": "daily",
+            "start": 49.3518,
+            "end": 49.6327
+          },
+          {
+            "text": "tech",
+            "start": 49.6327,
+            "end": 49.7932
+          }
+        ],
+        [
+          {
+            "text": "ke",
+            "start": 49.8734,
+            "end": 49.9336
+          },
+          {
+            "text": "liye",
+            "start": 49.9738,
+            "end": 50.1343
+          },
+          {
+            "text": "TechWestNews",
+            "start": 50.5356,
+            "end": 51.1174
+          },
+          {
+            "text": "ko",
+            "start": 51.1576,
+            "end": 51.2177
+          },
+          {
+            "text": "follow",
+            "start": 51.3783,
+            "end": 51.599
+          }
+        ],
+        [
+          {
+            "text": "karein.",
+            "start": 51.6592,
+            "end": 51.8598
+          }
+        ]
+      ]
+    }
+  ],
+  "sample_rate": 24000,
+  "frame_step_seconds": 0.02012121212121212,
+  "accuracy_note": "acoustic estimates, not independently verified +/-50 ms"
+}
