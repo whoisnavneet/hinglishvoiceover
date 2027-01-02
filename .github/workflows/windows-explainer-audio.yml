@@ -52,7 +52,15 @@ jobs:
             edition="$REQUESTED"
           fi
           [[ "$edition" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}(-2)?$ ]]
-          [[ "${edition:0:10}" == "$(TZ=Asia/Kolkata date +%F)" ]] || { echo "Only the current IST explainers may generate automatically"; exit 1; }
+          # Authorized five-day evergreen batch: exact date IDs, one script per push.
+          today=$(TZ=Asia/Kolkata date +%F)
+          latest=$(TZ=Asia/Kolkata date -d "$today + 5 days" +%F)
+          edition_date="${edition:0:10}"
+          [[ "$(TZ=Asia/Kolkata date -d "$edition_date" +%F)" == "$edition_date" ]] || { echo "Invalid edition date"; exit 1; }
+          if [[ "$edition_date" < "$today" || "$edition_date" > "$latest" ]]; then
+            echo "Only the current IST day and next five days may generate."
+            exit 1
+          fi
           folder="windows/$edition"
           [[ -s "$folder/script.txt" && -s "$folder/sources.txt" ]]
           digest=$(sha256sum "$folder/script.txt" | cut -d' ' -f1)
