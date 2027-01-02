@@ -1,0 +1,2 @@
+https://support.microsoft.com/en-us/windows/security/threat-malware-protection/virus-and-threat-protection-in-the-windows-security-app
+https://support.microsoft.com/en-us/defender/troubleshoot-problems-with-detecting-and-removing-malware
