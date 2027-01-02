@@ -1,10 +1,10 @@
 {
   "edition": "2027-01-02",
-  "stage": "aligned",
+  "stage": "external_render_ready",
   "repairs": {},
   "initial_attempts": 1,
   "script_sha": "6dd2c24a5b8bd5a0bfef660fcce2a7b84cff0a80b637dd5ff39f8d42de90fbcc",
-  "updated_at": "2027-01-02T03:43:41.762384+00:00",
+  "updated_at": "2027-01-02T03:43:43.174582+00:00",
   "gpu_seeds": [
     160406142
   ],
@@ -12,5 +12,7 @@
   "gpu_seed": 160406142,
   "audio_sha": "51b1138c77ed1909a996c85c7f4621c652db1a88c446353d9c24998abaf608de",
   "alignment_version": "hindi-ctc-v1",
-  "pending_repair": []
+  "pending_repair": [],
+  "detail": "Audio, media and caption timing ready for external video generation",
+  "render_handoff_sha256": "7c7c22736b718e0b0d73cce26591b35ed2dd36512fffcbba6233a7c40a772209"
 }

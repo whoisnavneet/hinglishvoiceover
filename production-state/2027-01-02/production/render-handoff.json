@@ -1,0 +1,9 @@
+{
+  "edition": "2027-01-02",
+  "audio_sha256": "51b1138c77ed1909a996c85c7f4621c652db1a88c446353d9c24998abaf608de",
+  "script_sha256": "6dd2c24a5b8bd5a0bfef660fcce2a7b84cff0a80b637dd5ff39f8d42de90fbcc",
+  "timings_sha256": "c9fba31ab18400f400081b13ca7c76354fdac7dab80de50aa9fc0d4e1d7c9818",
+  "alignment_method": "MMS_FA_CTC",
+  "render_owner": "external",
+  "status": "ready"
+}
