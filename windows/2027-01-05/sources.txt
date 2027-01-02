@@ -1,0 +1,2 @@
+https://learn.microsoft.com/en-us/windows/package-manager/winget/upgrade
+https://learn.microsoft.com/en-us/windows/package-manager/winget/list
